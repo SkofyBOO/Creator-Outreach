@@ -297,7 +297,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
 en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach list',h1:'Roblox creators',
  sub:'Pick a campaign at the top and filter by game genre (horror, fun, anime). Any change a teammate makes shows up for everyone right away.',
  camp:'Campaign',editCamp:'✎ Edit',newCamp:'+ New campaign',noCamp:'No campaigns yet — create the first one.',
- st:{new:'Not contacted',contacted:'Contacted',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
+ st:{new:'Not reached out',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
  gr:{all:'All',EN:'English',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
  gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',promo:'Game Promos'},
  promo:'Takes promos',q:'Search name, nickname, handle, email or note…',search:'Search',langL:'Language',genreL:'Game genre',
@@ -320,7 +320,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  hist:'🕘 History',histEmpty:'No updates yet.',stTo:'Status →',
  owner:'👤',noOwner:'Unassigned',mine:'Mine only',ownerL:'Owner',unassign:'Remove owner',allOwners:'All owners',srchAll:'🔎 Search results from everyone (Outreach + Favorite), filters ignored',tmAdd:'+ Add person',teamT:'Team',tmNew:'Add a new name',tmPh:'e.g. Ahmed',tmRemove:'Remove',tmAdded:'Added',pickM:'Select',
  vvPh:'Video views',
- sumT:'📊 Campaign summary',sumC:'Contacted',sumR:'Replied',sumA:'Accepted',sumU:'Uploaded',sumV:'Total views',sumCost:'Cost',sumE:'Avg CPM',sumRate:'Reply rate',byTier:'By tier',byGroup:'Group',nonEn:'(non-English)',accRate:'Accept rate',byGenre:'By genre',sumNone:'No outreach in this campaign yet.',
+ sumT:'📊 Campaign summary',sumC:'Reached out',sumR:'Replied',sumA:'Accepted',sumU:'Uploaded',sumV:'Total views',sumCost:'Cost',sumE:'Avg CPM',sumRate:'Reply rate',byTier:'By tier',byGroup:'Group',nonEn:'(non-English)',accRate:'Accept rate',byGenre:'By genre',sumNone:'No outreach in this campaign yet.',
  msg:'💬 Messages',msgT:'Ready messages',msgOut:'Outreach',msgDet:'Campaign details',close:'Close',
  fGame:'Game name',fLink:'Game link',fCpm:'CPM per 1,000 views ($)',fTpl:'Edit messages',fTplEn:'English',fTplAr:'Arabic',tplHint:'Leave these empty and messages are written automatically with slightly different wording for each creator (safer against spam filters). If you type a message here, everyone gets that exact text. You can use {name}, {game}, {type}, {link} and {cpm}',tplAuto:'Automatic: slightly different wording per creator',reword:'Another wording',styFr:'Friendly',styPro:'Professional',varNote:'Each creator gets a slightly different wording of the same message, so platforms are less likely to flag it as spam.',
  sel:n=>`${n} selected`,bulkSt:'Set status',bulkFav:'⭐ Favorite',bulkClear:'Clear',selAll:'Select all',
@@ -434,7 +434,7 @@ function pool(){
     return true});
 }
 function filtered(){
-  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):(!isFav(c)&&(ui.v==='out'?!OUT_HIDE.includes(stOf(c.id)):stOf(c.id)===ui.v)));
+  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):ui.v==='out'?(!isFav(c)&&!OUT_HIDE.includes(stOf(c.id))):stOf(c.id)===ui.v);
   const by={
     def:(a,b)=>(GO[a.g]-GO[b.g])||(reach(b)-reach(a)),
     t1:(a,b)=>(TRO[tierOf(a)]-TRO[tierOf(b)])||(((a.g==='EN')?1:0)-((b.g==='EN')?1:0))||(reach(b)-reach(a)),
@@ -545,14 +545,14 @@ function renderTop(){
   $('#cp').disabled=!CL.length&&!editable();
   $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
-  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={};STK.forEach(k=>cnt[k]=0);O.forEach(c=>cnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
+  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={},ocnt={};STK.forEach(k=>{cnt[k]=0;ocnt[k]=0});P.forEach(c=>cnt[stOf(c.id)]++);O.forEach(c=>ocnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
   const blk=(k,n,lab,col)=>`<button type="button" class="blk${k==='fav'?' rb':''}" style="--c:${col}" data-v="${k}" aria-pressed="${ui.v===k}"><b>${n}</b><span>${lab}</span></button>`;
   const D=P.filter(c=>isDue(c.id)).length;
   $('#shelf').innerHTML=blk('out',Oreach.length,L.out,'var(--ink)')+STK.map(k=>blk(k,cnt[k],L.st[k],`var(--s-${k})`)).join('')+blk('due',D,L.due,'#ff8a3d')+blk('fav',F.length,L.favT,'var(--yel)');
   const C2=camp();$('#sumh').textContent=C2?' — '+C2.n:'';if($('#sum').open)$('#sumb').innerHTML=summary();
   $('#vsw').querySelectorAll('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',ui.view===b.dataset.vw));
   const fc={};STK.forEach(k=>fc[k]=0);F.forEach(c=>fc[stOf(c.id)]++);
-  const BB=ui.v==='fav'?[F,fc]:[O,cnt];
+  const BB=ui.v==='fav'?[F,fc]:[O,ocnt];
   $('#bar').innerHTML=BB[0].length?STK.map(k=>BB[1][k]?`<i style="width:${BB[1][k]/BB[0].length*100}%;background:var(--s-${k})"></i>`:'').join(''):'';
   const fb=$('#favbar');
   if(ui.v==='fav'){fb.style.display='';fb.setAttribute('aria-label',L.favBar);
@@ -621,7 +621,7 @@ function setCs(id,patch){
 const ntTimers={};
 function addLog(id,e){const C=camp();if(!C||!editable())return;const lid='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const d=Object.assign({c:C.id,cr:id},e,stamp());S.logs[lid]=d;put('logs/'+lid,d)}
 function setStatus(id,v){const cur=cs(id);if(v===stOf(id))return;
-  // any real status (or resetting to Not contacted) clears "Couldn't reach out" in the other campaigns too
+  // any real status (or resetting to Not reached out) clears "Couldn't reach out" in the other campaigns too
   if(v!=='unreachable'&&v!=='unsuitable'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='unreachable'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
   if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&!['new','unreachable','unsuitable'].includes(v))p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
 function teamAll(){const m={};Object.entries(DEFTEAM).forEach(([k,n])=>m[k]={id:k,n});Object.entries(S.team).forEach(([k,v])=>{if(v&&v.n)m[k]={id:k,n:v.n,off:!!v.off}});return Object.values(m)}
@@ -803,8 +803,8 @@ function addDlg(){
 /* ---- sheet export (same columns for copy and Excel) ---- */
 const LANGN={FR:'French',DE:'German',PL:'Polish',AR:'Arabic'};
 const OTL={robetuz:'Portuguese',riftrey:'Spanish',iamjustfrog:'Indonesian',pieeemc:'Indonesian',bloxy:'Spanish'};
-const XST={new:'',contacted:'Contacted',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable'};
-const XSTL=["Couldn't reach out",'Not suitable','Contacted','Followed up','In talks','Accepted','Uploaded','Declined','No reply'];
+const XST={new:'',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable'};
+const XSTL=["Couldn't reach out",'Not suitable','Reached out','Followed up','In talks','Accepted','Uploaded','Declined','No reply'];
 const XLANG=['English','Tier 1','Tier 2','Other countries'];
 function sheetRows(){
   const CL=campList();
@@ -826,7 +826,7 @@ function buildXlsx(){
   const col=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
   const N=rows.length+1,last=Math.max(N,300);
   const C1={lang:[['English','FF11734B','FFFFFFFF'],['Tier 1','FF0A53A8','FFFFFFFF'],['Tier 2','FFE6CFF2','FF5A3286'],['Other countries','FFE8EAED','FF3C4043']],
-            st:[['Uploaded','FF11734B','FFFFFFFF'],['Accepted','FFD4EDBC','FF11734B'],['Contacted','FFFFE5A0','FF473821'],['Followed up','FFB7E4E9','FF0B5560'],['In talks','FFFFC8F0','FF6B1650'],['No reply','FFC6DBE1','FF215A6C'],["Couldn't reach out",'FFDDE1E8','FF3B4252'],['Not suitable','FFEFE0D2','FF6B4423'],['Declined','FFFFCFC9','FFB10202']]};
+            st:[['Uploaded','FF11734B','FFFFFFFF'],['Accepted','FFD4EDBC','FF11734B'],['Reached out','FFFFE5A0','FF473821'],['Followed up','FFB7E4E9','FF0B5560'],['In talks','FFFFC8F0','FF6B1650'],['No reply','FFC6DBE1','FF215A6C'],["Couldn't reach out",'FFDDE1E8','FF3B4252'],['Not suitable','FFEFE0D2','FF6B4423'],['Declined','FFFFCFC9','FFB10202']]};
   const dx=[];const dxId={};['lang','st'].forEach(k=>C1[k].forEach(([v,bg,fg])=>{dxId[k+v]=dx.length;dx.push(`<dxf><font><b/><color rgb="${fg}"/></font><fill><patternFill patternType="solid"><fgColor rgb="${bg}"/><bgColor rgb="${bg}"/></patternFill></fill></dxf>`)}));
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts><fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><u/><sz val="10"/><color rgb="FF1155CC"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1C2D5A"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD9DDE3"/></left><right style="thin"><color rgb="FFD9DDE3"/></right><top style="thin"><color rgb="FFD9DDE3"/></top><bottom style="thin"><color rgb="FFD9DDE3"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="${dx.length}">${dx.join('')}</dxfs></styleSheet>`;
   const W=head.map((h,i)=>{if(i===0)return 26;if(i===1)return 42;if(i===2||i===3)return 28;if(i===4||i===5)return 12;if(i===6)return 14;if(i===7)return 14;if(i===8)return 50;return (i-9)%2===0?16:40});
