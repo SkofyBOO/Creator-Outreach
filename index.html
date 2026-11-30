@@ -327,6 +327,8 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  vList:'List',vBoard:'Board',boardHint:'Drag a card to another column to change its status.',
  cancel:'Cancel',saveB:'Save',copied:'Copied: ',noCopy:'Copy isn\'t available — select the text and copy it',added:'Added ',csvOk:'Copied — paste into the first cell of your sheet',csvNo:'Copy isn\'t available here',campMade:'Campaign created: '}};
 const CHEV='<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// statuses that leave the main Outreach list (they still show in their own tab)
+const OUT_HIDE=['unreachable','unsuitable','contacted'];
 const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
 const GRK=['all','EN','FR','DE','PL','AR','OT'];
 const GNK=['all','horror','fun','anime','promo'];
@@ -432,7 +434,7 @@ function pool(){
     return true});
 }
 function filtered(){
-  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):(!isFav(c)&&(ui.v==='out'?!['unreachable','unsuitable'].includes(stOf(c.id)):stOf(c.id)===ui.v)));
+  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):(!isFav(c)&&(ui.v==='out'?!OUT_HIDE.includes(stOf(c.id)):stOf(c.id)===ui.v)));
   const by={
     def:(a,b)=>(GO[a.g]-GO[b.g])||(reach(b)-reach(a)),
     t1:(a,b)=>(TRO[tierOf(a)]-TRO[tierOf(b)])||(((a.g==='EN')?1:0)-((b.g==='EN')?1:0))||(reach(b)-reach(a)),
@@ -543,7 +545,7 @@ function renderTop(){
   $('#cp').disabled=!CL.length&&!editable();
   $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
-  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={};STK.forEach(k=>cnt[k]=0);O.forEach(c=>cnt[stOf(c.id)]++);const Oreach=O.filter(c=>!['unreachable','unsuitable'].includes(stOf(c.id)));
+  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={};STK.forEach(k=>cnt[k]=0);O.forEach(c=>cnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
   const blk=(k,n,lab,col)=>`<button type="button" class="blk${k==='fav'?' rb':''}" style="--c:${col}" data-v="${k}" aria-pressed="${ui.v===k}"><b>${n}</b><span>${lab}</span></button>`;
   const D=P.filter(c=>isDue(c.id)).length;
   $('#shelf').innerHTML=blk('out',Oreach.length,L.out,'var(--ink)')+STK.map(k=>blk(k,cnt[k],L.st[k],`var(--s-${k})`)).join('')+blk('due',D,L.due,'#ff8a3d')+blk('fav',F.length,L.favT,'var(--yel)');
