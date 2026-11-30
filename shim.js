@@ -143,7 +143,7 @@
       if (!docs || typeof docs !== 'object' || Array.isArray(docs)) { msg.textContent = t('impErr'); return; }
       const paths = Object.keys(docs).filter(p => /^[A-Za-z0-9_-]+\/[^/]+$/.test(p) && !p.startsWith('members/') && !p.startsWith('users/'));
       let n = 0;
-      for (const p of paths) { try { await fs.doc(p).set(docs[p]); n++; msg.textContent = t('impOk') + n + ' / ' + paths.length; } catch (x) { msg.textContent = t('err') + p + ' — ' + (x.code || x.message); return; } }
+      for (const p of paths) { try { await fs.doc(p).set(docs[p], { merge: true }); n++; msg.textContent = t('impOk') + n + ' / ' + paths.length; } catch (x) { msg.textContent = t('err') + p + ' — ' + (x.code || x.message); return; } }
       msg.textContent = t('impOk') + n + ' / ' + paths.length + ' ✓';
     };
     w.querySelector('#acca').onclick = async () => {
