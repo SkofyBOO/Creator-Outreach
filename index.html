@@ -278,7 +278,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  pTT:'تيك توك',pYT:'يوتيوب',pIG:'إنستجرام',copy:'نسخ',noMail:'مفيش إيميل عام — ابعت DM على المنصة',
  by:'آخر تعديل',vidPh:'لينك الفيديو (https://…)',vidOpen:'▶ افتح',someone:'حد من الفريق',notesPh:'إيه النظام معاه؟ السعر، الميعاد، الرد…',statusOf:'حالة',notesOf:'ملاحظات',
  mkFav:'☆ Favorite',unFav:'★ Favorite',mkFavT:'انقله للـ Favorite (هيتشال من الـ Outreach)',unFavT:'رجّعه للـ Outreach',
- toFav:'اتنقل للـ Favorite: ',toOut:'رجع للـ Outreach: ',tags:'✎ تعديل',fNick:'الاسم المستعار / اسم الديسكورد',fNickPh:'مثلًا: Kaiser',fDu:'يوزرنيم الديسكورد',nothingCopy:'الخانة فاضية',fDuPh:'مثلًا: kaiser_rblx',fCr:'يوزرنيم Content Rewards',fCrPh:'يوزرنيم Content Rewards',del:'مسح',sure:'متأكد؟ دوس تاني',
+ toFav:'اتنقل للـ Favorite: ',toOut:'رجع للـ Outreach: ',tags:'✎ تعديل',fNick:'الاسم المستعار / اسم الديسكورد',fNickPh:'مثلًا: Kaiser',fDu:'يوزرنيم الديسكورد',nothingCopy:'الخانة فاضية',fDuPh:'مثلًا: kaiser_rblx',fCr:'يوزرنيم Content Rewards',fCrPh:'يوزرنيم Content Rewards',del:'مسح',delT:'يمسح صانع المحتوى ده من الليستة للكل',deleted:'اتمسح:',sure:'متأكد؟ دوس تاني',
  sync:{loading:'بيحمّل الداتا…',live:'متزامن مع الفريق ✓',saving:'بيحفظ…',saved:'اتحفظ ✓',slow:'الداتا مش واصلة لسه — ممكن تكون قديمة',ro:'عرض فقط — مش معاك صلاحية تعديل',off:'سجّل دخول عشان تشوف الحالات والملاحظات',err:'الحفظ فشل — جرّب تاني',full:'المساحة خلصت — امسح حاجات قديمة'},
  dlgAdd:'ضيف صانع محتوى',dlgTags:'تعديل',dlgCampNew:'كامبين جديد',dlgCampEdit:'تعديل الكامبين',
  fName:'الاسم',fLang:'اللغة',fGenres:'بيعمل محتوى عن',fTT:'يوزر تيك توك',fTTf:'متابعين تيك توك',fYT:'يوزر يوتيوب',fYTf:'مشتركين يوتيوب',fIG:'يوزر إنستجرام',fMail:'إيميل',fDisc:'ديسكورد (لينك أو يوزر)',fFav:'حطه في الـ Favorite على طول',
@@ -310,7 +310,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  pTT:'TikTok',pYT:'YouTube',pIG:'Instagram',copy:'Copy',noMail:'No public email — DM them on the platform',
  by:'Last edit',vidPh:'Video link (https://…)',vidOpen:'▶ Open',someone:'a teammate',notesPh:'What\'s the deal? Price, timing, reply…',statusOf:'Status of',notesOf:'Notes for',
  mkFav:'☆ Favorite',unFav:'★ Favorite',mkFavT:'Move to Favorite (removes from Outreach)',unFavT:'Move back to Outreach',
- toFav:'Moved to Favorite: ',toOut:'Back in Outreach: ',tags:'✎ Edit',fNick:'Nickname / Discord name',fNickPh:'e.g. Kaiser',fDu:'Discord username',nothingCopy:'The field is empty',fDuPh:'e.g. kaiser_rblx',fCr:'Content Rewards username',fCrPh:'Content Rewards username',del:'Delete',sure:'Sure? Click again',
+ toFav:'Moved to Favorite: ',toOut:'Back in Outreach: ',tags:'✎ Edit',fNick:'Nickname / Discord name',fNickPh:'e.g. Kaiser',fDu:'Discord username',nothingCopy:'The field is empty',fDuPh:'e.g. kaiser_rblx',fCr:'Content Rewards username',fCrPh:'Content Rewards username',del:'Delete',delT:'Removes this creator from the list for everyone',deleted:'Deleted:',sure:'Sure? Click again',
  sync:{loading:'Loading data…',live:'Synced with the team ✓',saving:'Saving…',saved:'Saved ✓',slow:'Data hasn\'t arrived yet — it may be out of date',ro:'View only — you don\'t have edit access',off:'Sign in to see statuses and notes',err:'Save failed — try again',full:'Storage is full — delete old items'},
  dlgAdd:'Add a creator',dlgTags:'Edit',dlgCampNew:'New campaign',dlgCampEdit:'Edit campaign',
  fName:'Name',fLang:'Language',fGenres:'Covers',fTT:'TikTok handle',fTTf:'TikTok followers',fYT:'YouTube handle',fYTf:'YouTube subscribers',fIG:'Instagram handle',fMail:'Email',fDisc:'Discord (invite link or username)',fFav:'Put straight into Favorite',
@@ -341,7 +341,7 @@ const TRO={T1:0,T2:1,OT:2};
 const SS='rco-ui-v3',LL='co-site-lang',LC='rco-camp';
 
 /* shared state, filled live from the database */
-const S={camps:{},cs:{},fav:{},tags:{},custom:{},nick:{},logs:{},team:{}};
+const S={camps:{},cs:{},fav:{},tags:{},custom:{},nick:{},logs:{},team:{},gone:{}};
 const DEFTEAM={scoofy:'Skofy',kal:'KAL'};
 const sel=new Set();let openH=null,team=null,dragId=null;
 let db=null,usr=null,me=null,canWrite=false,sync='loading',dirty=false;
@@ -356,7 +356,7 @@ let cid=null;try{cid=localStorage.getItem(LC)}catch(e){}
 
 const campList=()=>Object.entries(S.camps).map(([id,v])=>Object.assign({id},v)).sort((a,b)=>(a.o||0)-(b.o||0));
 const camp=()=>{const l=campList();return l.find(c=>c.id===cid)||l[0]||null};
-const all=()=>BASE.concat(Object.entries(S.custom).map(([id,v])=>Object.assign({},v,{id,x:1})));
+const all=()=>BASE.filter(c=>!(S.gone[c.id]&&S.gone[c.id].on)).concat(Object.entries(S.custom).map(([id,v])=>Object.assign({},v,{id,x:1})));
 const fmt=n=>!n?'':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'K':String(n);
 const reach=c=>Math.max(c.tt?.[1]||0,c.yt?.[1]||0,c.ig?.[1]||0);
 const genres=c=>(S.tags[c.id]&&S.tags[c.id].k&&S.tags[c.id].k.length?S.tags[c.id].k:c.k)||[];
@@ -492,7 +492,7 @@ function row(c){
   <div><div class="nm">${editable()&&ui.pick?`<input type="checkbox" class="pick" data-sel="${esc(c.id)}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.n)}">`:''}${esc(c.n)}${nickOf(c)?` <span class="aka" title="${L.fNick}">${esc(nickOf(c))}</span>`:''}</div>
    <div class="chips"><span class="chip l">${esc(L.gr[c.g]||c.g)}</span><span class="chip tier t-${tierOf(c)}">${L.tr[tierOf(c)]}</span>${genres(c).filter(g=>L.gn[g]).map(g=>`<span class="chip g g-${g}">${L.gn[g]}</span>`).join('')}${promo(c)?`<span class="chip l">${L.promo}</span>`:''}</div>
    <div class="chips">${pf(c)}</div>
-   <div class="acts"><button type="button" class="star${fav?' on':''}" data-fav="${esc(c.id)}" title="${fav?L.unFavT:L.mkFavT}" ${editable()?'':'disabled'}>${fav?L.unFav:L.mkFav}</button><button type="button" class="lnk" data-tag="${esc(c.id)}" ${editable()?'':'disabled'}>${L.tags}</button>${c.x&&isAdm()?`<button type="button" class="lnk del" data-del="${esc(c.id)}">${L.del}</button>`:''}</div></div>
+   <div class="acts"><button type="button" class="star${fav?' on':''}" data-fav="${esc(c.id)}" title="${fav?L.unFavT:L.mkFavT}" ${editable()?'':'disabled'}>${fav?L.unFav:L.mkFav}</button><button type="button" class="lnk" data-tag="${esc(c.id)}" ${editable()?'':'disabled'}>${L.tags}</button>${isAdm()?`<button type="button" class="lnk del" data-del="${esc(c.id)}" title="${L.delT}">🗑 ${L.del}</button>`:''}</div></div>
   <div><span class="big">${fmt(reach(c))||'—'}</span><span class="dim" style="display:block;text-align:end">${src(c)}</span>${views(c)}</div>
   <div class="ct">${contact(c)}</div>
   <div class="stc"><button type="button" class="dd st" data-st="${esc(c.id)}" aria-label="${L.statusOf} ${esc(c.n)}" aria-haspopup="listbox" aria-expanded="false" style="--sc:var(--s-${st})" ${ro?'disabled':''}><i class="dot"></i><span class="ddl">${L.st[st]}</span>${CHEV}</button>
@@ -936,7 +936,7 @@ function bind(){
     if(r){const id=r.dataset.fav,cr=all().find(x=>x.id===id);const now=!isFav(cr);const d={on:now,...stamp()};S.fav[id]=d;put('fav/'+id,d);render();toast((now?L.toFav:L.toOut)+cr.n);return}
     const t=e.target.closest('[data-tag]');if(t){tagDlg(t.dataset.tag);return}
     const d=e.target.closest('[data-del]');
-    if(d&&isAdm()){const id=d.dataset.del;if(d.dataset.sure){delete S.custom[id];put('custom/'+id,false);render()}else{d.dataset.sure=1;d.textContent=L.sure}}
+    if(d&&isAdm()){const id=d.dataset.del;if(d.dataset.sure){const nm=(all().find(c=>c.id===id)||{}).n||id;if(S.custom[id]){delete S.custom[id];put('custom/'+id,false)}else{const g={on:true,n:nm,...stamp()};S.gone[id]=g;put('gone/'+id,g)}sel.delete(id);render();toast(L.deleted+' '+nm)}else{d.dataset.sure=1;d.textContent=L.sure;setTimeout(()=>{if(d.isConnected&&d.dataset.sure){delete d.dataset.sure;d.textContent='🗑 '+L.del}},4000)}}
   });
   $('#add').addEventListener('click',()=>{if(editable())addDlg()});
   $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]')){closeDlg();return}
@@ -976,7 +976,7 @@ shell();render();
   if(!db){sync='off';render();return}
   try{me=usr?await usr.id():null}catch(e){me=null}
   try{const w=usr?await usr.can('data.write'):null;canWrite=w!==false}catch(e){canWrite=true}
-  const cols={camps:'camps',cs:'cs',fav:'fav',tags:'tags',custom:'custom',nick:'nick',logs:'logs',team:'team'};
+  const cols={camps:'camps',cs:'cs',fav:'fav',tags:'tags',custom:'custom',nick:'nick',logs:'logs',team:'team',gone:'gone'};
   const got={};let firstCamp=true;
   const slow=setTimeout(()=>{if(sync==='loading')setSync('slow')},10000);
   Object.entries(cols).forEach(([key,path])=>{

@@ -33,6 +33,7 @@ service cloud.firestore {
     match /camps/{id} { allow write: if isAdmin(); }
     match /tags/{id}  { allow write: if isAdmin(); }
     match /team/{id}  { allow write: if isAdmin(); }
+    match /gone/{id}  { allow write: if isAdmin(); }   // creators deleted from the list
     // Creators added by hand: managers can add, admins can change or delete.
     match /custom/{id} {
       allow create: if isManager();
