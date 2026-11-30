@@ -368,6 +368,7 @@ const note=c=>lang==='en'?(c.ce||c.c):c.c;
 const nameOf=id=>id&&id===me?(lang==='en'?'you':'إنت'):(names[id]||L.someone);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const editable=()=>!!db&&canWrite;
+const isAdm=()=>editable()&&(!window.__coRole||['owner','admin','editor'].includes(window.__coRole));
 const avgV=c=>c.vw?Math.max(c.vw.t||0,c.vw.s||0,c.vw.l||0):0;
 const DEFCPM={T1:1.5,T2:1,OT:0.5};
 const cpmOf=(c,C)=>{const m=Object.assign({},DEFCPM,(C&&C.cpm)||{});return +m[tierOf(c)]||0};
@@ -487,7 +488,7 @@ function row(c){
   <div><div class="nm">${editable()&&ui.pick?`<input type="checkbox" class="pick" data-sel="${esc(c.id)}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.n)}">`:''}${esc(c.n)}${nickOf(c)?` <span class="aka" title="${L.fNick}">${esc(nickOf(c))}</span>`:''}</div>
    <div class="chips"><span class="chip l">${esc(L.gr[c.g]||c.g)}</span><span class="chip tier t-${tierOf(c)}">${L.tr[tierOf(c)]}</span>${genres(c).filter(g=>L.gn[g]).map(g=>`<span class="chip g g-${g}">${L.gn[g]}</span>`).join('')}${promo(c)?`<span class="chip l">${L.promo}</span>`:''}</div>
    <div class="chips">${pf(c)}</div>
-   <div class="acts"><button type="button" class="star${fav?' on':''}" data-fav="${esc(c.id)}" title="${fav?L.unFavT:L.mkFavT}" ${editable()?'':'disabled'}>${fav?L.unFav:L.mkFav}</button><button type="button" class="lnk" data-tag="${esc(c.id)}" ${editable()?'':'disabled'}>${L.tags}</button>${c.x&&editable()?`<button type="button" class="lnk del" data-del="${esc(c.id)}">${L.del}</button>`:''}</div></div>
+   <div class="acts"><button type="button" class="star${fav?' on':''}" data-fav="${esc(c.id)}" title="${fav?L.unFavT:L.mkFavT}" ${editable()?'':'disabled'}>${fav?L.unFav:L.mkFav}</button><button type="button" class="lnk" data-tag="${esc(c.id)}" ${editable()?'':'disabled'}>${L.tags}</button>${c.x&&isAdm()?`<button type="button" class="lnk del" data-del="${esc(c.id)}">${L.del}</button>`:''}</div></div>
   <div><span class="big">${fmt(reach(c))||'—'}</span><span class="dim" style="display:block;text-align:end">${src(c)}</span>${views(c)}</div>
   <div class="ct">${contact(c)}</div>
   <div class="stc"><button type="button" class="dd st" data-st="${esc(c.id)}" aria-label="${L.statusOf} ${esc(c.n)}" aria-haspopup="listbox" aria-expanded="false" style="--sc:var(--s-${st})" ${ro?'disabled':''}><i class="dot"></i><span class="ddl">${L.st[st]}</span>${CHEV}</button>
@@ -538,7 +539,7 @@ function renderTop(){
   const C=camp(),CL=campList();
   $('#cp').innerHTML=`<span class="ddl">${C?esc(C.n):'—'}</span>${C?`<small>${L.gn[C.g]||L.gn.all}</small>`:''}${CHEV}`;
   $('#cp').disabled=!CL.length&&!editable();
-  $('#cpEdit').style.display=C&&editable()?'':'none';$('#cpNew').style.display=editable()?'':'none';
+  $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
   const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={};STK.forEach(k=>cnt[k]=0);O.forEach(c=>cnt[stOf(c.id)]++);
   const blk=(k,n,lab,col)=>`<button type="button" class="blk${k==='fav'?' rb':''}" style="--c:${col}" data-v="${k}" aria-pressed="${ui.v===k}"><b>${n}</b><span>${lab}</span></button>`;
@@ -620,7 +621,7 @@ function teamAll(){const m={};Object.entries(DEFTEAM).forEach(([k,n])=>m[k]={id:
 const teamList=()=>teamAll().filter(x=>!x.off);
 function ownName(ow){if(!ow)return '';if(String(ow).startsWith('t:')){const t=teamAll().find(x=>x.id===ow.slice(2));return t?t.n:'—'}return nameOf(ow)}
 async function teamOpts(){return teamList().map(x=>({v:'t:'+x.id,l:x.n}))}
-function teamDlg(){
+function teamDlg(){if(!isAdm())return;
   const body=()=>`<div class="tml">${teamList().map(x=>`<span class="tm">${esc(x.n)}<button type="button" class="tmx" data-tmx="${esc(x.id)}" aria-label="${L.tmRemove} ${esc(x.n)}" title="${L.tmRemove}">✕</button></span>`).join('')||`<span class="dim">—</span>`}</div><label class="w">${L.tmNew}<input class="in" name="tn" dir="auto" maxlength="40" placeholder="${L.tmPh}"></label>`;
   openDlg(L.teamT,`<div id="tmw">${body()}</div>`,f=>{const n=(f.get('tn')||'').toString().trim();if(!n)return;
     const ex=teamAll().find(x=>x.n.toLowerCase()===n.toLowerCase());const id=ex?ex.id:(n.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20)||'m')+Math.random().toString(36).slice(2,6);
@@ -723,12 +724,12 @@ function msgDlg(id){
 }
 function tagDlg(id){
   const c=all().find(x=>x.id===id);if(!c)return;
-  openDlg(`${L.dlgTags} — ${esc(c.n)}`,`<div class="fg"><label>${L.fNick}<input class="in" name="a" dir="auto" maxlength="60" placeholder="${L.fNickPh}" value="${esc(nickOf(c))}"></label><label>${L.fDu}<span class="cpw"><input class="in" name="du" dir="ltr" maxlength="60" placeholder="${L.fDuPh}" value="${esc(duOf(c))}"><button type="button" class="cp" data-cpf="du">${L.copy}</button></span></label><label class="w">${L.fCr}<span class="cpw"><input class="in" name="cr" dir="ltr" maxlength="60" placeholder="${L.fCrPh}" value="${esc(crOf(c))}"><button type="button" class="cp" data-cpf="cr">${L.copy}</button></span></label><label class="w">${L.fTier}${ddField('tr',TRK.slice(1).map(k=>({v:k,l:L.tr[k]})),tierOf(c))}</label></div><p class="dim">${L.fGenres}</p>${genreBoxes(genres(c))}<label class="btn ck" style="margin-top:8px"><input type="checkbox" name="p"${promo(c)?' checked':''}> ${L.promo}</label>`,
+  openDlg(`${L.dlgTags} — ${esc(c.n)}`,`<div class="fg"><label>${L.fNick}<input class="in" name="a" dir="auto" maxlength="60" placeholder="${L.fNickPh}" value="${esc(nickOf(c))}"></label><label>${L.fDu}<span class="cpw"><input class="in" name="du" dir="ltr" maxlength="60" placeholder="${L.fDuPh}" value="${esc(duOf(c))}"><button type="button" class="cp" data-cpf="du">${L.copy}</button></span></label><label class="w">${L.fCr}<span class="cpw"><input class="in" name="cr" dir="ltr" maxlength="60" placeholder="${L.fCrPh}" value="${esc(crOf(c))}"><button type="button" class="cp" data-cpf="cr">${L.copy}</button></span></label>${isAdm()?`<label class="w">${L.fTier}${ddField('tr',TRK.slice(1).map(k=>({v:k,l:L.tr[k]})),tierOf(c))}</label>`:''}</div>${isAdm()?`<p class="dim">${L.fGenres}</p>${genreBoxes(genres(c))}<label class="btn ck" style="margin-top:8px"><input type="checkbox" name="p"${promo(c)?' checked':''}> ${L.promo}</label>`:''}`,
   f=>{const k=readGenres(f),p=f.get('p')?1:0,a=(f.get('a')||'').toString().trim();
     const du=(f.get('du')||'').toString().trim().replace(/^@/,''),cru=(f.get('cr')||'').toString().trim().replace(/^@/,'');
     if(a!==nickOf(c)||du!==duOf(c)||cru!==crOf(c)){if(a||du||cru){const d={a,du,cr:cru,...stamp()};S.nick[id]=d;put('nick/'+id,d)}else{delete S.nick[id];put('nick/'+id,false)}}
     const tr=(f.get('tr')||'').toString();const kk=k.length?k:genres(c);
-    if(kk.join()!==genres(c).join()||!!p!==promo(c)||tr!==tierOf(c)){const d={k:kk,p,tr,...stamp()};S.tags[id]=d;put('tags/'+id,d)}
+    if(isAdm()&&(kk.join()!==genres(c).join()||!!p!==promo(c)||tr!==tierOf(c))){const d={k:kk,p,tr,...stamp()};S.tags[id]=d;put('tags/'+id,d)}
     render()});
 }
 function addDlg(){
@@ -864,7 +865,7 @@ document.addEventListener('mousedown',e=>{if(menu&&!menu.m.contains(e.target)&&!
 window.addEventListener('scroll',e=>{if(!menu||menu.m.contains(e.target))return;const r=menu.anchor.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!document.body.contains(menu.anchor))closeMenu(false);else placeMenu(menu.m,menu.anchor)},true);
 window.addEventListener('resize',()=>closeMenu(false));
 const sortOpts=()=>[{v:'def',l:L.sDef},{v:'t1',l:L.sT1},{v:'t2',l:L.sT2},{v:'ot',l:L.sOT},{v:'fol',l:L.sFol},{v:'vw',l:L.sMv},{v:'upd',l:L.sUpd},{v:'name',l:L.sName}];
-const ownFOpts=()=>[{v:'',l:L.allOwners},...teamList().map(x=>({v:'t:'+x.id,l:x.n})),{v:'-',l:L.noOwner},...(editable()?[{sep:1},{v:'+',l:L.tmAdd,act:1}]:[])];
+const ownFOpts=()=>[{v:'',l:L.allOwners},...teamList().map(x=>({v:'t:'+x.id,l:x.n})),{v:'-',l:L.noOwner},...(isAdm()?[{sep:1},{v:'+',l:L.tmAdd,act:1}]:[])];
 function setOwnLabel(){const b=$('#mf');if(!b)return;const o=ownFOpts().find(x=>x.v===ui.own);if(!o){ui.own=''}b.innerHTML=`<span class="ddl">👤 ${esc(ui.own&&o?o.l:L.allOwners)}</span>${CHEV}`;b.classList.toggle('set',!!ui.own)}
 function setSortLabel(){const o=sortOpts().find(x=>x.v===ui.sort)||sortOpts()[0];$('#so').innerHTML=`<svg class="sic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3v10M4 13l-2-2M4 13l2-2M12 13V3M12 3l-2 2M12 3l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sol">${L.sortL}</span><span class="ddl sov">${esc(o.l)}</span>${CHEV}`}
 
@@ -882,14 +883,14 @@ function bind(){
   $('#mf').addEventListener('click',e=>openMenu(e.currentTarget,ownFOpts(),ui.own,v=>{if(v==='+'){teamDlg();return}ui.own=v;setOwnLabel();render();saveUi()}));
   $('#pkm').addEventListener('click',()=>{ui.pick=!ui.pick;if(!ui.pick)sel.clear();render();saveUi()});
   $('#frm').addEventListener('click',async e=>{const cf=e.target.closest('[data-cpf]');if(cf){const t=(($('#frm [name="'+cf.dataset.cpf+'"]')||{}).value||'').trim().replace(/^@/,'');if(!t){toast(L.nothingCopy);return}try{await navigator.clipboard.writeText(t);toast(L.copied+t)}catch(x){toast(L.noCopy)}return}
-    const x=e.target.closest('[data-tmx]');if(!x||!editable())return;const t=teamAll().find(m=>m.id===x.dataset.tmx);if(!t)return;const d={n:t.n,off:1,...stamp()};S.team[t.id]=d;put('team/'+t.id,d);teamDlg.refresh&&teamDlg.refresh();render()});
+    const x=e.target.closest('[data-tmx]');if(!x||!isAdm())return;const t=teamAll().find(m=>m.id===x.dataset.tmx);if(!t)return;const d={n:t.n,off:1,...stamp()};S.team[t.id]=d;put('team/'+t.id,d);teamDlg.refresh&&teamDlg.refresh();render()});
   $('#sum').addEventListener('toggle',e=>{ui.sumOpen=e.target.open;if(e.target.open)$('#sumb').innerHTML=summary();saveUi()});
   $('#vsw').addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(!b)return;ui.view=b.dataset.vw;render();saveUi()});
   $('#sall').addEventListener('change',e=>{const R=filtered();R.forEach(c=>e.target.checked?sel.add(c.id):sel.delete(c.id));renderList()});
   $('#bulk').addEventListener('click',async e=>{
     const ids=[...sel];if(!ids.length)return;
     if(e.target.closest('#bst')){openMenu(e.target.closest('#bst'),STK.map(k=>({v:k,l:L.st[k],c:`var(--s-${k})`})),null,v=>{ids.forEach(id=>setStatus(id,v));sel.clear();render()});return}
-    if(e.target.closest('#bown')){const o=await teamOpts();o.push({sep:1},{v:'+',l:L.tmAdd,act:1},{v:'',l:L.unassign,act:1});openMenu(e.target.closest('#bown'),o,null,v=>{if(v==='+'){teamDlg();return}ids.forEach(id=>setCs(id,{ow:v||''}));sel.clear();render()});return}
+    if(e.target.closest('#bown')){const o=await teamOpts();o.push({sep:1});if(isAdm())o.push({v:'+',l:L.tmAdd,act:1});o.push({v:'',l:L.unassign,act:1});openMenu(e.target.closest('#bown'),o,null,v=>{if(v==='+'){teamDlg();return}ids.forEach(id=>setCs(id,{ow:v||''}));sel.clear();render()});return}
     if(e.target.closest('#bfav')){ids.forEach(id=>{const d={on:true,...stamp()};S.fav[id]=d;put('fav/'+id,d)});sel.clear();render();return}
     if(e.target.closest('#bclr')){sel.clear();render()}
   });
@@ -923,12 +924,12 @@ function bind(){
     const sb=e.target.closest('[data-st]');
     if(sb){const id=sb.dataset.st;openMenu(sb,STK.map(k=>({v:k,l:L.st[k],c:`var(--s-${k})`})),stOf(id),v=>{if(v!==stOf(id)){setStatus(id,v);render()}});return}
     const ow=e.target.closest('[data-own]');
-    if(ow){const id=ow.dataset.own;const o=await teamOpts();o.push({sep:1},{v:'+',l:L.tmAdd,act:1});if(cs(id).ow)o.push({v:'',l:L.unassign,act:1});openMenu(ow,o,cs(id).ow||null,v=>{if(v==='+'){teamDlg();return}setCs(id,{ow:v||''});render()});return}
+    if(ow){const id=ow.dataset.own;const o=await teamOpts();if(isAdm()||cs(id).ow)o.push({sep:1});if(isAdm())o.push({v:'+',l:L.tmAdd,act:1});if(cs(id).ow)o.push({v:'',l:L.unassign,act:1});openMenu(ow,o,cs(id).ow||null,v=>{if(v==='+'){teamDlg();return}setCs(id,{ow:v||''});render()});return}
     const r=e.target.closest('[data-fav]');
     if(r){const id=r.dataset.fav,cr=all().find(x=>x.id===id);const now=!isFav(cr);const d={on:now,...stamp()};S.fav[id]=d;put('fav/'+id,d);render();toast((now?L.toFav:L.toOut)+cr.n);return}
     const t=e.target.closest('[data-tag]');if(t){tagDlg(t.dataset.tag);return}
     const d=e.target.closest('[data-del]');
-    if(d){const id=d.dataset.del;if(d.dataset.sure){delete S.custom[id];put('custom/'+id,false);render()}else{d.dataset.sure=1;d.textContent=L.sure}}
+    if(d&&isAdm()){const id=d.dataset.del;if(d.dataset.sure){delete S.custom[id];put('custom/'+id,false);render()}else{d.dataset.sure=1;d.textContent=L.sure}}
   });
   $('#add').addEventListener('click',()=>{if(editable())addDlg()});
   $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]')){closeDlg();return}

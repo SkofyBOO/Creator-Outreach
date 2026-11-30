@@ -21,15 +21,23 @@
     ar: { title:'Creator Outreach', sub:'سجّل دخول بحساب جوجل عشان تفتح الصفحة.', signin:'تسجيل الدخول بجوجل',
       noAccess:'حسابك لسه مالوش صلاحية على الصفحة دي.', ask:'ابعت الإيميل ده للـ Owner عشان يضيفك:', signout:'تسجيل خروج',
       access:'👥 الصلاحيات', accessT:'مين يقدر يفتح الصفحة', email:'الإيميل', role:'الصلاحية', add:'ضيف', remove:'شيل',
-      editor:'Editor — يعدّل الحالات والنوتس', viewer:'Viewer — يشوف بس', owner:'Owner', close:'قفل', loading:'بيحمّل…',
+      owner:'Owner', close:'قفل', loading:'بيحمّل…',
       badEmail:'اكتب إيميل صحيح', popup:'المتصفح منع نافذة تسجيل الدخول. اسمح بالـ pop-ups للموقع ده (من أيقونة القفل جنب اللينك) وجرّب تاني.',imp:'⬆ استيراد داتا (ملف JSON)',impOk:'اتنقل: ',impErr:'الملف ده مش مظبوط', err:'حصلت مشكلة: ' },
     en: { title:'Creator Outreach', sub:'Sign in with your Google account to open the page.', signin:'Sign in with Google',
       noAccess:'Your account doesn\'t have access to this page yet.', ask:'Send this email to the owner so they can add you:', signout:'Sign out',
       access:'👥 Access', accessT:'Who can open this page', email:'Email', role:'Access', add:'Add', remove:'Remove',
-      editor:'Editor — can change statuses and notes', viewer:'Viewer — read only', owner:'Owner', close:'Close', loading:'Loading…',
+      owner:'Owner', close:'Close', loading:'Loading…',
       badEmail:'Enter a valid email', popup:'The browser blocked the sign-in window. Allow pop-ups for this site (lock icon next to the address) and try again.',imp:'⬆ Import data (JSON file)',impOk:'Imported: ',impErr:'That file is not valid', err:'Something went wrong: ' }
   };
   const t = k => (isAr() ? T.ar : T.en)[k];
+  const ROLES = [
+    { v:'admin',   l:'Admin',           d:'Campaigns, settings, creators, owners list and imports. Everything except access.' },
+    { v:'manager', l:'Creator Manager', d:'Statuses, notes, follow-ups, owners, video links, favorites, usernames. Can add creators.' },
+    { v:'viewer',  l:'Viewer',          d:'Sees everything and can download Excel. No edits.' }
+  ];
+  const roleOf = r => r === 'editor' ? 'admin' : (ROLES.some(x => x.v === r) ? r : 'viewer');
+  const roleLabel = r => r === 'owner' ? 'Owner' : ROLES.find(x => x.v === roleOf(r)).l;
+  const WRITE = ['owner', 'admin', 'editor', 'manager'], ADMIN = ['owner', 'admin', 'editor'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   /* ---------- gate (sign-in / no access) ---------- */
@@ -45,14 +53,36 @@
   .acct button{border:1px solid #3a3548;background:#24202e;color:#eee;border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer}
   .acct button:hover{border-color:#ff8a3d}
   .accd{position:fixed;inset:0;z-index:8500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-  .accd .ac{background:#1a1722;border:1px solid #2c2838;border-radius:16px;padding:20px;width:min(560px,100%);max-height:85vh;overflow:auto;color:#eee}
+  .accd .ac{background:#1a1722;border:1px solid #2c2838;border-radius:16px;padding:20px;width:min(640px,100%);max-height:85vh;overflow:auto;color:#eee}
   .accd h2{margin:0 0 12px;font-size:18px}.accd table{width:100%;border-collapse:collapse;margin-bottom:14px}
   .accd td{padding:8px 4px;border-bottom:1px solid #2c2838;font-size:14px}.accd td.e{direction:ltr;text-align:start}
   .accd select,.accd input{background:#0f0d14;color:#eee;border:1px solid #3a3548;border-radius:8px;padding:8px;font:inherit}
   .accd .row2{display:flex;gap:8px;flex-wrap:wrap}.accd .row2 input{flex:1 1 220px;direction:ltr}
   .accd .x{border:0;background:transparent;color:#ff6b7a;cursor:pointer;font:inherit}
   .accd .ft{display:flex;justify-content:flex-end;margin-top:14px}
-  .accd .msg{color:#ffb27a;font-size:13px;min-height:18px;margin-top:6px}`;
+  .accd .msg{color:#ffb27a;font-size:13px;min-height:18px;margin-top:6px}
+  .accd .sub{color:#a9a2b8;font-size:13px;margin:-4px 0 14px}
+  .acl{display:flex;flex-direction:column;border:1px solid #2c2838;border-radius:12px;overflow:hidden;margin-bottom:14px}
+  .acl .mr{display:grid;grid-template-columns:1fr 210px 74px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #2c2838}
+  .acl .mr:last-child{border-bottom:0}.acl .e{direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+  .acl .ow{display:flex;align-items:center;gap:8px;font-weight:700;padding:0 12px}.acl .dim{padding:10px;color:#8d869c}
+  .addrow{display:grid;grid-template-columns:1fr 210px auto;gap:8px}
+  .addrow input{background:#0f0d14;color:#eee;border:1px solid #3a3548;border-radius:10px;padding:10px 12px;font:inherit;min-width:0}
+  .addrow input:focus{outline:2px solid #ff8a3d;outline-offset:1px}
+  .rdd{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;background:#24202e;color:#eee;border:1px solid #3a3548;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;text-align:start}
+  .rdd:hover{border-color:#5a5370}.rdd[aria-expanded="true"]{border-color:#ff8a3d;box-shadow:0 0 0 3px rgba(255,138,61,.18)}
+  .rdd:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px}.rdd .rl{display:flex;align-items:center;gap:8px;white-space:nowrap}.rch{flex:none;opacity:.7}
+  .rdot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:#8d869c}
+  .r-owner{background:#ffc83c}.r-admin{background:#ff8a3d}.r-manager{background:#4aa3ff}.r-viewer{background:#8d869c}
+  .rmn{position:fixed;z-index:9600;background:#1f1b29;border:1px solid #3a3548;border-radius:14px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:2px}
+  .rmi{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:start;text-align:start;background:transparent;border:0;color:#eee;border-radius:10px;padding:10px;font:inherit;cursor:pointer}
+  .rmi .rdot{margin-top:5px}.rmi b{display:block;font-size:14px}.rmi small{display:block;color:#a9a2b8;font-size:12px;line-height:1.45;margin-top:2px}
+  .rmi em{font-style:normal;color:#ff8a3d;font-weight:700}.rmi:hover,.rmi:focus{background:#2a2537;outline:none}.rmi.on{background:#2a2537}
+  .accd .x{border:1px solid transparent;border-radius:8px;padding:6px 8px}.accd .x:hover{border-color:#5a2a33;background:rgba(255,77,94,.1)}
+  .rhelp{margin:10px 0 0;font-size:13px;color:#cfc9da}.rhelp summary{cursor:pointer;color:#a9a2b8}
+  .rhelp ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}.rhelp li{display:flex;gap:8px;align-items:baseline;line-height:1.45}
+  .accd .ft{justify-content:space-between;align-items:center}.accd .imp{cursor:pointer;font-size:13px}
+  @media (max-width:560px){.acl .mr,.addrow{grid-template-columns:1fr}}`;
   document.head.appendChild(css);
 
   let gateEl = null;
@@ -103,6 +133,7 @@
       catch (e) { role = null; }
       if (!role) { showNoAccess(u.email); return; }
       session = { uid: u.uid, email, name: u.displayName || u.email, role };
+      window.__coRole = role;
       try { await fs.doc('users/' + u.uid).set({ name: session.name, email, at: Date.now() }, { merge: true }); } catch (e) {}
       ungate(); account(); resolveSession(session);
       // creator list lives in Firestore (not in the public page source)
@@ -118,45 +149,94 @@
   function account(){
     let a = document.querySelector('.acct');
     if (!a) { a = document.createElement('div'); a.className = 'acct'; document.body.appendChild(a); }
-    a.innerHTML = `<span>${esc(session.email)}</span>${session.role === 'owner' ? `<button type="button" id="accb">${t('access')}</button>` : ''}<button type="button" id="acco">${t('signout')}</button>`;
+    a.innerHTML = `<span>${esc(session.email)} · <b>${roleLabel(session.role)}</b></span>${session.role === 'owner' ? `<button type="button" id="accb">${t('access')}</button>` : (ADMIN.includes(session.role) ? '<button type="button" id="accim">⬆ Import</button>' : '')}<button type="button" id="acco">${t('signout')}</button>`;
     a.querySelector('#acco').onclick = () => auth.signOut();
     const b = a.querySelector('#accb'); if (b) b.onclick = accessDlg;
+    const im = a.querySelector('#accim'); if (im) im.onclick = importDlg;
   }
+  /* custom dropdown (matches the page's menus) */
+  const CHEV = '<svg class="rch" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let openDD = null;
+  function closeDD(){ if (openDD) { openDD.m.remove(); openDD.b.setAttribute('aria-expanded', 'false'); openDD = null; } }
+  document.addEventListener('click', e => { if (openDD && !openDD.m.contains(e.target) && !openDD.b.contains(e.target)) closeDD(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openDD) { const b = openDD.b; closeDD(); b.focus(); e.stopPropagation(); } }, true);
+  const ddBtn = (val, attrs) => `<button type="button" class="rdd" aria-haspopup="listbox" aria-expanded="false" data-v="${val}" ${attrs || ''}><span class="rl"><i class="rdot r-${roleOf(val)}"></i>${roleLabel(val)}</span>${CHEV}</button>`;
+  function openRoleMenu(btn, onPick){
+    if (openDD && openDD.b === btn) { closeDD(); return; }
+    closeDD();
+    const cur = roleOf(btn.dataset.v);
+    const m = document.createElement('div'); m.className = 'rmn'; m.setAttribute('role', 'listbox');
+    m.innerHTML = ROLES.map(r => `<button type="button" role="option" class="rmi${r.v === cur ? ' on' : ''}" aria-selected="${r.v === cur}" data-v="${r.v}"><i class="rdot r-${r.v}"></i><span><b>${r.l}</b><small>${r.d}</small></span>${r.v === cur ? '<em>✓</em>' : ''}</button>`).join('');
+    document.body.appendChild(m);
+    const rc = btn.getBoundingClientRect(), mw = Math.max(rc.width, 320);
+    let left = Math.min(rc.left, window.innerWidth - mw - 8), top = rc.bottom + 6;
+    m.style.width = mw + 'px'; m.style.left = Math.max(8, left) + 'px';
+    const mh = m.offsetHeight; if (top + mh > window.innerHeight - 8 && rc.top - mh - 6 > 8) top = rc.top - mh - 6;
+    m.style.top = top + 'px';
+    btn.setAttribute('aria-expanded', 'true'); openDD = { m, b: btn };
+    m.addEventListener('click', e => { const it = e.target.closest('[data-v]'); if (!it) return; const v = it.dataset.v; closeDD(); btn.dataset.v = v; btn.querySelector('.rl').innerHTML = `<i class="rdot r-${v}"></i>${roleLabel(v)}`; onPick && onPick(v); btn.focus(); });
+    m.addEventListener('keydown', e => { const it = [...m.querySelectorAll('.rmi')], i = it.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); } else if (e.key === 'Tab') closeDD(); });
+    (m.querySelector('.rmi.on') || m.querySelector('.rmi')).focus({ preventScroll: true });
+  }
+
+  async function importFile(f, msg){
+    let docs; try { docs = JSON.parse(await f.text()); } catch (x) { msg.textContent = t('impErr'); return; }
+    if (!docs || typeof docs !== 'object' || Array.isArray(docs)) { msg.textContent = t('impErr'); return; }
+    const paths = Object.keys(docs).filter(p => /^[A-Za-z0-9_-]+\/[^/]+$/.test(p) && !p.startsWith('members/') && !p.startsWith('users/'));
+    let n = 0;
+    for (const p of paths) { try { await fs.doc(p).set(docs[p], { merge: true }); n++; msg.textContent = t('impOk') + n + ' / ' + paths.length; } catch (x) { msg.textContent = t('err') + p + ' — ' + (x.code || x.message); return; } }
+    msg.textContent = t('impOk') + n + ' / ' + paths.length + ' ✓';
+  }
+
   function accessDlg(){
-    const w = document.createElement('div'); w.className = 'accd'; w.dir = isAr() ? 'rtl' : 'ltr';
-    w.innerHTML = `<div class="ac" role="dialog" aria-modal="true" aria-label="${t('accessT')}"><h2>${t('accessT')}</h2><table><tbody id="accl"><tr><td>${t('loading')}</td></tr></tbody></table>
-      <div class="row2"><input id="acce" type="email" placeholder="name@gmail.com" aria-label="${t('email')}"><select id="accr" aria-label="${t('role')}"><option value="editor">${t('editor')}</option><option value="viewer">${t('viewer')}</option></select><button type="button" class="gbtn" id="acca">${t('add')}</button></div>
-      <div class="msg" id="accm"></div><div class="ft" style="justify-content:space-between"><label class="gbtn sec" style="cursor:pointer">${t('imp')}<input type="file" id="accf" accept=".json,application/json" hidden></label><button type="button" class="gbtn sec" id="accc">${t('close')}</button></div></div>`;
+    const w = document.createElement('div'); w.className = 'accd'; w.dir = 'ltr';
+    w.innerHTML = `<div class="ac" role="dialog" aria-modal="true" aria-labelledby="acct"><h2 id="acct">${t('accessT')}</h2>
+      <p class="sub">People sign in with Google. Only the emails listed here can open the page.</p>
+      <div class="acl" id="accl"><div class="dim">${t('loading')}</div></div>
+      <div class="addrow"><input id="acce" type="email" placeholder="name@gmail.com" aria-label="${t('email')}">${ddBtn('manager', 'id="accr" aria-label="' + t('role') + '"')}<button type="button" class="gbtn" id="acca">${t('add')}</button></div>
+      <div class="msg" id="accm" role="status"></div>
+      <details class="rhelp"><summary>What can each role do?</summary><ul>${ROLES.map(r => `<li><i class="rdot r-${r.v}"></i><b>${r.l}:</b> ${r.d}</li>`).join('')}<li><i class="rdot r-owner"></i><b>Owner:</b> everything, including who has access.</li></ul></details>
+      <div class="ft"><label class="gbtn sec imp">${t('imp')}<input type="file" id="accf" accept=".json,application/json" hidden></label><button type="button" class="gbtn sec" id="accc">${t('close')}</button></div></div>`;
     document.body.appendChild(w);
-    const close = () => { unsub && unsub(); w.remove(); };
+    const close = () => { closeDD(); unsub && unsub(); w.remove(); document.removeEventListener('keydown', esc1, true); };
+    const esc1 = e => { if (e.key === 'Escape' && !openDD) close(); };
+    document.addEventListener('keydown', esc1, true);
     w.addEventListener('click', e => { if (e.target === w) close(); });
     w.querySelector('#accc').onclick = close;
     const list = w.querySelector('#accl'), msg = w.querySelector('#accm');
-    const roleSel = (r, e) => `<select data-e="${esc(e)}"><option value="editor"${r === 'editor' ? ' selected' : ''}>${t('editor')}</option><option value="viewer"${r !== 'editor' ? ' selected' : ''}>${t('viewer')}</option></select>`;
+    const setRole = async (em, v) => { try { await fs.doc('members/' + em).set({ role: v, by: session.email, at: Date.now() }, { merge: true }); msg.textContent = em + ' → ' + roleLabel(v); } catch (x) { msg.textContent = t('err') + (x.code || x.message); } };
     const unsub = fs.collection('members').onSnapshot(s => {
-      const rows = [];
-      s.docs.sort((a, b) => a.id.localeCompare(b.id)).forEach(d => (d.data() || {}).role === 'owner' ? rows.unshift(`<tr><td class="e">${esc(d.id)}</td><td>${t('owner')}</td><td></td></tr>`) : rows.push(`<tr><td class="e">${esc(d.id)}</td><td>${roleSel((d.data() || {}).role, d.id)}</td><td><button type="button" class="x" data-x="${esc(d.id)}">${t('remove')}</button></td></tr>`));
-      list.innerHTML = rows.join('');
+      const own = [], rest = [];
+      s.docs.sort((a, b) => a.id.localeCompare(b.id)).forEach(d => { const r = (d.data() || {}).role;
+        if (r === 'owner') own.push(`<div class="mr"><span class="e">${esc(d.id)}</span><span class="ow"><i class="rdot r-owner"></i>Owner</span><span></span></div>`);
+        else rest.push(`<div class="mr"><span class="e">${esc(d.id)}</span>${ddBtn(r, 'data-e="' + esc(d.id) + '" aria-label="Role for ' + esc(d.id) + '"')}<button type="button" class="x" data-x="${esc(d.id)}" aria-label="Remove ${esc(d.id)}">${t('remove')}</button></div>`); });
+      list.innerHTML = own.concat(rest).join('') || `<div class="dim">—</div>`;
     }, e => { msg.textContent = t('err') + (e.code || e.message); });
-    list.addEventListener('change', async e => { const s = e.target.closest('select[data-e]'); if (!s) return;
-      try { await fs.doc('members/' + s.dataset.e).set({ role: s.value, by: session.email, at: Date.now() }, { merge: true }); } catch (x) { msg.textContent = t('err') + (x.code || x.message); } });
-    list.addEventListener('click', async e => { const x = e.target.closest('[data-x]'); if (!x) return;
-      try { await fs.doc('members/' + x.dataset.x).delete(); } catch (y) { msg.textContent = t('err') + (y.code || y.message); } });
-    w.querySelector('#accf').onchange = async e => {
-      const f = e.target.files && e.target.files[0]; if (!f) return;
-      let docs; try { docs = JSON.parse(await f.text()); } catch (x) { msg.textContent = t('impErr'); return; }
-      if (!docs || typeof docs !== 'object' || Array.isArray(docs)) { msg.textContent = t('impErr'); return; }
-      const paths = Object.keys(docs).filter(p => /^[A-Za-z0-9_-]+\/[^/]+$/.test(p) && !p.startsWith('members/') && !p.startsWith('users/'));
-      let n = 0;
-      for (const p of paths) { try { await fs.doc(p).set(docs[p], { merge: true }); n++; msg.textContent = t('impOk') + n + ' / ' + paths.length; } catch (x) { msg.textContent = t('err') + p + ' — ' + (x.code || x.message); return; } }
-      msg.textContent = t('impOk') + n + ' / ' + paths.length + ' ✓';
-    };
-    w.querySelector('#acca').onclick = async () => {
+    list.addEventListener('click', async e => {
+      const b = e.target.closest('.rdd[data-e]'); if (b) { openRoleMenu(b, v => setRole(b.dataset.e, v)); return; }
+      const x = e.target.closest('[data-x]'); if (!x) return;
+      if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = 'Sure?'; setTimeout(() => { if (x.isConnected) { delete x.dataset.sure; x.textContent = t('remove'); } }, 3000); return; }
+      try { await fs.doc('members/' + x.dataset.x).delete(); msg.textContent = x.dataset.x + ' removed'; } catch (y) { msg.textContent = t('err') + (y.code || y.message); } });
+    const rb = w.querySelector('#accr'); rb.onclick = () => openRoleMenu(rb);
+    w.querySelector('#accf').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) importFile(f, msg); };
+    const add = async () => {
       const em = lower(w.querySelector('#acce').value);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || em === session.email) { msg.textContent = t('badEmail'); return; }
-      try { await fs.doc('members/' + em).set({ role: w.querySelector('#accr').value, by: session.email, at: Date.now() }); w.querySelector('#acce').value = ''; msg.textContent = ''; }
+      try { await fs.doc('members/' + em).set({ role: rb.dataset.v, by: session.email, at: Date.now() }); w.querySelector('#acce').value = ''; msg.textContent = em + ' added as ' + roleLabel(rb.dataset.v); }
       catch (y) { msg.textContent = t('err') + (y.code || y.message); }
     };
+    w.querySelector('#acca').onclick = add;
+    w.querySelector('#acce').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+    setTimeout(() => w.querySelector('#acce').focus(), 0);
+  }
+  function importDlg(){ // admins (not owner) get import without the access list
+    const w = document.createElement('div'); w.className = 'accd'; w.dir = 'ltr';
+    w.innerHTML = `<div class="ac" role="dialog" aria-modal="true" aria-label="Import"><h2>Import data</h2><p class="sub">Adds or updates records from a JSON file. Existing fields not in the file are kept.</p><div class="msg" id="accm" role="status"></div><div class="ft"><label class="gbtn sec imp">${t('imp')}<input type="file" id="accf" accept=".json,application/json" hidden></label><button type="button" class="gbtn sec" id="accc">${t('close')}</button></div></div>`;
+    document.body.appendChild(w);
+    const msg = w.querySelector('#accm');
+    w.querySelector('#accc').onclick = () => w.remove(); w.addEventListener('click', e => { if (e.target === w) w.remove(); });
+    w.querySelector('#accf').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) importFile(f, msg); };
   }
 
   /* ---------- the `claude.use` interface the page expects ---------- */
@@ -177,7 +257,7 @@
   const names = {};
   const userApi = {
     id: async () => session && session.uid,
-    can: async what => !!session && (what !== 'data.write' || session.role === 'owner' || session.role === 'editor'),
+    can: async what => !!session && (what !== 'data.write' || WRITE.includes(session.role)),
     profiles: async ids => {
       const out = {};
       await Promise.all(ids.map(async i => {
