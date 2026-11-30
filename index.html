@@ -290,7 +290,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  vvPh:'مشاهدات الفيديو',
  sumT:'📊 ملخص الكامبين',sumC:'اتواصلنا',sumR:'ردّوا',sumA:'وافقوا',sumU:'نزّلوا',sumV:'إجمالي المشاهدات',sumCost:'التكلفة',sumE:'متوسط CPM',sumRate:'نسبة الرد',byTier:'حسب الـ Tier',byGroup:'الفئة',nonEn:'(غير الإنجليزي)',accRate:'نسبة الموافقة',byGenre:'حسب النوع',sumNone:'لسه مفيش تواصل في الكامبين ده.',
  msg:'💬 رسائل',msgT:'رسائل جاهزة',msgOut:'رسالة التواصل',msgDet:'شرح الكامبين',close:'قفل',
- fGame:'اسم الماب',fLink:'لينك الماب',fCpm:'CPM لكل 1000 مشاهدة ($)',fTpl:'تعديل الرسائل',fTplEn:'إنجليزي',fTplAr:'عربي',tplHint:'سيبها فاضية والرسايل هتتكتب أوتوماتيك بصياغة مختلفة شوية لكل كريتور (أحسن عشان السبام). لو كتبت رسالة هنا هتتبعت هي هي للكل. تقدر تستخدم {name} و{game} و{type} و{link} و{cpm}',tplAuto:'أوتوماتيك: صياغة مختلفة شوية لكل كريتور',reword:'صياغة تانية',varNote:'كل كريتور بياخد صياغة مختلفة شوية من نفس الرسالة عشان المنصة ما تعتبرهاش سبام.',
+ fGame:'اسم الماب',fLink:'لينك الماب',fCpm:'CPM لكل 1000 مشاهدة ($)',fTpl:'تعديل الرسائل',fTplEn:'إنجليزي',fTplAr:'عربي',tplHint:'سيبها فاضية والرسايل هتتكتب أوتوماتيك بصياغة مختلفة شوية لكل كريتور (أحسن عشان السبام). لو كتبت رسالة هنا هتتبعت هي هي للكل. تقدر تستخدم {name} و{game} و{type} و{link} و{cpm}',tplAuto:'أوتوماتيك: صياغة مختلفة شوية لكل كريتور',reword:'صياغة تانية',styFr:'ودّية',styPro:'رسمية',varNote:'كل كريتور بياخد صياغة مختلفة شوية من نفس الرسالة عشان المنصة ما تعتبرهاش سبام.',
  sel:n=>`${n} متحدد`,bulkSt:'غيّر الحالة',bulkFav:'⭐ Favorite',bulkClear:'إلغاء',selAll:'تحديد الكل',
  vList:'قايمة',vBoard:'لوحة',boardHint:'اسحب الكارت لعمود تاني عشان تغيّر حالته.',
  cancel:'إلغاء',saveB:'حفظ',copied:'اتنسخ: ',noCopy:'النسخ مش متاح — حدّد النص وانسخه',added:'اتضاف ',csvOk:'اتنسخ — اعمل Paste في أول خانة في الشيت',csvNo:'النسخ مش متاح هنا',campMade:'اتعمل كامبين: '},
@@ -322,7 +322,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  vvPh:'Video views',
  sumT:'📊 Campaign summary',sumC:'Contacted',sumR:'Replied',sumA:'Accepted',sumU:'Uploaded',sumV:'Total views',sumCost:'Cost',sumE:'Avg CPM',sumRate:'Reply rate',byTier:'By tier',byGroup:'Group',nonEn:'(non-English)',accRate:'Accept rate',byGenre:'By genre',sumNone:'No outreach in this campaign yet.',
  msg:'💬 Messages',msgT:'Ready messages',msgOut:'Outreach',msgDet:'Campaign details',close:'Close',
- fGame:'Game name',fLink:'Game link',fCpm:'CPM per 1,000 views ($)',fTpl:'Edit messages',fTplEn:'English',fTplAr:'Arabic',tplHint:'Leave these empty and messages are written automatically with slightly different wording for each creator (safer against spam filters). If you type a message here, everyone gets that exact text. You can use {name}, {game}, {type}, {link} and {cpm}',tplAuto:'Automatic: slightly different wording per creator',reword:'Another wording',varNote:'Each creator gets a slightly different wording of the same message, so platforms are less likely to flag it as spam.',
+ fGame:'Game name',fLink:'Game link',fCpm:'CPM per 1,000 views ($)',fTpl:'Edit messages',fTplEn:'English',fTplAr:'Arabic',tplHint:'Leave these empty and messages are written automatically with slightly different wording for each creator (safer against spam filters). If you type a message here, everyone gets that exact text. You can use {name}, {game}, {type}, {link} and {cpm}',tplAuto:'Automatic: slightly different wording per creator',reword:'Another wording',styFr:'Friendly',styPro:'Professional',varNote:'Each creator gets a slightly different wording of the same message, so platforms are less likely to flag it as spam.',
  sel:n=>`${n} selected`,bulkSt:'Set status',bulkFav:'⭐ Favorite',bulkClear:'Clear',selAll:'Select all',
  vList:'List',vBoard:'Board',boardHint:'Drag a card to another column to change its status.',
  cancel:'Cancel',saveB:'Save',copied:'Copied: ',noCopy:'Copy isn\'t available — select the text and copy it',added:'Added ',csvOk:'Copied — paste into the first cell of your sheet',csvNo:'Copy isn\'t available here',campMade:'Campaign created: '}};
@@ -696,6 +696,20 @@ const VAR={
      "التفاصيل: بتنزّل فيديو عن {game}، وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). تقدر تشوف الماب من هنا: {link}. لو موافق قولّي!",
      "التفاصيل ببساطة: فيديو عن {game}، وبندفع ${cpm} على كل 1000 مشاهدة (CPM). جرّب الماب من هنا: {link}. لو تمام قولّي ونبدأ!",
      "المطلوب فيديو عن {game}، والدفع ${cpm} لكل 1000 مشاهدة (CPM). لينك الماب: {link}. مستني ردّك!"]}};
+const FRV={
+ en:{g:["Hey {name}! How's it going?","Yo {name}! Hope you're good bro.","Hey {name}, how've you been?","What's up {name}! Hope all's good.","Hey {name}! Hope you're doing well bro.","Yo {name}, how's everything going?","Hey {name}! How are things?"],
+  n:["We've got a new campaign for {game} ({type0}).","New campaign just dropped for {game} ({type0}).","We're running a new campaign for {game}, {type}.","Got a new campaign coming up for {game} ({type0}).","We just started a new campaign for {game}, {type}.","There's a new campaign going on for {game} ({type0})."],
+  w:["Would love to have you on it.","We'd love to have you on this one.","Would be great to have you on it."],
+  a:["Down to make a video on it?","You in?","Down for a video on it?","Wanna make a video on it?","Would you be down to make a video on it?","Up for a video on it?"],
+  d:["It's ${cpm} per 1,000 views (CPM). Here's the game: {link}. Let me know!","Rate is ${cpm} per 1,000 views (CPM). Game link: {link}","${cpm} per 1K views (CPM) on this one. Game: {link}. Let me know!","Pays ${cpm} per 1,000 views (CPM). You can check the game here: {link}."]},
+ ar:{g:["إزيك يا {name}، عامل إيه؟","أخبارك إيه يا {name}؟","أهلًا يا {name}، إيه الأخبار؟","إزيك يا {name}؟ عامل إيه؟","هلا {name}، أخبارك إيه؟"],
+  n:["عندنا كامبين جديد لـ{game}، {type}.","نازلين بكامبين جديد لـ{game} ({type}).","فيه كامبين جديد شغال على {game}، {type}.","بدأنا كامبين جديد لـ{game}، {type}."],
+  w:["وحابين تكون معانا فيه.","ونفسنا تكون معانا فيه."],
+  a:["تحب تنزّل عنه فيديو؟","تعمل عنه فيديو؟","إيه رأيك تنزّل عنه فيديو؟","حابب تعمل عنه فيديو؟"],
+  d:["السعر ${cpm} لكل 1000 مشاهدة (CPM). ده لينك الماب: {link}. قولّي!","الكامبين ده ${cpm} على كل 1000 مشاهدة (CPM). لينك الماب: {link}.","${cpm} لكل 1000 مشاهدة (CPM)، وده الماب: {link}. قولّي رأيك!"]}};
+function friendlyMsg(kind,c,C,ml,shift){const V=FRV[ml],base='fr|'+c.id+'|'+C.id+'|'+(shift||0),pick=(arr,k)=>arr[hashStr(base+'|'+k)%arr.length];
+  if(kind==='d')return pick(V.d,5);
+  const w=hashStr(base+'|w')%100<50;return [pick(V.g,0),pick(V.n,1),w?pick(V.w,2):'',pick(V.a,3)].filter(Boolean).join(' ')}
 function hashStr(t){let h=2166136261;for(const ch of String(t)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function mainPlat(c){const P=[['tt',c.tt],['yt',c.yt],['ig',c.ig]].filter(x=>x[1]&&x[1][1]);P.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));return P.length?P[0][0]:(c.yt?'yt':c.tt?'tt':c.ig?'ig':'')}
 function contentOf(c,ml,h){const pl=mainPlat(c),g=genres(c);
@@ -709,7 +723,8 @@ function autoMsg(kind,c,C,ml,shift){const V=VAR[ml],base=c.id+'|'+C.id+'|'+(shif
   else t=[pick(V.g,0),hook?pick(V.h,6):'',pick(V.i,1)+(hook?pick(V.fg,4):pick(V.fc.concat(V.fg),4)),val?pick(V.v,7):'',val?pick(V.aq,2):pick(V.ap,2),pick(V.c,3)].filter(Boolean).join(' ');
   const ct=contentOf(c,ml,h>>>11);t=t.replace(/\{content\}/g,ct);
   return t.charAt(0).toUpperCase()+t.slice(1).replace(/([.!?] )([a-z])/g,(m,p,l)=>p+l.toUpperCase())}
-function msgFor(kind,c,C,ml,shift){const k=(ml==='ar'?'a':'m')+(kind==='d'?'d':'o');const custom=C[k];
+function msgFor(kind,c,C,ml,shift,style){if(style==='fr')return fillTpl(friendlyMsg(kind,c,C,ml,shift),c,C,ml);
+  const k=(ml==='ar'?'a':'m')+(kind==='d'?'d':'o');const custom=C[k];
   return fillTpl(isAutoTpl(custom,k)?autoMsg(kind,c,C,ml,shift):custom,c,C,ml)}
 function campDlg(edit){
   const C=edit?camp():{n:'',g:ui.gn||'horror'};if(!C)return;const cp=Object.assign({},DEFCPM,C.cpm||{});
@@ -730,17 +745,18 @@ function fillTpl(t,c,C,ml){
   const link=C.gl||'';let x=String(t||'');
   if(!link)x=x.replace(/[^.!؟?\n]*\{link\}[^.!؟?\n]*[.!؟?]?\s*/g,'');
   const cp=cpmOf(c,C);
-  return x.replace(/\{type\}/g,(ml==='ar'?TYPE_AR[C.g]:TYPE_EN[C.g])||(ml==='ar'?'ماب روبلوكس':'a Roblox game')).replace(/\{name\}/g,nickOf(c)||c.n).replace(/\{game\}/g,C.gm||C.n).replace(/\{link\}/g,link).replace(/\{cpm\}/g,cp.toFixed(2)).trim();
+  const t0=((ml==='ar'?TYPE_AR[C.g]:TYPE_EN[C.g])||(ml==='ar'?'ماب روبلوكس':'a Roblox game')).replace(/^an? /,'');x=x.replace(/\{type0\}/g,t0);return x.replace(/\{type\}/g,(ml==='ar'?TYPE_AR[C.g]:TYPE_EN[C.g])||(ml==='ar'?'ماب روبلوكس':'a Roblox game')).replace(/\{name\}/g,nickOf(c)||c.n).replace(/\{game\}/g,C.gm||C.n).replace(/\{link\}/g,link).replace(/\{cpm\}/g,cp.toFixed(2)).trim();
 }
 function msgDlg(id){
   const c=all().find(x=>x.id===id),C=camp();if(!c||!C)return;
-  let ml=c.g==='AR'?'ar':'en',sh=0;
-  const body=()=>{const o=msgFor('o',c,C,ml,sh),d=msgFor('d',c,C,ml,sh);
-    return `<div class="seg mls"><button type="button" data-ml="en" aria-pressed="${ml==='en'}">English</button><button type="button" data-ml="ar" aria-pressed="${ml==='ar'}">عربي</button></div><button type="button" class="btn rew" data-rew="1">🔀 ${L.reword}</button><p class="dim msgnote">${L.varNote}</p>
+  let ml=c.g==='AR'?'ar':'en',sh=0,sty=isFav(c)?'fr':'pro';
+  const body=()=>{const o=msgFor('o',c,C,ml,sh,sty),d=msgFor('d',c,C,ml,sh,sty);
+    return `<div class="seg mls"><button type="button" data-ml="en" aria-pressed="${ml==='en'}">English</button><button type="button" data-ml="ar" aria-pressed="${ml==='ar'}">عربي</button></div>${isFav(c)?`<div class="seg mls" style="margin-inline-start:8px"><button type="button" data-sty="fr" aria-pressed="${sty==='fr'}">😄 ${L.styFr}</button><button type="button" data-sty="pro" aria-pressed="${sty==='pro'}">💼 ${L.styPro}</button></div>`:''}<button type="button" class="btn rew" data-rew="1">🔀 ${L.reword}</button><p class="dim msgnote">${L.varNote}</p>
     ${[[L.msgOut,o],[L.msgDet,d]].map(([h,t],i)=>`<div class="msgb"><div class="msgh"><b>${i+1}. ${h}</b><button type="button" class="cp" data-cpm="${i}">${L.copy}</button></div><p dir="${ml==='ar'?'rtl':'ltr'}">${esc(t)}</p></div>`).join('')}`};
   openDlg(`${L.msgT} — ${esc(c.n)}`,`<div id="msgw">${body()}</div>`,null,'',true);
   const w=$('#msgw');
   w.addEventListener('click',async e=>{const b=e.target.closest('[data-ml]');if(b){ml=b.dataset.ml;w.innerHTML=body();return}
+    const sb=e.target.closest('[data-sty]');if(sb){sty=sb.dataset.sty;w.innerHTML=body();return}
     if(e.target.closest('[data-rew]')){sh++;w.innerHTML=body();return}
     const cb=e.target.closest('[data-cpm]');if(cb){const t=w.querySelectorAll('.msgb p')[+cb.dataset.cpm].textContent;try{await navigator.clipboard.writeText(t);toast(L.copied+t.slice(0,40)+'…')}catch(x){toast(L.noCopy)}}});
 }
