@@ -363,7 +363,9 @@ const nickOf=c=>(S.nick[c.id]&&S.nick[c.id].a)||'';const duOf=c=>(S.nick[c.id]&&
 const isFav=c=>(c.id in S.fav)?!!S.fav[c.id].on:!!c.ref;
 const csKey=(k,id)=>k+'__'+id;
 const cs=(id,k)=>{const C=k||camp()?.id;return C?(S.cs[csKey(C,id)]||{}):{}};
-const stOf=id=>cs(id).st||'new';
+// "Couldn't reach out" follows the creator into every campaign until someone sets a real status
+const unreachAny=id=>Object.values(S.cs).some(d=>d&&d.cr===id&&d.st==='unreachable');
+const stOf=id=>{const s=cs(id).st||'new';return s==='new'&&unreachAny(id)?'unreachable':s};
 const note=c=>lang==='en'?(c.ce||c.c):c.c;
 const nameOf=id=>id&&id===me?(lang==='en'?'you':'إنت'):(names[id]||L.someone);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -430,7 +432,7 @@ function pool(){
     return true});
 }
 function filtered(){
-  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):(!isFav(c)&&(ui.v==='out'||stOf(c.id)===ui.v)));
+  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):(!isFav(c)&&(ui.v==='out'?stOf(c.id)!=='unreachable':stOf(c.id)===ui.v)));
   const by={
     def:(a,b)=>(GO[a.g]-GO[b.g])||(reach(b)-reach(a)),
     t1:(a,b)=>(TRO[tierOf(a)]-TRO[tierOf(b)])||(((a.g==='EN')?1:0)-((b.g==='EN')?1:0))||(reach(b)-reach(a)),
@@ -541,10 +543,10 @@ function renderTop(){
   $('#cp').disabled=!CL.length&&!editable();
   $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
-  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={};STK.forEach(k=>cnt[k]=0);O.forEach(c=>cnt[stOf(c.id)]++);
+  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={};STK.forEach(k=>cnt[k]=0);O.forEach(c=>cnt[stOf(c.id)]++);const Oreach=O.filter(c=>stOf(c.id)!=='unreachable');
   const blk=(k,n,lab,col)=>`<button type="button" class="blk${k==='fav'?' rb':''}" style="--c:${col}" data-v="${k}" aria-pressed="${ui.v===k}"><b>${n}</b><span>${lab}</span></button>`;
   const D=P.filter(c=>isDue(c.id)).length;
-  $('#shelf').innerHTML=blk('out',O.length,L.out,'var(--ink)')+STK.map(k=>blk(k,cnt[k],L.st[k],`var(--s-${k})`)).join('')+blk('due',D,L.due,'#ff8a3d')+blk('fav',F.length,L.favT,'var(--yel)');
+  $('#shelf').innerHTML=blk('out',Oreach.length,L.out,'var(--ink)')+STK.map(k=>blk(k,cnt[k],L.st[k],`var(--s-${k})`)).join('')+blk('due',D,L.due,'#ff8a3d')+blk('fav',F.length,L.favT,'var(--yel)');
   const C2=camp();$('#sumh').textContent=C2?' — '+C2.n:'';if($('#sum').open)$('#sumb').innerHTML=summary();
   $('#vsw').querySelectorAll('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',ui.view===b.dataset.vw));
   const fc={};STK.forEach(k=>fc[k]=0);F.forEach(c=>fc[stOf(c.id)]++);
@@ -616,7 +618,10 @@ function setCs(id,patch){
 }
 const ntTimers={};
 function addLog(id,e){const C=camp();if(!C||!editable())return;const lid='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const d=Object.assign({c:C.id,cr:id},e,stamp());S.logs[lid]=d;put('logs/'+lid,d)}
-function setStatus(id,v){const cur=cs(id);if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&v!=='new')p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
+function setStatus(id,v){const cur=cs(id);if(v===stOf(id))return;
+  // any real status (or resetting to Not contacted) clears "Couldn't reach out" in the other campaigns too
+  if(v!=='unreachable'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='unreachable'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
+  if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&v!=='new'&&v!=='unreachable')p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
 function teamAll(){const m={};Object.entries(DEFTEAM).forEach(([k,n])=>m[k]={id:k,n});Object.entries(S.team).forEach(([k,v])=>{if(v&&v.n)m[k]={id:k,n:v.n,off:!!v.off}});return Object.values(m)}
 const teamList=()=>teamAll().filter(x=>!x.off);
 function ownName(ow){if(!ow)return '';if(String(ow).startsWith('t:')){const t=teamAll().find(x=>x.id===ow.slice(2));return t?t.n:'—'}return nameOf(ow)}
@@ -778,7 +783,7 @@ function sheetRows(){
     const ln=c.g==='EN'?'':(LANGN[c.g]||OTL[c.id]||'Other');
     let up='',at=-1;CL.forEach(k=>{const s=cs(c.id,k.id);if(s.n&&(s.at||0)>at){at=s.at||0;up=s.n}});
     const r=[{t:c.n+(nickOf(c)?` (${nickOf(c)})`:'')},{t:link(c),url:1},{t:(c.d||[]).map(d=>String(d).replace(/^user:/,'')).join(', ')},{t:(c.e||[]).join(', ')},{t:reach(c)||'',num:1},{t:avgV(c)||'',num:1},{t:lg,dv:'lang'},{t:ln},{t:up}];
-    CL.forEach(k=>{const s=cs(c.id,k.id);r.push({t:XST[STK.includes(s.st)?s.st:'new'],dv:'st'},{t:s.v||'',url:/^https:\/\//i.test(s.v||'')?1:0})});
+    CL.forEach(k=>{const s=cs(c.id,k.id);const sx=(s.st||'new')==='new'&&unreachAny(c.id)?'unreachable':s.st;r.push({t:XST[STK.includes(sx)?sx:'new'],dv:'st'},{t:s.v||'',url:/^https:\/\//i.test(s.v||'')?1:0})});
     return r});
   return {head,rows};
 }
