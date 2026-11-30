@@ -668,32 +668,47 @@ const OLDTPL=["Hey {name}! 👋 We're launching a new Roblox map called {game} a
 const isAutoTpl=(t,k)=>!t||t===TPL[k]||OLDTPL.includes(t);
 // per-creator variations: same message, a few words changed
 const VAR={
- en:{g:["Hey {name}! 👋","Hi {name}! 👋","Hey {name}, hope you're doing well!","Hi {name}, hope all's good!","Hey {name}!"],
-  i:["We're looking for creators to promote {type} called {game}","We're reaching out to a few creators to promote {type} called {game}","We're currently looking for creators to showcase {type} called {game}","We're teaming up with a few creators to promote {type} called {game}"],
-  f:[", and we think it would fit your content perfectly.",", and we think it'd be a great fit for {content}.",", and after checking out {content}, we think it'd fit perfectly.",", and we honestly think it would fit {content} really well."],
-  a:["Open to a paid video?","Would you be open to a paid video?","Are you open to doing a paid video?","Would you be interested in a paid video about it?"],
-  c:["If you're interested, please let me know so I can send you the details.","If you're interested, let me know and I'll send over the details.","If that sounds good, just let me know and I'll send you all the details.","Let me know if you're interested and I'll share the details."],
+ en:{g:["Hey {name}! 👋","Hi {name}! 👋","Hey {name}, hope you're doing well!","Hi {name}, hope all's good!","Hey {name}!","Hi {name}, hope your week's going great!","Hey {name}, hope you're having a good one!","Hi {name}! Hope you're doing great."],
+  h:["Been watching {content} and really like your style.","Love what you've been doing with {content}.","Really enjoyed {content} lately.","Big fan of the energy in {content}.","We came across {content} and loved it.","{content} have a great vibe, which is exactly what we're looking for."],
+  i:["We're looking for creators to promote {type} called {game}","We're reaching out to a few creators to promote {type} called {game}","We're currently looking for creators to showcase {type} called {game}","We're teaming up with a few creators to promote {type} called {game}","We're working with a small group of creators to promote {type} called {game}","We're partnering with creators to get the word out about {type} called {game}","We're putting together a creator campaign for {type} called {game}","We'd love to have you on board to promote {type} called {game}"],
+  fc:[", and we think it'd be a great fit for {content}.",", and after checking out {content}, we think it'd fit perfectly.",", and we honestly think it would fit {content} really well."],
+  fg:[", and we think it would fit your content perfectly.",", and we think you'd be a perfect fit.",", and your style would be a great match for it.",", and we think your audience would really enjoy it.",", and it feels like a natural fit for your page."],
+  v:["It's a paid collab, and you'd earn based on your views.","You'd get paid per view, so the more the video does, the more you make.","Payment is based on views, so it grows with how well the video performs.","It's a paid partnership, paid per 1,000 views."],
+  ap:["Open to a paid video?","Would you be open to a paid video?","Are you open to doing a paid video?","Would you be interested in a paid video about it?","Would you be up for a paid video on it?","Any chance you'd be open to a paid video?"],
+  aq:["Would you be up for it?","Would you like to make a video on it?","Would that be something you'd be open to?","Sound like something you'd be into?","Would you be up for making a video on it?"],
+  c:["If you're interested, please let me know so I can send you the details.","If you're interested, let me know and I'll send over the details.","If that sounds good, just let me know and I'll send you all the details.","Let me know if you're interested and I'll share the details.","If you're interested, just reply here and I'll send everything over.","If it sounds interesting, let me know and I'll share the full details.","Happy to send over the details if you're interested!"],
   d:["Here's how it works: you post a video about {game} and we pay ${cpm} per 1,000 views (CPM). Game link: {link}. Let me know if you're in!",
      "Quick breakdown: you make a video about {game}, and we pay ${cpm} for every 1,000 views (CPM). Here's the game: {link}. Let me know if you're down!",
      "The deal is simple: post a video featuring {game} and you get ${cpm} per 1,000 views (CPM). Game link: {link}. Let me know what you think!",
-     "How it works: you upload a video about {game}, and we pay you ${cpm} per 1,000 views (CPM). You can check out the game here: {link}. Let me know if you're in!"]},
- ar:{g:["السلام عليكم {name} 👋","أهلًا {name} 👋","السلام عليكم يا {name}، إزيك؟","أهلًا يا {name}، عامل إيه؟"],
-  i:["عندنا {type} اسمه {game}، حلو جدًا وممكن يناسب {content}.","في {type} جديد اسمه {game}، وحاسين إنه هيناسب {content} جدًا.","بندوّر على كريتورز يعملوا فيديوهات عن {type} اسمه {game}، وشايفين إنه هيليق على {content}.","شفنا {content} وحسينا إن {type} اسمه {game} هيناسبك جدًا."],
-  a:["تحب تعمل فيديو مدفوع عنه؟","تحب تعمل عنه فيديو مدفوع؟","ينفع تعمل فيديو مدفوع عنه؟","إيه رأيك تعمل عنه فيديو مدفوع؟"],
-  c:["لو مهتم بلّغني وأبعتلك التفاصيل.","لو مهتم قولّي وأبعتلك كل التفاصيل.","لو الفكرة عاجباك قولّي وأبعتلك التفاصيل.","لو مهتم ردّ عليا وأبعتلك التفاصيل."],
+     "How it works: you upload a video about {game}, and we pay you ${cpm} per 1,000 views (CPM). You can check out the game here: {link}. Let me know if you're in!",
+     "Here's the breakdown: you post a video featuring {game}, and you earn ${cpm} for every 1,000 views (CPM). Game link: {link}. Want to go ahead?",
+     "Simple setup: a video about {game}, paid at ${cpm} per 1,000 views (CPM). You can try the game here: {link}. Let me know and we'll get you started!"]},
+ ar:{g:["السلام عليكم {name} 👋","أهلًا {name} 👋","السلام عليكم يا {name}، إزيك؟","أهلًا يا {name}، عامل إيه؟","أهلًا وسهلًا يا {name} 👋","السلام عليكم يا {name}، أخبارك إيه؟"],
+  h:["متابعين {content} وعاجبنا الستايل بتاعك جدًا.","بصراحة {content} حلوة جدًا.","شفنا {content} وعجبتنا جدًا.","{content} فيها روح حلوة، وده بالظبط اللي بندوّر عليه."],
+  ic:["عندنا {type} اسمه {game}، حلو جدًا وممكن يناسب {content}.","في {type} جديد اسمه {game}، وحاسين إنه هيناسب {content} جدًا.","بندوّر على كريتورز يعملوا فيديوهات عن {type} اسمه {game}، وشايفين إنه هيليق على {content}."],
+  ip:["عندنا {type} اسمه {game}، وحاسين إنه مناسب ليك جدًا.","بنعمل حملة مع كام كريتور لـ{type} اسمه {game}، وحابين تكون معانا.","في {type} جديد اسمه {game}، وشايفين إن الستايل بتاعك هيناسبه جدًا.","بندوّر على كريتورز يعرّفوا الناس بـ{type} اسمه {game}، وانت من أول الناس اللي جم في بالنا."],
+  v:["الشغل مدفوع وعلى حسب المشاهدات، يعني كل ما الفيديو يكسّر كل ما تكسب أكتر.","الدفع بيبقى على حسب المشاهدات.","التعاون مدفوع، والفلوس على كل 1000 مشاهدة."],
+  ap:["تحب تعمل فيديو مدفوع عنه؟","تحب تعمل عنه فيديو مدفوع؟","ينفع تعمل فيديو مدفوع عنه؟","إيه رأيك تعمل عنه فيديو مدفوع؟","يناسبك تعمل عنه فيديو مدفوع؟","حابب تعمل عنه فيديو مدفوع؟"],
+  aq:["تحب تعمل عنه فيديو؟","إيه رأيك؟ حابب تشارك؟","يناسبك تعمل عنه فيديو؟","حابب تعمل عنه فيديو؟"],
+  c:["لو مهتم بلّغني وأبعتلك التفاصيل.","لو مهتم قولّي وأبعتلك كل التفاصيل.","لو الفكرة عاجباك قولّي وأبعتلك التفاصيل.","لو مهتم ردّ عليا وأبعتلك التفاصيل.","لو حابب ابعتلي وأقولك كل التفاصيل.","لو مهتم ردّ هنا وأبعتلك التفاصيل كاملة."],
   d:["الفكرة ببساطة: بتنزّل فيديو عن {game} وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). لينك الماب: {link}. قولّي لو موافق!",
      "الموضوع بسيط: تعمل فيديو عن {game} وتاخد ${cpm} على كل 1000 مشاهدة (CPM). ده لينك الماب: {link}. قولّي رأيك!",
-     "التفاصيل: بتنزّل فيديو عن {game}، وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). تقدر تشوف الماب من هنا: {link}. لو موافق قولّي!"]}};
+     "التفاصيل: بتنزّل فيديو عن {game}، وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). تقدر تشوف الماب من هنا: {link}. لو موافق قولّي!",
+     "التفاصيل ببساطة: فيديو عن {game}، وبندفع ${cpm} على كل 1000 مشاهدة (CPM). جرّب الماب من هنا: {link}. لو تمام قولّي ونبدأ!",
+     "المطلوب فيديو عن {game}، والدفع ${cpm} لكل 1000 مشاهدة (CPM). لينك الماب: {link}. مستني ردّك!"]}};
 function hashStr(t){let h=2166136261;for(const ch of String(t)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function mainPlat(c){const P=[['tt',c.tt],['yt',c.yt],['ig',c.ig]].filter(x=>x[1]&&x[1][1]);P.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));return P.length?P[0][0]:(c.yt?'yt':c.tt?'tt':c.ig?'ig':'')}
 function contentOf(c,ml,h){const pl=mainPlat(c),g=genres(c);
-  const en=[pl==='tt'?'your TikToks':pl==='yt'?'your channel':pl==='ig'?'your Reels':'your content',g.includes('horror')?'your horror content':g.includes('anime')?'your anime content':'your Roblox videos','your content'];
-  const ar=[pl==='yt'?'قناتك':'فيديوهاتك',g.includes('horror')?'فيديوهات الرعب بتاعتك':'المحتوى بتاعك','المحتوى بتاعك'];
+  const en=[pl==='tt'?'your TikToks':pl==='yt'?'your videos':pl==='ig'?'your Reels':'your videos',g.includes('horror')?'your horror videos':g.includes('anime')?'your anime videos':'your Roblox videos','your videos'];
+  const ar=[pl==='yt'?'فيديوهاتك':'فيديوهاتك',g.includes('horror')?'فيديوهات الرعب بتاعتك':'فيديوهات روبلوكس بتاعتك','فيديوهاتك'];
   const o=ml==='ar'?ar:en;return o[h%o.length]}
-function autoMsg(kind,c,C,ml,shift){const V=VAR[ml],base=c.id+'|'+C.id+'|'+(shift||0),h=hashStr(base),pick=(arr,k)=>arr[hashStr(base+'|'+k)%arr.length];
+function autoMsg(kind,c,C,ml,shift){const V=VAR[ml],base=c.id+'|'+C.id+'|'+(shift||0),h=hashStr(base),pick=(arr,k)=>arr[hashStr(base+'|'+k)%arr.length],roll=(k,pct)=>hashStr(base+'|r'+k)%100<pct;
   if(kind==='d')return pick(V.d,5);
-  let t=ml==='ar'?`${pick(V.g,0)} ${pick(V.i,1)} ${pick(V.a,2)} ${pick(V.c,3)}`:`${pick(V.g,0)} ${pick(V.i,1)}${pick(V.f,4)} ${pick(V.a,2)} ${pick(V.c,3)}`;
-  return t.replace(/\{content\}/g,contentOf(c,ml,h>>>11))}
+  const hook=roll(1,45),val=roll(2,55);let t;
+  if(ml==='ar')t=[pick(V.g,0),hook?pick(V.h,6):'',hook?pick(V.ip,1):pick(V.ic.concat(V.ip),1),val?pick(V.v,7):'',val?pick(V.aq,2):pick(V.ap,2),pick(V.c,3)].filter(Boolean).join(' ');
+  else t=[pick(V.g,0),hook?pick(V.h,6):'',pick(V.i,1)+(hook?pick(V.fg,4):pick(V.fc.concat(V.fg),4)),val?pick(V.v,7):'',val?pick(V.aq,2):pick(V.ap,2),pick(V.c,3)].filter(Boolean).join(' ');
+  const ct=contentOf(c,ml,h>>>11);t=t.replace(/\{content\}/g,ct);
+  return t.charAt(0).toUpperCase()+t.slice(1).replace(/([.!?] )([a-z])/g,(m,p,l)=>p+l.toUpperCase())}
 function msgFor(kind,c,C,ml,shift){const k=(ml==='ar'?'a':'m')+(kind==='d'?'d':'o');const custom=C[k];
   return fillTpl(isAutoTpl(custom,k)?autoMsg(kind,c,C,ml,shift):custom,c,C,ml)}
 function campDlg(edit){
