@@ -20,12 +20,12 @@
       noAccess:'حسابك لسه مالوش صلاحية على الصفحة دي.', ask:'ابعت الإيميل ده للـ Owner عشان يضيفك:', signout:'تسجيل خروج',
       access:'👥 الصلاحيات', accessT:'مين يقدر يفتح الصفحة', email:'الإيميل', role:'الصلاحية', add:'ضيف', remove:'شيل',
       editor:'Editor — يعدّل الحالات والنوتس', viewer:'Viewer — يشوف بس', owner:'Owner', close:'قفل', loading:'بيحمّل…',
-      badEmail:'اكتب إيميل صحيح', popup:'المتصفح منع نافذة تسجيل الدخول — جرّب تاني.', err:'حصلت مشكلة: ' },
+      badEmail:'اكتب إيميل صحيح', popup:'المتصفح منع نافذة تسجيل الدخول. اسمح بالـ pop-ups للموقع ده (من أيقونة القفل جنب اللينك) وجرّب تاني.',imp:'⬆ استيراد داتا (ملف JSON)',impOk:'اتنقل: ',impErr:'الملف ده مش مظبوط', err:'حصلت مشكلة: ' },
     en: { title:'Creator Outreach', sub:'Sign in with your Google account to open the page.', signin:'Sign in with Google',
       noAccess:'Your account doesn\'t have access to this page yet.', ask:'Send this email to the owner so they can add you:', signout:'Sign out',
       access:'👥 Access', accessT:'Who can open this page', email:'Email', role:'Access', add:'Add', remove:'Remove',
       editor:'Editor — can change statuses and notes', viewer:'Viewer — read only', owner:'Owner', close:'Close', loading:'Loading…',
-      badEmail:'Enter a valid email', popup:'The browser blocked the sign-in window — try again.', err:'Something went wrong: ' }
+      badEmail:'Enter a valid email', popup:'The browser blocked the sign-in window. Allow pop-ups for this site (lock icon next to the address) and try again.',imp:'⬆ Import data (JSON file)',impOk:'Imported: ',impErr:'That file is not valid', err:'Something went wrong: ' }
   };
   const t = k => (isAr() ? T.ar : T.en)[k];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -68,9 +68,7 @@
     gateEl.querySelector('#gsi').onclick = async () => {
       try { await auth.signInWithPopup(new fb.auth.GoogleAuthProvider()); }
       catch (e) {
-        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
-          try { await auth.signInWithRedirect(new fb.auth.GoogleAuthProvider()); return; } catch (e2) { showSignIn(t('popup')); return; }
-        }
+        if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) { showSignIn(t('popup')); return; }
         if (e && e.code === 'auth/popup-closed-by-user') return;
         showSignIn(t('err') + (e && (e.code || e.message)));
       }
@@ -123,7 +121,7 @@
     const w = document.createElement('div'); w.className = 'accd'; w.dir = isAr() ? 'rtl' : 'ltr';
     w.innerHTML = `<div class="ac" role="dialog" aria-modal="true" aria-label="${t('accessT')}"><h2>${t('accessT')}</h2><table><tbody id="accl"><tr><td>${t('loading')}</td></tr></tbody></table>
       <div class="row2"><input id="acce" type="email" placeholder="name@gmail.com" aria-label="${t('email')}"><select id="accr" aria-label="${t('role')}"><option value="editor">${t('editor')}</option><option value="viewer">${t('viewer')}</option></select><button type="button" class="gbtn" id="acca">${t('add')}</button></div>
-      <div class="msg" id="accm"></div><div class="ft"><button type="button" class="gbtn sec" id="accc">${t('close')}</button></div></div>`;
+      <div class="msg" id="accm"></div><div class="ft" style="justify-content:space-between"><label class="gbtn sec" style="cursor:pointer">${t('imp')}<input type="file" id="accf" accept=".json,application/json" hidden></label><button type="button" class="gbtn sec" id="accc">${t('close')}</button></div></div>`;
     document.body.appendChild(w);
     const close = () => { unsub && unsub(); w.remove(); };
     w.addEventListener('click', e => { if (e.target === w) close(); });
@@ -139,6 +137,15 @@
       try { await fs.doc('members/' + s.dataset.e).set({ role: s.value, by: session.email, at: Date.now() }, { merge: true }); } catch (x) { msg.textContent = t('err') + (x.code || x.message); } });
     list.addEventListener('click', async e => { const x = e.target.closest('[data-x]'); if (!x) return;
       try { await fs.doc('members/' + x.dataset.x).delete(); } catch (y) { msg.textContent = t('err') + (y.code || y.message); } });
+    w.querySelector('#accf').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      let docs; try { docs = JSON.parse(await f.text()); } catch (x) { msg.textContent = t('impErr'); return; }
+      if (!docs || typeof docs !== 'object' || Array.isArray(docs)) { msg.textContent = t('impErr'); return; }
+      const paths = Object.keys(docs).filter(p => /^[A-Za-z0-9_-]+\/[^/]+$/.test(p) && !p.startsWith('members/') && !p.startsWith('users/'));
+      let n = 0;
+      for (const p of paths) { try { await fs.doc(p).set(docs[p]); n++; msg.textContent = t('impOk') + n + ' / ' + paths.length; } catch (x) { msg.textContent = t('err') + p + ' — ' + (x.code || x.message); return; } }
+      msg.textContent = t('impOk') + n + ' / ' + paths.length + ' ✓';
+    };
     w.querySelector('#acca').onclick = async () => {
       const em = lower(w.querySelector('#acce').value);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || em === session.email) { msg.textContent = t('badEmail'); return; }
