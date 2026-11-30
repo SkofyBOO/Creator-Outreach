@@ -1,0 +1,38 @@
+rules_version = '2';
+// Creator Outreach — who can read and change what.
+//   Owner  (members/{email}.role == 'owner'): everything, including who has access.
+//   Editor (members/{email}.role == 'editor'): read + change outreach data.
+//   Viewer (members/{email}.role == 'viewer'): read only.
+//   Anyone else: nothing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function memberDoc() { return /databases/$(database)/documents/members/$(myEmail()); }
+    function isMember() { return signedIn() && exists(memberDoc()); }
+    function myRole() { return get(memberDoc()).data.role; }
+    function isOwner() { return isMember() && myRole() == 'owner'; }
+    function isEditor() { return isMember() && myRole() in ['owner', 'editor']; }
+
+    // Access list: members may read it, only the owner changes it.
+    match /members/{email} {
+      allow read: if isMember();
+      allow write: if isOwner();
+    }
+    // Display names: members read; each person writes only their own.
+    match /users/{uid} {
+      allow read: if isMember();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+    // The creator list: members read; only the owner replaces it.
+    match /base/{id} {
+      allow read: if isMember();
+      allow write: if isOwner();
+    }
+    // Outreach data (campaigns, statuses, notes, favorites, tags, nicknames, history, team).
+    match /{col}/{id} {
+      allow read: if isMember();
+      allow write: if isEditor() && !(col in ['members', 'users', 'base']);
+    }
+  }
+}
