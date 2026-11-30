@@ -14,7 +14,7 @@
     try { fs.settings({ ignoreUndefinedProperties: true }); } catch (e) {}
   }
 
-  const isAr = () => { let l = null; try { l = localStorage.getItem('rco-lang'); } catch (e) {} return (l || document.documentElement.lang || 'ar') !== 'en'; };
+  const isAr = () => false; // sign-in screens and access manager are always in English
   const T = {
     ar: { title:'Creator Outreach', sub:'سجّل دخول بحساب جوجل عشان تفتح الصفحة.', signin:'تسجيل الدخول بجوجل',
       noAccess:'حسابك لسه مالوش صلاحية على الصفحة دي.', ask:'ابعت الإيميل ده للـ Owner عشان يضيفك:', signout:'تسجيل خروج',

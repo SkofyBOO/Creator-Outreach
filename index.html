@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
@@ -336,7 +336,7 @@ const TRL={EN:'T1',DE:'T1',FR:'T1',PL:'T2',AR:'T2'};
 const TRID={robetuz:'T2',bloxy:'T2',riftrey:'OT',iamjustfrog:'OT',pieeemc:'OT'};
 const tierOf=c=>(S.tags[c.id]&&S.tags[c.id].tr)||c.tr||TRID[c.id]||TRL[c.g]||'OT';
 const TRO={T1:0,T2:1,OT:2};
-const SS='rco-ui-v3',LL='rco-lang',LC='rco-camp';
+const SS='rco-ui-v3',LL='co-site-lang',LC='rco-camp';
 
 /* shared state, filled live from the database */
 const S={camps:{},cs:{},fav:{},tags:{},custom:{},nick:{},logs:{},team:{}};
@@ -346,7 +346,7 @@ let db=null,usr=null,me=null,canWrite=false,sync='loading',dirty=false;
 const names={};
 let ui={q:'',lg:'all',tr:'all',gn:null,v:'out',fs:'all',sort:'def',mail:false,promo:false,own:'',pick:false,view:'list',sumOpen:false};
 try{const v=JSON.parse(sessionStorage.getItem(SS)||'null');if(v)ui=Object.assign(ui,v)}catch(e){}
-let lang='ar';
+let lang='en';
 try{const p=localStorage.getItem(LL);if(p==='en'||p==='ar')lang=p}catch(e){}
 const h0=location.hash.slice(1);if(h0==='en'||h0==='ar')lang=h0;
 let L=T[lang];
