@@ -4,6 +4,8 @@
    Access control lives in firestore.rules; this file only mirrors it in the UI. */
 (function(){
   'use strict';
+  // One official address: the Firebase-hosted site (same origin as sign-in, so it works in every browser)
+  if (/\.github\.io$/i.test(location.hostname) && window.FIREBASE_CONFIG) { location.replace('https://' + window.FIREBASE_CONFIG.authDomain + '/' + location.hash); return; }
   const fb = window.firebase;
   const ready = !!(fb && window.FIREBASE_CONFIG);
   let auth = null, fs = null;
@@ -66,7 +68,10 @@
   function showSignIn(note){
     gate(`<h1>${t('title')}</h1><p>${t('sub')}</p><button type="button" class="gbtn" id="gsi">${gIcon}${t('signin')}</button>${note ? `<p style="color:#ffb27a">${esc(note)}</p>` : ''}`);
     gateEl.querySelector('#gsi').onclick = async () => {
-      try { await auth.signInWithPopup(new fb.auth.GoogleAuthProvider()); }
+      const prov = new fb.auth.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
+      // On the Firebase-hosted address sign-in is same-origin, so a full-page redirect works everywhere.
+      if (location.hostname === window.FIREBASE_CONFIG.authDomain) { try { await auth.signInWithRedirect(prov); } catch (e) { showSignIn(t('err') + (e && (e.code || e.message))); } return; }
+      try { await auth.signInWithPopup(prov); }
       catch (e) {
         if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) { showSignIn(t('popup')); return; }
         if (e && e.code === 'auth/popup-closed-by-user') return;
@@ -86,7 +91,7 @@
 
   if (ready) {
     gate(`<p>${t('loading')}</p>`);
-    auth.getRedirectResult().catch(() => {});
+    auth.getRedirectResult().catch(e => { if (e && e.code) showSignIn(t('err') + e.code); });
     let first = true;
     auth.onAuthStateChanged(async u => {
       if (!first) { location.reload(); return; } // sign-in / sign-out after load → start clean
