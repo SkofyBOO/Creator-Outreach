@@ -173,6 +173,8 @@ footer{color:var(--mut);font-size:13px;padding:10px max(4vw,14px) 40px}
 .own{border:1px dashed var(--line);background:none;color:var(--mut);border-radius:8px;padding:3px 8px;font:inherit;font-size:12px;cursor:pointer;min-height:28px}
 .own.set{border-style:solid;color:var(--ink);background:var(--panel2)}
 .own:hover:not(:disabled){border-color:var(--yel)}
+.own.oc{color:var(--oc);border-color:var(--oc);background:color-mix(in srgb,var(--oc) 16%,transparent);font-weight:700}
+.kow{color:var(--oc);font-weight:700}
 .ago{font-size:12px;color:#ffb27a}
 .fu{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mut)}
 .fud{min-height:34px;padding:4px 8px;font-size:13px;color-scheme:dark}
@@ -499,7 +501,7 @@ function row(c){
   <div><span class="big">${fmt(reach(c))||'—'}</span><span class="dim" style="display:block;text-align:end">${src(c)}</span>${views(c)}</div>
   <div class="ct">${contact(c)}</div>
   <div class="stc"><button type="button" class="dd st" data-st="${esc(c.id)}" aria-label="${L.statusOf} ${esc(c.n)}" aria-haspopup="listbox" aria-expanded="false" style="--sc:var(--s-${st})" ${ro?'disabled':''}><i class="dot"></i><span class="ddl">${L.st[st]}</span>${CHEV}</button>
-   <div class="mini"><button type="button" class="own${s.ow?' set':''}" data-own="${esc(c.id)}" ${ro?'disabled':''}>${L.owner} ${s.ow?esc(ownName(s.ow)):L.noOwner}</button>${ago}</div>
+   <div class="mini"><button type="button" class="own${s.ow?' set':''}${ownCol(s.ow)?' oc':''}"${ownCol(s.ow)?` style="--oc:${ownCol(s.ow)}"`:''} data-own="${esc(c.id)}" ${ro?'disabled':''}>${L.owner} ${s.ow?esc(ownName(s.ow)):L.noOwner}</button>${ago}</div>
    <div class="fu"><span>${L.fuL}</span><div class="fur"><input type="date" class="in fud" data-fu="${esc(c.id)}" value="${esc(s.f||'')}" ${ro?'readonly':''} aria-label="${L.fuL}"><button type="button" class="fq" data-fq="0" data-fid="${esc(c.id)}" ${ro?'disabled':''}>${L.fuToday}</button><button type="button" class="fq" data-fq="1" data-fid="${esc(c.id)}" ${ro?'disabled':''}>${L.fuTom}</button>${s.f?`<button type="button" class="fq fx" data-fq="x" data-fid="${esc(c.id)}" title="${L.fuClear}" ${ro?'disabled':''}>✕</button>`:''}</div>${fu}</div>
    ${(st==='uploaded'||s.v)?`<div class="vid"><input class="in vi" type="url" dir="ltr" data-vid="${esc(c.id)}" placeholder="${L.vidPh}" value="${esc(s.v||'')}" ${ro?'readonly':''}>${/^https:\/\//i.test(s.v||'')?`<a class="chip" href="${esc(s.v)}" target="_blank" rel="noopener">${L.vidOpen}</a>`:''}</div>`:''}
    ${s.at?`<span class="upd">${L.by}: ${esc(nameOf(s.by))} · ${esc(s.u||'')}</span>`:''}<div class="ocs">${others(c)}</div></div>
@@ -510,7 +512,7 @@ function row(c){
 }
 function card(c){
   const s=cs(c.id);
-  return `<div class="kc" draggable="${editable()&&!!camp()}" data-kc="${esc(c.id)}"><div class="kn">${esc(c.n)}${nickOf(c)?` <span class="aka">${esc(nickOf(c))}</span>`:''}</div><div class="km"><span class="chip tier t-${tierOf(c)}">${L.tr[tierOf(c)]}</span><span class="dim">${fmt(reach(c))}</span>${avgV(c)?`<span class="dim">▶ ${fmt(avgV(c))}</span>`:''}${isFav(c)?'<span class="kf">⭐</span>':''}</div>${s.ow?`<div class="dim">${L.owner} ${esc(ownName(s.ow))}</div>`:''}${s.f?`<div class="dim">⏰ ${esc(s.f)}</div>`:''}</div>`;
+  return `<div class="kc" draggable="${editable()&&!!camp()}" data-kc="${esc(c.id)}"><div class="kn">${esc(c.n)}${nickOf(c)?` <span class="aka">${esc(nickOf(c))}</span>`:''}</div><div class="km"><span class="chip tier t-${tierOf(c)}">${L.tr[tierOf(c)]}</span><span class="dim">${fmt(reach(c))}</span>${avgV(c)?`<span class="dim">▶ ${fmt(avgV(c))}</span>`:''}${isFav(c)?'<span class="kf">⭐</span>':''}</div>${s.ow?`<div class="dim">${L.owner} <span class="kow" style="--oc:${ownCol(s.ow)||'inherit'}">${esc(ownName(s.ow))}</span></div>`:''}${s.f?`<div class="dim">⏰ ${esc(s.f)}</div>`:''}</div>`;
 }
 function board(){
   const base=pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?isFav(c):!isFav(c));
@@ -629,6 +631,8 @@ function setStatus(id,v){const cur=cs(id);if(v===stOf(id))return;
   if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&!['new','unreachable','unsuitable'].includes(v))p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
 function teamAll(){const m={};Object.entries(DEFTEAM).forEach(([k,n])=>m[k]={id:k,n});Object.entries(S.team).forEach(([k,v])=>{if(v&&v.n)m[k]={id:k,n:v.n,off:!!v.off}});return Object.values(m)}
 const teamList=()=>teamAll().filter(x=>!x.off);
+const OWNC={chaosqu3l:'#f5c518',kal:'#ff4d4d',skofyfib2:'#4fc3ff'},OWNX=['#b388ff','#5ee39a','#ff9f43','#ff6fb5'];
+function ownCol(ow){if(!ow||!String(ow).startsWith('t:'))return '';const id=ow.slice(2);if(OWNC[id])return OWNC[id];let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return OWNX[h%OWNX.length]}
 function ownName(ow){if(!ow)return '';if(String(ow).startsWith('t:')){const t=teamAll().find(x=>x.id===ow.slice(2));return t?t.n:'—'}return nameOf(ow)}
 async function teamOpts(){return teamList().map(x=>({v:'t:'+x.id,l:x.n}))}
 function teamDlg(){if(!isAdm())return;
