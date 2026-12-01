@@ -63,7 +63,9 @@ main.band{padding-top:14px}
 .chip.r{background:var(--yel);color:#1a1300;border-color:var(--yel);font-weight:700;direction:inherit}
 a.chip:hover{border-color:var(--yel)}
 .pf{font-weight:700;font-size:11px;padding:1px 4px;border-radius:4px;color:#fff}
-.pf.tt{background:#111;border:1px solid #444}.pf.yt{background:#e62117}.pf.ig{background:#c13584}.pf.tw{background:#9146ff}
+.pf.tt{background:#111;border:1px solid #444}.pf.lk{background:#555}
+.chx{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;padding:0 0 0 6px}.chx:hover{color:#ff4d4d}
+.chrow{display:flex;gap:6px;margin-top:6px}.chrow .in{flex:1}.pf.yt{background:#e62117}.pf.ig{background:#c13584}.pf.tw{background:#9146ff}
 .big{font-size:20px;font-weight:700;direction:ltr;text-align:end;display:block;white-space:nowrap}
 .dim{color:var(--mut);font-size:13px}
 .ct{display:flex;flex-direction:column;gap:5px}
@@ -282,7 +284,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  mkFav:'☆ Favorite',unFav:'★ Favorite',mkFavT:'انقله للـ Favorite (هيتشال من الـ Outreach)',unFavT:'رجّعه للـ Outreach',
  toFav:'اتنقل للـ Favorite: ',toOut:'رجع للـ Outreach: ',tags:'✎ تعديل',fNick:'الاسم المستعار / اسم الديسكورد',fNickPh:'مثلًا: Kaiser',fDu:'يوزرنيم الديسكورد',nothingCopy:'الخانة فاضية',fDuPh:'مثلًا: kaiser_rblx',fCr:'يوزرنيم Content Rewards',fCrPh:'يوزرنيم Content Rewards',del:'مسح',delT:'يمسح صانع المحتوى ده من الليستة للكل',deleted:'اتمسح:',sure:'متأكد؟ دوس تاني',
  sync:{loading:'بيحمّل الداتا…',live:'متزامن مع الفريق ✓',saving:'بيحفظ…',saved:'اتحفظ ✓',slow:'الداتا مش واصلة لسه — ممكن تكون قديمة',ro:'عرض فقط — مش معاك صلاحية تعديل',off:'سجّل دخول عشان تشوف الحالات والملاحظات',err:'الحفظ فشل — جرّب تاني',full:'المساحة خلصت — امسح حاجات قديمة'},
- dlgAdd:'ضيف صانع محتوى',dlgTags:'تعديل',dlgCampNew:'كامبين جديد',dlgCampEdit:'تعديل الكامبين',
+ dlgAdd:'ضيف صانع محتوى',dlgTags:'تعديل',chT:'القنوات',chAdd:'+ ضيف قناة',chPh:'حط لينك القناة (TikTok / YouTube / Instagram / Twitch)',chBad:'اللينك ده مش مفهوم، حط اللينك كامل',chOk:'اتضافت — دوس حفظ',chRm:'شيل',dlgCampNew:'كامبين جديد',dlgCampEdit:'تعديل الكامبين',
  fName:'الاسم',fLang:'اللغة',fGenres:'بيعمل محتوى عن',fTT:'يوزر تيك توك',fTTf:'متابعين تيك توك',fYT:'يوزر يوتيوب',fYTf:'مشتركين يوتيوب',fIG:'يوزر إنستجرام',fMail:'إيميل',fDisc:'ديسكورد (لينك أو يوزر)',fFav:'حطه في الـ Favorite على طول',
  fCampName:'اسم الكامبين',fCampG:'نوع الماب',campHint:'نوع الماب بيحدد الفلتر اللي بيتفتح بيه الكامبين، وتقدر تغيّره في أي وقت.',delCamp:'امسح الكامبين',delCampSure:'متأكد؟ هيتمسح بحالاته وملاحظاته',
  sMv:'الأكثر مشاهدات',avgL:'متوسط المشاهدات',vS:'Shorts',vL:'فيديو',
@@ -314,7 +316,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  mkFav:'☆ Favorite',unFav:'★ Favorite',mkFavT:'Move to Favorite (removes from Outreach)',unFavT:'Move back to Outreach',
  toFav:'Moved to Favorite: ',toOut:'Back in Outreach: ',tags:'✎ Edit',fNick:'Nickname / Discord name',fNickPh:'e.g. Kaiser',fDu:'Discord username',nothingCopy:'The field is empty',fDuPh:'e.g. kaiser_rblx',fCr:'Content Rewards username',fCrPh:'Content Rewards username',del:'Delete',delT:'Removes this creator from the list for everyone',deleted:'Deleted:',sure:'Sure? Click again',
  sync:{loading:'Loading data…',live:'Synced with the team ✓',saving:'Saving…',saved:'Saved ✓',slow:'Data hasn\'t arrived yet — it may be out of date',ro:'View only — you don\'t have edit access',off:'Sign in to see statuses and notes',err:'Save failed — try again',full:'Storage is full — delete old items'},
- dlgAdd:'Add a creator',dlgTags:'Edit',dlgCampNew:'New campaign',dlgCampEdit:'Edit campaign',
+ dlgAdd:'Add a creator',dlgTags:'Edit',chT:'Channels',chAdd:'+ Add channel',chPh:'Paste the channel link (TikTok / YouTube / Instagram / Twitch)',chBad:"Couldn't read that link, paste the full link",chOk:'Added — press Save',chRm:'Remove',dlgCampNew:'New campaign',dlgCampEdit:'Edit campaign',
  fName:'Name',fLang:'Language',fGenres:'Covers',fTT:'TikTok handle',fTTf:'TikTok followers',fYT:'YouTube handle',fYTf:'YouTube subscribers',fIG:'Instagram handle',fMail:'Email',fDisc:'Discord (invite link or username)',fFav:'Put straight into Favorite',
  fCampName:'Campaign name',fCampG:'Game genre',campHint:'The genre sets the filter the campaign opens with; you can change it any time.',delCamp:'Delete campaign',delCampSure:'Sure? Its statuses and notes will be deleted',
  sMv:'Most views',avgL:'Avg views',vS:'Shorts',vL:'Videos',
@@ -362,7 +364,20 @@ let cid=null;try{cid=localStorage.getItem(LC)}catch(e){}
 
 const campList=()=>Object.entries(S.camps).map(([id,v])=>Object.assign({id},v)).sort((a,b)=>(a.o||0)-(b.o||0));
 const camp=()=>{const l=campList();return l.find(c=>c.id===cid)||l[0]||null};
-const all=()=>BASE.filter(c=>!(S.gone[c.id]&&S.gone[c.id].on)).concat(Object.entries(S.custom).map(([id,v])=>Object.assign({},v,{id,x:1})));
+const ytU=h=>{h=String(h).replace(/^@/,'');return /^(channel|c|user)\//.test(h)?'https://www.youtube.com/'+h:'https://www.youtube.com/@'+h};
+const ytN=h=>{h=String(h).replace(/^@/,'');return /^(channel|c|user)\//.test(h)?'YouTube':'@'+h};
+function parseCh(s){s=String(s||'').trim();if(!s)return null;let u;try{u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)}catch(e){return null}
+  const h=u.hostname.replace(/^(www\.|m\.)/,'').toLowerCase(),seg=u.pathname.split('/').filter(Boolean).map(x=>decodeURIComponent(x));
+  if(!/\./.test(h))return null;
+  if(/(^|\.)tiktok\.com$/.test(h)){const a=seg.find(x=>x.startsWith('@'));return a?{p:'tt',h:a.slice(1)}:{p:'o',h:u.href}}
+  if(h==='youtube.com'||h==='youtu.be'){if(h==='youtube.com'&&seg[0]){if(seg[0].startsWith('@'))return{p:'yt',h:seg[0].slice(1)};if(['channel','c','user'].includes(seg[0])&&seg[1])return{p:'yt',h:seg[0]+'/'+seg[1]}}return{p:'o',h:u.href}}
+  if(h==='instagram.com'&&seg[0]&&!['p','reel','reels','stories','explore'].includes(seg[0]))return{p:'ig',h:seg[0].replace(/^@/,'')};
+  if(h==='twitch.tv'&&seg[0])return{p:'tw',h:seg[0]};
+  return{p:'o',h:u.href}}
+function mergeCh(c,x){const r={};['tt','yt','ig'].forEach(k=>{if(k in x){if(!x[k])r[k]=undefined;else{const same=c[k]&&String(c[k][0]).replace(/^@/,'').toLowerCase()===String(x[k]).toLowerCase();r[k]=same?c[k]:[x[k],0]}}});if('tw' in x)r.tw=x.tw||undefined;if(x.o&&x.o.length)r.lk=x.o;return Object.assign({},c,r)}
+const withCh=c=>{const x=S.nick[c.id]&&S.nick[c.id].ch;return x?mergeCh(c,x):c};
+const rawOf=id=>BASE.find(x=>x.id===id)||(S.custom[id]?Object.assign({},S.custom[id],{id,x:1}):null);
+const all=()=>BASE.filter(c=>!(S.gone[c.id]&&S.gone[c.id].on)).concat(Object.entries(S.custom).map(([id,v])=>Object.assign({},v,{id,x:1}))).map(withCh);
 const fmt=n=>!n?'':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'K':String(n);
 const reach=c=>Math.max(c.tt?.[1]||0,c.yt?.[1]||0,c.ig?.[1]||0);
 const genres=c=>(S.tags[c.id]&&S.tags[c.id].k&&S.tags[c.id].k.length?S.tags[c.id].k:c.k)||[];
@@ -453,12 +468,14 @@ function filtered(){
   return R.sort(by[ui.sort]||by.def);
 }
 
+function lkChip(u){let h='';try{h=new URL(u).hostname.replace(/^(www\.|m\.|vt\.|vm\.)/,'')}catch(e){}const t=/tiktok/.test(h)?['tt','TT','TikTok']:/youtu/.test(h)?['yt','YT','YouTube']:/instagram/.test(h)?['ig','IG','Instagram']:['lk','🔗',h||'Link'];return `<a class="chip" href="${esc(safeUrl(u))}" target="_blank" rel="noopener"><span class="pf ${t[0]}">${t[1]}</span>${esc(t[2])}</a>`}
 function pf(c){
   const o=[];
   if(c.tt)o.push(`<a class="chip" href="https://www.tiktok.com/@${encodeURIComponent(c.tt[0])}" target="_blank" rel="noopener"><span class="pf tt">TT</span>@${esc(c.tt[0])}${c.tt[1]?' · '+fmt(c.tt[1]):''}</a>`);
-  if(c.yt)o.push(`<a class="chip" href="https://www.youtube.com/@${encodeURIComponent(String(c.yt[0]).replace(/^@/,''))}" target="_blank" rel="noopener"><span class="pf yt">YT</span>@${esc(String(c.yt[0]).replace(/^@/,''))}${c.yt[1]?' · '+fmt(c.yt[1]):''}</a>`);
+  if(c.yt)o.push(`<a class="chip" href="${esc(ytU(c.yt[0]))}" target="_blank" rel="noopener"><span class="pf yt">YT</span>${esc(ytN(c.yt[0]))}${c.yt[1]?' · '+fmt(c.yt[1]):''}</a>`);
   if(c.ig)o.push(`<a class="chip" href="https://www.instagram.com/${encodeURIComponent(c.ig[0])}/" target="_blank" rel="noopener"><span class="pf ig">IG</span>@${esc(c.ig[0])}${c.ig[1]?' · '+fmt(c.ig[1]):''}</a>`);
   if(c.tw)o.push(`<a class="chip" href="https://www.twitch.tv/${encodeURIComponent(c.tw)}" target="_blank" rel="noopener"><span class="pf tw">TW</span>${esc(c.tw)}</a>`);
+  (c.lk||[]).forEach(u=>o.push(lkChip(u)));
   return o.join('');
 }
 function contact(c){
@@ -769,10 +786,31 @@ function msgDlg(id){
 }
 function tagDlg(id){
   const c=all().find(x=>x.id===id);if(!c)return;
-  openDlg(`${L.dlgTags} — ${esc(c.n)}`,`<div class="fg"><label>${L.fNick}<input class="in" name="a" dir="auto" maxlength="60" placeholder="${L.fNickPh}" value="${esc(nickOf(c))}"></label><label>${L.fDu}<span class="cpw"><input class="in" name="du" dir="ltr" maxlength="60" placeholder="${L.fDuPh}" value="${esc(duOf(c))}"><button type="button" class="cp" data-cpf="du">${L.copy}</button></span></label><label class="w">${L.fCr}<span class="cpw"><input class="in" name="cr" dir="ltr" maxlength="60" placeholder="${L.fCrPh}" value="${esc(crOf(c))}"><button type="button" class="cp" data-cpf="cr">${L.copy}</button></span></label>${isAdm()?`<label class="w">${L.fTier}${ddField('tr',TRK.slice(1).map(k=>({v:k,l:L.tr[k]})),tierOf(c))}</label>`:''}</div>${isAdm()?`<p class="dim">${L.fGenres}</p>${genreBoxes(genres(c))}<label class="btn ck" style="margin-top:8px"><input type="checkbox" name="p"${promo(c)?' checked':''}> ${L.promo}</label>`:''}`,
+  const raw=rawOf(id)||c;let ch=JSON.parse(JSON.stringify((S.nick[id]&&S.nick[id].ch)||{}));const ch0=JSON.stringify(ch);
+  setTimeout(()=>{const box=$('#chl'),inp=$('#chIn'),msg=$('#chMsg');if(!box)return;
+    const draw=()=>{const e=mergeCh(raw,ch),o=[];
+      const x=(k)=>`<button type="button" class="chx" data-chrm="${k}" title="${L.chRm}" aria-label="${L.chRm}">✕</button>`;
+      if(e.tt)o.push(`<span class="chip"><span class="pf tt">TT</span>@${esc(e.tt[0])}${x('tt')}</span>`);
+      if(e.yt)o.push(`<span class="chip"><span class="pf yt">YT</span>${esc(ytN(e.yt[0]))}${x('yt')}</span>`);
+      if(e.ig)o.push(`<span class="chip"><span class="pf ig">IG</span>@${esc(e.ig[0])}${x('ig')}</span>`);
+      if(e.tw)o.push(`<span class="chip"><span class="pf tw">TW</span>${esc(e.tw)}${x('tw')}</span>`);
+      (ch.o||[]).forEach((u,i)=>o.push(lkChip(u).replace('</a>',`</a>${x('o'+i)}`)));
+      box.innerHTML=o.join('')||'<span class="dim">—</span>'};
+    const add=()=>{const r=parseCh(inp.value);if(!r){msg.textContent=L.chBad;return}
+      if(r.p==='o'){ch.o=ch.o||[];if(!ch.o.includes(r.h))ch.o.push(r.h)}else ch[r.p]=r.h;
+      inp.value='';msg.textContent='✓ '+({tt:'TikTok',yt:'YouTube',ig:'Instagram',tw:'Twitch',o:'Link'}[r.p])+' — '+L.chOk;draw()};
+    $('#chAdd').addEventListener('click',add);
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}});
+    box.addEventListener('click',ev=>{const b=ev.target.closest('[data-chrm]');if(!b)return;ev.preventDefault();const k=b.dataset.chrm;
+      if(k[0]==='o'&&k.length>1){ch.o.splice(+k.slice(1),1);if(!ch.o.length)delete ch.o}
+      else if(raw[k])ch[k]='';else delete ch[k];
+      msg.textContent='';draw()});
+    draw()},0);
+  openDlg(`${L.dlgTags} — ${esc(c.n)}`,`<div class="fg"><label>${L.fNick}<input class="in" name="a" dir="auto" maxlength="60" placeholder="${L.fNickPh}" value="${esc(nickOf(c))}"></label><label>${L.fDu}<span class="cpw"><input class="in" name="du" dir="ltr" maxlength="60" placeholder="${L.fDuPh}" value="${esc(duOf(c))}"><button type="button" class="cp" data-cpf="du">${L.copy}</button></span></label><label class="w">${L.fCr}<span class="cpw"><input class="in" name="cr" dir="ltr" maxlength="60" placeholder="${L.fCrPh}" value="${esc(crOf(c))}"><button type="button" class="cp" data-cpf="cr">${L.copy}</button></span></label>${isAdm()?`<label class="w">${L.fTier}${ddField('tr',TRK.slice(1).map(k=>({v:k,l:L.tr[k]})),tierOf(c))}</label>`:''}</div>${isAdm()?`<p class="dim">${L.fGenres}</p>${genreBoxes(genres(c))}<label class="btn ck" style="margin-top:8px"><input type="checkbox" name="p"${promo(c)?' checked':''}> ${L.promo}</label>`:''}<p class="dim" style="margin-top:12px">${L.chT}</p><div class="chips" id="chl"></div><div class="chrow"><input class="in" id="chIn" dir="ltr" placeholder="${L.chPh}"><button type="button" class="btn" id="chAdd">${L.chAdd}</button></div><div class="dim" id="chMsg" style="min-height:18px"></div>`,
   f=>{const k=readGenres(f),p=f.get('p')?1:0,a=(f.get('a')||'').toString().trim();
     const du=(f.get('du')||'').toString().trim().replace(/^@/,''),cru=(f.get('cr')||'').toString().trim().replace(/^@/,'');
-    if(a!==nickOf(c)||du!==duOf(c)||cru!==crOf(c)){if(a||du||cru){const d={a,du,cr:cru,...stamp()};S.nick[id]=d;put('nick/'+id,d)}else{delete S.nick[id];put('nick/'+id,false)}}
+    const chS=JSON.stringify(ch),chChg=chS!==ch0;
+    if(a!==nickOf(c)||du!==duOf(c)||cru!==crOf(c)||chChg){const hasCh=Object.keys(ch).length>0;if(a||du||cru||hasCh){const d={a,du,cr:cru,...(hasCh?{ch}:{}),...stamp()};S.nick[id]=d;put('nick/'+id,d)}else{delete S.nick[id];put('nick/'+id,false)}}
     const tr=(f.get('tr')||'').toString();const kk=k.length?k:genres(c);
     if(isAdm()&&(kk.join()!==genres(c).join()||!!p!==promo(c)||tr!==tierOf(c))){const d={k:kk,p,tr,...stamp()};S.tags[id]=d;put('tags/'+id,d)}
     render()});
@@ -815,7 +853,7 @@ const XSTL=["Couldn't reach out",'Not suitable','Reached out','Followed up','In 
 const XLANG=['English','Tier 1','Tier 2','Other countries'];
 function sheetRows(){
   const CL=campList();
-  const link=c=>{const r=reach(c);if(c.yt&&c.yt[1]===r&&r)return 'https://www.youtube.com/@'+String(c.yt[0]).replace(/^@/,'');if(c.ig&&c.ig[1]===r&&r)return 'https://www.instagram.com/'+c.ig[0]+'/';if(c.tt)return 'https://www.tiktok.com/@'+c.tt[0];if(c.yt)return 'https://www.youtube.com/@'+String(c.yt[0]).replace(/^@/,'');if(c.ig)return 'https://www.instagram.com/'+c.ig[0]+'/';return ''};
+  const link=c=>{const r=reach(c);if(c.yt&&c.yt[1]===r&&r)return ytU(c.yt[0]);if(c.ig&&c.ig[1]===r&&r)return 'https://www.instagram.com/'+c.ig[0]+'/';if(c.tt)return 'https://www.tiktok.com/@'+c.tt[0];if(c.yt)return ytU(c.yt[0]);if(c.ig)return 'https://www.instagram.com/'+c.ig[0]+'/';if(c.lk&&c.lk[0])return c.lk[0];return ''};
   const head=['Creator / Channel Name','Channel Link','Discord','Email','Followers','Avg Views','Language','Notes','Updates'];
   CL.forEach(k=>head.push(k.n,k.n+' Videos'));
   const rows=filtered().map(c=>{
