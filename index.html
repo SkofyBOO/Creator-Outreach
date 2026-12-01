@@ -1055,7 +1055,7 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h===
 if(!ui.gn)ui.gn='horror';
 shell();render();
 
-/* pick up new versions of the site by itself: check every minute, reload when nobody is typing or has a window open */
+/* pick up new versions of the site by itself (no refresh needed): check every minute, reload when nobody is typing or has a window open */
 (()=>{const SK='co_scroll';
   try{const y=+sessionStorage.getItem(SK);if(y){sessionStorage.removeItem(SK);const go=()=>window.scrollTo(0,y);setTimeout(go,300);setTimeout(go,1500)}}catch(e){}
   const ver=async()=>{const t=await Promise.all(['index.html','shim.js'].map(f=>fetch('/'+f+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'')));let h=0;for(const ch of t.join('|'))h=(h*31+ch.charCodeAt(0))|0;return h};
