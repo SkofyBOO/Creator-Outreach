@@ -331,7 +331,8 @@ const CHEV='<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 
 const OUT_HIDE=['unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
 // everyone we already talked to about the campaign stays under "Reached out", whatever happened next
 const REACHED=['contacted','followed','talking','accepted','uploaded','rejected','noreply'];
-const inTab=(st,v)=>v==='contacted'?REACHED.includes(st):st===v;
+// whoever accepted stays under "Accepted" after uploading too (only a decline takes them out)
+const inTab=(st,v)=>v==='contacted'?REACHED.includes(st):v==='accepted'?(st==='accepted'||st==='uploaded'):st===v;
 const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
 const GRK=['all','EN','FR','DE','PL','AR','OT'];
 const GNK=['all','horror','fun','anime','promo'];
@@ -547,7 +548,7 @@ function renderTop(){
   $('#cp').disabled=!CL.length&&!editable();
   $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
-  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={},ocnt={};STK.forEach(k=>{cnt[k]=0;ocnt[k]=0});P.forEach(c=>{const t=stOf(c.id);cnt[t]++;if(t!=='contacted'&&REACHED.includes(t))cnt.contacted++});O.forEach(c=>ocnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
+  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={},ocnt={};STK.forEach(k=>{cnt[k]=0;ocnt[k]=0});P.forEach(c=>{const t=stOf(c.id);cnt[t]++;if(t!=='contacted'&&REACHED.includes(t))cnt.contacted++;if(t==='uploaded')cnt.accepted++});O.forEach(c=>ocnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
   const blk=(k,n,lab,col)=>`<button type="button" class="blk${k==='fav'?' rb':''}" style="--c:${col}" data-v="${k}" aria-pressed="${ui.v===k}"><b>${n}</b><span>${lab}</span></button>`;
   const D=P.filter(c=>isDue(c.id)).length;
   $('#shelf').innerHTML=blk('out',Oreach.length,L.out,'var(--ink)')+STK.map(k=>blk(k,cnt[k],L.st[k],`var(--s-${k})`)).join('')+blk('due',D,L.due,'#ff8a3d')+blk('fav',F.length,L.favT,'var(--yel)');
