@@ -14,7 +14,7 @@
    COLOUR and TYPE: deep plum-black store, toy-red and night-light yellow accents, status colours as tags; Rubik (Arabic + Latin, rounded toy-like).
    LAYOUT: modest title, status shelf, sticky filter bar, then ruled rows (cards on phones). */
 :root{color-scheme:dark;--bg:#120f17;--panel:#1b1622;--panel2:#231c2c;--line:#2f2639;--ink:#f4eff8;--mut:#a89eb5;--red:#ff4d5e;--yel:#ffcf3d;
---s-new:#6b6378;--s-contacted:#4aa3ff;--s-followed:#22c7c7;--s-talking:#ffb020;--s-accepted:#2fd07a;--s-uploaded:#14a85a;--s-rejected:#ff4d5e;--s-noreply:#a77bff;--s-unreachable:#8a94a8;--s-unsuitable:#c08a5a}
+--s-new:#6b6378;--s-contacted:#4aa3ff;--s-followed:#22c7c7;--s-talking:#ffb020;--s-accepted:#2fd07a;--s-uploaded:#14a85a;--s-rejected:#ff4d5e;--s-noreply:#a77bff;--s-unreachable:#8a94a8;--s-unsuitable:#c08a5a;--s-nopromo:#d0567f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -269,7 +269,7 @@ const T={
 ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع صُنّاع محتوى Roblox',h1:'صُنّاع محتوى Roblox',
  sub:'اختار الكامبين من فوق، وفلتر بنوع المابات (رعب، Fun، أنيمي). أي تعديل بيعمله أي حد من الفريق بيظهر عند الكل على طول.',
  camp:'الكامبين',editCamp:'✎ تعديل',newCamp:'+ كامبين جديد',noCamp:'مفيش كامبينز لسه — اعمل أول كامبين.',
- st:{new:'لسه',contacted:'اتواصلت',followed:'اتعمله Follow up',talking:'بنتكلم',accepted:'وافق',uploaded:'نزّل الفيديو ✓',rejected:'رفض',noreply:'مردّش',unreachable:'معرفتش أوصله',unsuitable:'مش مناسب'},out:'الـ Outreach',favT:'⭐ Favorite',favBar:'الـ Favorite في الكامبين ده:',allF:'كل الـ Favorite',
+ st:{new:'لسه',contacted:'اتواصلت',followed:'اتعمله Follow up',talking:'بنتكلم',accepted:'وافق',uploaded:'نزّل الفيديو ✓',rejected:'رفض',noreply:'مردّش',unreachable:'معرفتش أوصله',unsuitable:'مش مناسب',nopromo:'مش بياخد برومات'},out:'الـ Outreach',favT:'⭐ Favorite',favBar:'الـ Favorite في الكامبين ده:',allF:'كل الـ Favorite',
  gr:{all:'الكل',EN:'إنجليزي',FR:'فرنسي',DE:'ألماني',PL:'بولندي',AR:'عربي',OT:'لغات تانية'},
  gn:{all:'كل الأنواع',horror:'رعب',fun:'Fun / ألعاب خفيفة',anime:'أنيمي',promo:'Game Promos'},
  promo:'بياخد بروموشن',q:'دوّر باسم، اسم مستعار، يوزر، إيميل أو ملاحظة…',search:'بحث',langL:'اللغة',genreL:'نوع المابات',
@@ -301,7 +301,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
 en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach list',h1:'Roblox creators',
  sub:'Pick a campaign at the top and filter by game genre (horror, fun, anime). Any change a teammate makes shows up for everyone right away.',
  camp:'Campaign',editCamp:'✎ Edit',newCamp:'+ New campaign',noCamp:'No campaigns yet — create the first one.',
- st:{new:'Not reached out',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
+ st:{new:'Not reached out',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable',nopromo:'Not taking promos'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
  gr:{all:'All',EN:'English',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
  gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',promo:'Game Promos'},
  promo:'Takes promos',q:'Search name, nickname, handle, email or note…',search:'Search',langL:'Language',genreL:'Game genre',
@@ -332,12 +332,12 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  cancel:'Cancel',saveB:'Save',copied:'Copied: ',noCopy:'Copy isn\'t available — select the text and copy it',added:'Added ',csvOk:'Copied — paste into the first cell of your sheet',csvNo:'Copy isn\'t available here',campMade:'Campaign created: '}};
 const CHEV='<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // statuses that leave the main Outreach list (they still show in their own tab)
-const OUT_HIDE=['unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
+const OUT_HIDE=['nopromo','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
 // everyone we already talked to about the campaign stays under "Reached out", whatever happened next
 const REACHED=['contacted','followed','talking','accepted','uploaded','rejected','noreply'];
 // whoever accepted stays under "Accepted" after uploading too (only a decline takes them out)
 const inTab=(st,v)=>v==='contacted'?REACHED.includes(st):v==='accepted'?(st==='accepted'||st==='uploaded'):st===v;
-const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
+const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply','nopromo'];
 const GRK=['all','EN','FR','DE','PL','AR','OT'];
 const GNK=['all','horror','fun','anime','promo'];
 const GO={EN:0,DE:1,FR:2,PL:3,AR:4,OT:5};
@@ -388,7 +388,9 @@ const csKey=(k,id)=>k+'__'+id;
 const cs=(id,k)=>{const C=k||camp()?.id;return C?(S.cs[csKey(C,id)]||{}):{}};
 // "Couldn't reach out" follows the creator into every campaign until someone sets a real status
 const unreachAny=id=>Object.values(S.cs).some(d=>d&&d.cr===id&&d.st==='unreachable');
-const stOf=id=>{const s=cs(id).st||'new';return s==='new'&&unreachAny(id)?'unreachable':s};
+// "Not taking promos" follows the creator into every campaign until someone sets another status
+const noPromoAny=id=>Object.values(S.cs).some(d=>d&&d.cr===id&&d.st==='nopromo');
+const stOf=id=>{const s=cs(id).st||'new';if(s!=='new')return s;return noPromoAny(id)?'nopromo':unreachAny(id)?'unreachable':'new'};
 const note=c=>lang==='en'?(c.ce||c.c):c.c;
 const nameOf=id=>id&&id===me?(lang==='en'?'you':'إنت'):(names[id]||L.someone);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -506,7 +508,7 @@ function logsOf(id){const C=camp();if(!C)return[];return Object.values(S.logs).f
 function histHtml(id){const H=logsOf(id);if(!H.length)return `<div class="hist"><span class="dim">${L.histEmpty}</span></div>`;
   return `<div class="hist">${H.slice(0,30).map(x=>`<div class="he"><span class="hd">${esc(new Date(x.at).toISOString().slice(0,10))} · ${esc(nameOf(x.by))}</span><span>${x.k==='st'?`${L.stTo} <b style="color:var(--s-${STK.includes(x.t)?x.t:'new'})">${esc(L.st[x.t]||x.t)}</b>`:esc(x.t)}</span></div>`).join('')}</div>`}
 function row(c){
-  const s=cs(c.id),st=STK.includes(s.st)?s.st:'new',fav=isFav(c),ro=!editable()||!camp(),C=camp();
+  const s=cs(c.id),st=STK.includes(stOf(c.id))?stOf(c.id):'new',fav=isFav(c),ro=!editable()||!camp(),C=camp();
   const nL=logsOf(c.id).length;
   const fu=s.f?`<span class="fut${s.f<today()?' late':s.f===today()?' now':''}">${s.f<today()?L.fuLate:s.f===today()?L.fuToday:''}</span>`:'';
   const ago=(['contacted','followed','noreply','talking'].includes(st)&&s.ca)?`<span class="ago">${L.daysAgo(daysSince(s.ca))}</span>`:'';
@@ -539,7 +541,7 @@ function board(){
 }
 function summary(){
   const C=camp();if(!C)return '';
-  const A=all(),rows=A.map(c=>({c,s:cs(c.id,C.id)})).filter(x=>x.s.st&&!['new','unreachable','unsuitable'].includes(x.s.st));
+  const A=all(),rows=A.map(c=>({c,s:cs(c.id,C.id)})).filter(x=>x.s.st&&!['new','unreachable','unsuitable','nopromo'].includes(x.s.st));
   if(!rows.length)return `<p class="dim">${L.sumNone}</p>`;
   const R=['talking','accepted','uploaded','rejected'],AC=['accepted','uploaded'];
   const n=rows.length,r=rows.filter(x=>R.includes(x.s.st)).length,a=rows.filter(x=>AC.includes(x.s.st)).length,u=rows.filter(x=>x.s.st==='uploaded').length;
@@ -644,8 +646,9 @@ const ntTimers={};
 function addLog(id,e){const C=camp();if(!C||!editable())return;const lid='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const d=Object.assign({c:C.id,cr:id},e,stamp());S.logs[lid]=d;put('logs/'+lid,d)}
 function setStatus(id,v){const cur=cs(id);if(v===stOf(id))return;
   // any real status (or resetting to Not reached out) clears "Couldn't reach out" in the other campaigns too
+  if(v!=='nopromo'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='nopromo'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
   if(v!=='unreachable'&&v!=='unsuitable'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='unreachable'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
-  if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&!['new','unreachable','unsuitable'].includes(v))p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
+  if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&!['new','unreachable','unsuitable','nopromo'].includes(v))p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
 function teamAll(){const m={};Object.entries(DEFTEAM).forEach(([k,n])=>m[k]={id:k,n});Object.entries(S.team).forEach(([k,v])=>{if(v&&v.n)m[k]={id:k,n:v.n,off:!!v.off}});return Object.values(m)}
 const teamList=()=>teamAll().filter(x=>!x.off);
 const OWNC={chaosqu3l:'#f5c518',kal:'#ff4d4d',skofyfib2:'#4fc3ff'},OWNX=['#b388ff','#5ee39a','#ff9f43','#ff6fb5'];
@@ -848,8 +851,8 @@ function addDlg(){
 /* ---- sheet export (same columns for copy and Excel) ---- */
 const LANGN={FR:'French',DE:'German',PL:'Polish',AR:'Arabic'};
 const OTL={robetuz:'Portuguese',riftrey:'Spanish',iamjustfrog:'Indonesian',pieeemc:'Indonesian',bloxy:'Spanish'};
-const XST={new:'',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable'};
-const XSTL=["Couldn't reach out",'Not suitable','Reached out','Followed up','In talks','Accepted','Uploaded','Declined','No reply'];
+const XST={new:'',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable',nopromo:'Not taking promos'};
+const XSTL=["Couldn't reach out",'Not suitable','Reached out','Followed up','In talks','Accepted','Uploaded','Declined','No reply','Not taking promos'];
 const XLANG=['English','Tier 1','Tier 2','Other countries'];
 function sheetRows(){
   const CL=campList();
@@ -861,7 +864,7 @@ function sheetRows(){
     const ln=c.g==='EN'?'':(LANGN[c.g]||OTL[c.id]||'Other');
     let up='',at=-1;CL.forEach(k=>{const s=cs(c.id,k.id);if(s.n&&(s.at||0)>at){at=s.at||0;up=s.n}});
     const r=[{t:c.n+(nickOf(c)?` (${nickOf(c)})`:'')},{t:link(c),url:1},{t:(c.d||[]).map(d=>String(d).replace(/^user:/,'')).join(', ')},{t:(c.e||[]).join(', ')},{t:reach(c)||'',num:1},{t:avgV(c)||'',num:1},{t:lg,dv:'lang'},{t:ln},{t:up}];
-    CL.forEach(k=>{const s=cs(c.id,k.id);const sx=(s.st||'new')==='new'&&unreachAny(c.id)?'unreachable':s.st;r.push({t:XST[STK.includes(sx)?sx:'new'],dv:'st'},{t:s.v||'',url:/^https:\/\//i.test(s.v||'')?1:0})});
+    CL.forEach(k=>{const s=cs(c.id,k.id);const sx=(s.st||'new')==='new'?(noPromoAny(c.id)?'nopromo':unreachAny(c.id)?'unreachable':'new'):s.st;r.push({t:XST[STK.includes(sx)?sx:'new'],dv:'st'},{t:s.v||'',url:/^https:\/\//i.test(s.v||'')?1:0})});
     return r});
   return {head,rows};
 }
