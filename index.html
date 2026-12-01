@@ -65,7 +65,7 @@ a.chip:hover{border-color:var(--yel)}
 .pf{font-weight:700;font-size:11px;padding:1px 4px;border-radius:4px;color:#fff}
 .pf.tt{background:#111;border:1px solid #444}.pf.lk{background:#555}
 .chx{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;padding:0 0 0 6px}.chx:hover{color:#ff4d4d}
-.chrow{display:flex;gap:6px;margin-top:6px}.chrow .in{flex:1}.pf.yt{background:#e62117}.pf.ig{background:#c13584}.pf.tw{background:#9146ff}
+.chrow{display:flex;gap:6px;margin-top:6px}.chln{display:flex;align-items:center;gap:6px;margin-top:6px}.chln .chip{flex:1;min-width:0}.chln .in{width:110px}.chrow .in{flex:1}.pf.yt{background:#e62117}.pf.ig{background:#c13584}.pf.tw{background:#9146ff}
 .big{font-size:20px;font-weight:700;direction:ltr;text-align:end;display:block;white-space:nowrap}
 .dim{color:var(--mut);font-size:13px}
 .ct{display:flex;flex-direction:column;gap:5px}
@@ -270,7 +270,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  sub:'اختار الكامبين من فوق، وفلتر بنوع المابات (رعب، Fun، أنيمي). أي تعديل بيعمله أي حد من الفريق بيظهر عند الكل على طول.',
  camp:'الكامبين',editCamp:'✎ تعديل',newCamp:'+ كامبين جديد',noCamp:'مفيش كامبينز لسه — اعمل أول كامبين.',
  st:{new:'لسه',contacted:'اتواصلت',followed:'اتعمله Follow up',talking:'بنتكلم',accepted:'وافق',uploaded:'نزّل الفيديو ✓',rejected:'رفض',noreply:'مردّش',unreachable:'معرفتش أوصله',unsuitable:'مش مناسب',nopromo:'مش بياخد برومات'},out:'الـ Outreach',favT:'⭐ Favorite',favBar:'الـ Favorite في الكامبين ده:',allF:'كل الـ Favorite',
- gr:{all:'الكل',EN:'إنجليزي',FR:'فرنسي',DE:'ألماني',PL:'بولندي',AR:'عربي',OT:'لغات تانية'},
+ gr:{all:'الكل',EN:'إنجليزي',ES:'إسباني',FR:'فرنسي',DE:'ألماني',PL:'بولندي',AR:'عربي',OT:'لغات تانية'},
  gn:{all:'كل الأنواع',horror:'رعب',fun:'Fun / ألعاب خفيفة',anime:'أنيمي',promo:'Game Promos'},
  promo:'بياخد بروموشن',q:'دوّر باسم، اسم مستعار، يوزر، إيميل أو ملاحظة…',search:'بحث',langL:'اللغة',genreL:'نوع المابات',
  sortL:'الترتيب',sDef:'إنجليزي',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'كل الدول',T1:'Tier 1',T2:'Tier 2',OT:'Other countries'},trL:'الدول',fTier:'الـ Tier (حسب الدولة)',sFol:'الأكثر متابعين',sUpd:'آخر تحديث',sName:'الاسم',
@@ -284,7 +284,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  mkFav:'☆ Favorite',unFav:'★ Favorite',mkFavT:'انقله للـ Favorite (هيتشال من الـ Outreach)',unFavT:'رجّعه للـ Outreach',
  toFav:'اتنقل للـ Favorite: ',toOut:'رجع للـ Outreach: ',tags:'✎ تعديل',fNick:'الاسم المستعار / اسم الديسكورد',fNickPh:'مثلًا: Kaiser',fDu:'يوزرنيم الديسكورد',nothingCopy:'الخانة فاضية',fDuPh:'مثلًا: kaiser_rblx',fCr:'يوزرنيم Content Rewards',fCrPh:'يوزرنيم Content Rewards',del:'مسح',delT:'يمسح صانع المحتوى ده من الليستة للكل',deleted:'اتمسح:',sure:'متأكد؟ دوس تاني',
  sync:{loading:'بيحمّل الداتا…',live:'متزامن مع الفريق ✓',saving:'بيحفظ…',saved:'اتحفظ ✓',slow:'الداتا مش واصلة لسه — ممكن تكون قديمة',ro:'عرض فقط — مش معاك صلاحية تعديل',off:'سجّل دخول عشان تشوف الحالات والملاحظات',err:'الحفظ فشل — جرّب تاني',full:'المساحة خلصت — امسح حاجات قديمة'},
- dlgAdd:'ضيف صانع محتوى',dlgTags:'تعديل',chT:'القنوات',chAdd:'+ ضيف قناة',chPh:'حط لينك القناة (TikTok / YouTube / Instagram / Twitch)',chBad:'اللينك ده مش مفهوم، حط اللينك كامل',chOk:'اتضافت — دوس حفظ',chRm:'شيل',dlgCampNew:'كامبين جديد',dlgCampEdit:'تعديل الكامبين',
+ dlgAdd:'ضيف صانع محتوى',dlgTags:'تعديل',chT:'القنوات',chAdd:'+ ضيف قناة',chPh:'حط لينك القناة (TikTok / YouTube / Instagram / Twitch)',chBad:'اللينك ده مش مفهوم، حط اللينك كامل',chOk:'اتضافت — دوس حفظ',chRm:'شيل',chF:'متابعين',dlgCampNew:'كامبين جديد',dlgCampEdit:'تعديل الكامبين',
  fName:'الاسم',fLang:'اللغة',fGenres:'بيعمل محتوى عن',fTT:'يوزر تيك توك',fTTf:'متابعين تيك توك',fYT:'يوزر يوتيوب',fYTf:'مشتركين يوتيوب',fIG:'يوزر إنستجرام',fMail:'إيميل',fDisc:'ديسكورد (لينك أو يوزر)',fFav:'حطه في الـ Favorite على طول',
  fCampName:'اسم الكامبين',fCampG:'نوع الماب',campHint:'نوع الماب بيحدد الفلتر اللي بيتفتح بيه الكامبين، وتقدر تغيّره في أي وقت.',delCamp:'امسح الكامبين',delCampSure:'متأكد؟ هيتمسح بحالاته وملاحظاته',
  sMv:'الأكثر مشاهدات',avgL:'متوسط المشاهدات',vS:'Shorts',vL:'فيديو',
@@ -302,7 +302,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  sub:'Pick a campaign at the top and filter by game genre (horror, fun, anime). Any change a teammate makes shows up for everyone right away.',
  camp:'Campaign',editCamp:'✎ Edit',newCamp:'+ New campaign',noCamp:'No campaigns yet — create the first one.',
  st:{new:'Not reached out',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable',nopromo:'Not taking promos'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
- gr:{all:'All',EN:'English',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
+ gr:{all:'All',EN:'English',ES:'Spanish',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
  gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',promo:'Game Promos'},
  promo:'Takes promos',q:'Search name, nickname, handle, email or note…',search:'Search',langL:'Language',genreL:'Game genre',
  sortL:'Sort',sDef:'English',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'All countries',T1:'Tier 1',T2:'Tier 2',OT:'Other countries'},trL:'Countries',fTier:'Tier (by country)',sFol:'Most followers',sUpd:'Recently updated',sName:'Name',
@@ -316,7 +316,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  mkFav:'☆ Favorite',unFav:'★ Favorite',mkFavT:'Move to Favorite (removes from Outreach)',unFavT:'Move back to Outreach',
  toFav:'Moved to Favorite: ',toOut:'Back in Outreach: ',tags:'✎ Edit',fNick:'Nickname / Discord name',fNickPh:'e.g. Kaiser',fDu:'Discord username',nothingCopy:'The field is empty',fDuPh:'e.g. kaiser_rblx',fCr:'Content Rewards username',fCrPh:'Content Rewards username',del:'Delete',delT:'Removes this creator from the list for everyone',deleted:'Deleted:',sure:'Sure? Click again',
  sync:{loading:'Loading data…',live:'Synced with the team ✓',saving:'Saving…',saved:'Saved ✓',slow:'Data hasn\'t arrived yet — it may be out of date',ro:'View only — you don\'t have edit access',off:'Sign in to see statuses and notes',err:'Save failed — try again',full:'Storage is full — delete old items'},
- dlgAdd:'Add a creator',dlgTags:'Edit',chT:'Channels',chAdd:'+ Add channel',chPh:'Paste the channel link (TikTok / YouTube / Instagram / Twitch)',chBad:"Couldn't read that link, paste the full link",chOk:'Added — press Save',chRm:'Remove',dlgCampNew:'New campaign',dlgCampEdit:'Edit campaign',
+ dlgAdd:'Add a creator',dlgTags:'Edit',chT:'Channels',chAdd:'+ Add channel',chPh:'Paste the channel link (TikTok / YouTube / Instagram / Twitch)',chBad:"Couldn't read that link, paste the full link",chOk:'Added — press Save',chRm:'Remove',chF:'Followers',dlgCampNew:'New campaign',dlgCampEdit:'Edit campaign',
  fName:'Name',fLang:'Language',fGenres:'Covers',fTT:'TikTok handle',fTTf:'TikTok followers',fYT:'YouTube handle',fYTf:'YouTube subscribers',fIG:'Instagram handle',fMail:'Email',fDisc:'Discord (invite link or username)',fFav:'Put straight into Favorite',
  fCampName:'Campaign name',fCampG:'Game genre',campHint:'The genre sets the filter the campaign opens with; you can change it any time.',delCamp:'Delete campaign',delCampSure:'Sure? Its statuses and notes will be deleted',
  sMv:'Most views',avgL:'Avg views',vS:'Shorts',vL:'Videos',
@@ -338,7 +338,7 @@ const REACHED=['contacted','followed','talking','accepted','uploaded','rejected'
 // whoever accepted stays under "Accepted" after uploading too (only a decline takes them out)
 const inTab=(st,v)=>v==='contacted'?REACHED.includes(st):v==='accepted'?(st==='accepted'||st==='uploaded'):st===v;
 const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply','nopromo'];
-const GRK=['all','EN','FR','DE','PL','AR','OT'];
+const GRK=['all','EN','ES','FR','DE','PL','AR','OT'];
 const GNK=['all','horror','fun','anime','promo'];
 const GO={EN:0,DE:1,FR:2,PL:3,AR:4,OT:5};
 const TRK=['all','T1','T2','OT'];
@@ -819,37 +819,47 @@ function tagDlg(id){
     render()});
 }
 function addDlg(){
+  const chs=[];
   openDlg(L.dlgAdd,`<div class="fg">
   <label>${L.fName}<input class="in" name="n" required maxlength="80"></label>
   <label>${L.fNick}<input class="in" name="a" dir="auto" maxlength="60" placeholder="${L.fNickPh}"></label>
+  <label>${L.fDu}<input class="in" name="du" dir="ltr" maxlength="60" placeholder="${L.fDuPh}"></label>
   <label>${L.fLang}${ddField('g',GRK.slice(1).map(k=>({v:k,l:L.gr[k]})),'EN')}</label>
-  <label>${L.fMail}<input class="in" name="e" dir="ltr" type="email"></label>
-  <label>${L.fTT}<input class="in" name="tt" dir="ltr" placeholder="handle"></label>
-  <label>${L.fTTf}<input class="in" name="ttf" type="number" min="0" dir="ltr"></label>
-  <label>${L.fYT}<input class="in" name="yt" dir="ltr" placeholder="@handle"></label>
-  <label>${L.fYTf}<input class="in" name="ytf" type="number" min="0" dir="ltr"></label>
-  <label>${L.fIG}<input class="in" name="ig" dir="ltr"></label>
-  <label>${L.fDisc}<input class="in" name="d" dir="ltr"></label>
+  <label class="w">${L.fMail}<input class="in" name="e" dir="ltr" type="email"></label>
+  <div class="w"><p class="dim" style="margin:4px 0">${L.chT}</p><div id="achl"></div><div class="chrow"><input class="in" id="achIn" dir="ltr" placeholder="${L.chPh}"><button type="button" class="btn" id="achAdd">${L.chAdd}</button></div><div class="dim" id="achMsg" style="min-height:18px"></div></div>
   <div class="w"><p class="dim" style="margin:4px 0">${L.fGenres}</p>${genreBoxes(ui.gn&&ui.gn!=='all'?[ui.gn]:['horror'])}</div>
   <label class="btn ck"><input type="checkbox" name="p"> ${L.promo}</label>
   <label class="btn ck"><input type="checkbox" name="r"> ${L.fFav}</label></div>`,
   f=>{const v=k=>(f.get(k)||'').toString().trim();
+    const pend=$('#achIn')&&$('#achIn').value.trim();if(pend){const r=parseCh(pend);if(r)chs.push({p:r.p,h:r.h,f:0})}
     const id='x'+Date.now().toString(36);
     const c={n:v('n'),g:v('g'),k:readGenres(f)};if(!c.k.length)c.k=['horror'];
     if(f.get('p'))c.p=1;
-    if(v('tt'))c.tt=[v('tt').replace(/^@/,''),+v('ttf')||0];
-    if(v('yt'))c.yt=[v('yt').replace(/^@/,''),+v('ytf')||0];
-    if(v('ig'))c.ig=[v('ig').replace(/^@/,''),0];
+    chs.forEach(x=>{if(x.p==='tt'||x.p==='yt'||x.p==='ig')c[x.p]=[x.h,+x.f||0];else if(x.p==='tw')c.tw=x.h;else{c.lk=c.lk||[];c.lk.push(x.h)}});
     if(v('e'))c.e=[v('e')];
-    if(v('d'))c.d=[/discord\./i.test(v('d'))?v('d'):'user:'+v('d')];
     Object.assign(c,stamp());S.custom[id]=c;put('custom/'+id,c);
     if(f.get('r')){const d={on:true,...stamp()};S.fav[id]=d;put('fav/'+id,d)}
-    if(v('a')){const d={a:v('a'),...stamp()};S.nick[id]=d;put('nick/'+id,d)}
+    const a=v('a'),du=v('du').replace(/^@/,'');
+    if(a||du){const d={a,du,cr:'',...stamp()};S.nick[id]=d;put('nick/'+id,d)}
     render();toast(L.added+c.n)});
+  const box=$('#achl'),inp=$('#achIn'),msg=$('#achMsg');
+  const NM={tt:'TikTok',yt:'YouTube',ig:'Instagram',tw:'Twitch',o:'Link'};
+  const draw=()=>{box.innerHTML=chs.map((x,i)=>{const lab=x.p==='tt'?`<span class="pf tt">TT</span>@${esc(x.h)}`:x.p==='yt'?`<span class="pf yt">YT</span>${esc(ytN(x.h))}`:x.p==='ig'?`<span class="pf ig">IG</span>@${esc(x.h)}`:x.p==='tw'?`<span class="pf tw">TW</span>${esc(x.h)}`:'';
+    const chip=lab?`<span class="chip">${lab}</span>`:lkChip(x.h);
+    const fi=['tt','yt','ig'].includes(x.p)?`<input class="in" type="number" min="0" dir="ltr" data-achf="${i}" placeholder="${L.chF}" value="${x.f||''}">`:'';
+    return `<div class="chln">${chip}${fi}<button type="button" class="chx" data-achrm="${i}" title="${L.chRm}" aria-label="${L.chRm}">✕</button></div>`}).join('')};
+  const add=()=>{const r=parseCh(inp.value);if(!r){msg.textContent=L.chBad;return}
+    const i=r.p==='o'?-1:chs.findIndex(x=>x.p===r.p);const n={p:r.p,h:r.h,f:0};if(i>=0)chs[i]=n;else if(!chs.some(x=>x.h===r.h))chs.push(n);
+    inp.value='';msg.textContent='✓ '+NM[r.p];draw();const fi=box.querySelector(`[data-achf="${i>=0?i:chs.length-1}"]`);if(fi)fi.focus()};
+  $('#achAdd').addEventListener('click',add);
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}});
+  box.addEventListener('input',ev=>{const t=ev.target.closest('[data-achf]');if(t)chs[+t.dataset.achf].f=t.value});
+  box.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.closest('[data-achf]')){ev.preventDefault();inp.focus()}});
+  box.addEventListener('click',ev=>{const b=ev.target.closest('[data-achrm]');if(!b)return;ev.preventDefault();chs.splice(+b.dataset.achrm,1);msg.textContent='';draw()});
 }
 
 /* ---- sheet export (same columns for copy and Excel) ---- */
-const LANGN={FR:'French',DE:'German',PL:'Polish',AR:'Arabic'};
+const LANGN={ES:'Spanish',FR:'French',DE:'German',PL:'Polish',AR:'Arabic'};
 const OTL={robetuz:'Portuguese',riftrey:'Spanish',iamjustfrog:'Indonesian',pieeemc:'Indonesian',bloxy:'Spanish'};
 const XST={new:'',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable',nopromo:'Not taking promos'};
 const XSTL=["Couldn't reach out",'Not suitable','Reached out','Followed up','In talks','Accepted','Uploaded','Declined','No reply','Not taking promos'];
