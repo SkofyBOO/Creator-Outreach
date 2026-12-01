@@ -490,7 +490,6 @@ function row(c){
   const nL=logsOf(c.id).length;
   const fu=s.f?`<span class="fut${s.f<today()?' late':s.f===today()?' now':''}">${s.f<today()?L.fuLate:s.f===today()?L.fuToday:''}</span>`:'';
   const ago=(['contacted','followed','noreply','talking'].includes(st)&&s.ca)?`<span class="ago">${L.daysAgo(daysSince(s.ca))}</span>`:'';
-  const cost=(s.vv&&C)?`<span class="cost">= ${money(s.vv/1000*cpmOf(c,C))} <small>@ $${cpmOf(c,C)} CPM</small></span>`:'';
   return `<div class="row${fav?' ref':''}${sel.has(c.id)?' picked':''}" style="--sc:var(--s-${st})" data-id="${esc(c.id)}">
   <div><div class="nm">${editable()&&ui.pick?`<input type="checkbox" class="pick" data-sel="${esc(c.id)}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.n)}">`:''}${esc(c.n)}${nickOf(c)?` <span class="aka" title="${L.fNick}">${esc(nickOf(c))}</span>`:''}</div>
    <div class="chips"><span class="chip l">${esc(L.gr[c.g]||c.g)}</span><span class="chip tier t-${tierOf(c)}">${L.tr[tierOf(c)]}</span>${genres(c).filter(g=>L.gn[g]).map(g=>`<span class="chip g g-${g}">${L.gn[g]}</span>`).join('')}${promo(c)?`<span class="chip l">${L.promo}</span>`:''}</div>
@@ -501,7 +500,7 @@ function row(c){
   <div class="stc"><button type="button" class="dd st" data-st="${esc(c.id)}" aria-label="${L.statusOf} ${esc(c.n)}" aria-haspopup="listbox" aria-expanded="false" style="--sc:var(--s-${st})" ${ro?'disabled':''}><i class="dot"></i><span class="ddl">${L.st[st]}</span>${CHEV}</button>
    <div class="mini"><button type="button" class="own${s.ow?' set':''}" data-own="${esc(c.id)}" ${ro?'disabled':''}>${L.owner} ${s.ow?esc(ownName(s.ow)):L.noOwner}</button>${ago}</div>
    <div class="fu"><span>${L.fuL}</span><div class="fur"><input type="date" class="in fud" data-fu="${esc(c.id)}" value="${esc(s.f||'')}" ${ro?'readonly':''} aria-label="${L.fuL}"><button type="button" class="fq" data-fq="0" data-fid="${esc(c.id)}" ${ro?'disabled':''}>${L.fuToday}</button><button type="button" class="fq" data-fq="1" data-fid="${esc(c.id)}" ${ro?'disabled':''}>${L.fuTom}</button>${s.f?`<button type="button" class="fq fx" data-fq="x" data-fid="${esc(c.id)}" title="${L.fuClear}" ${ro?'disabled':''}>✕</button>`:''}</div>${fu}</div>
-   ${(st==='uploaded'||s.v||s.vv)?`<div class="vid"><input class="in vi" type="url" dir="ltr" data-vid="${esc(c.id)}" placeholder="${L.vidPh}" value="${esc(s.v||'')}" ${ro?'readonly':''}>${/^https:\/\//i.test(s.v||'')?`<a class="chip" href="${esc(s.v)}" target="_blank" rel="noopener">${L.vidOpen}</a>`:''}</div><div class="vid"><input class="in vi" type="number" min="0" dir="ltr" data-vv="${esc(c.id)}" placeholder="${L.vvPh}" value="${s.vv||''}" ${ro?'readonly':''}>${cost}</div>`:''}
+   ${(st==='uploaded'||s.v)?`<div class="vid"><input class="in vi" type="url" dir="ltr" data-vid="${esc(c.id)}" placeholder="${L.vidPh}" value="${esc(s.v||'')}" ${ro?'readonly':''}>${/^https:\/\//i.test(s.v||'')?`<a class="chip" href="${esc(s.v)}" target="_blank" rel="noopener">${L.vidOpen}</a>`:''}</div>`:''}
    ${s.at?`<span class="upd">${L.by}: ${esc(nameOf(s.by))} · ${esc(s.u||'')}</span>`:''}<div class="ocs">${others(c)}</div></div>
   <div><textarea class="nt" data-nt="${esc(c.id)}" rows="2" placeholder="${L.notesPh}" aria-label="${L.notesOf} ${esc(c.n)}" ${ro?'readonly':''}>${esc(s.n||'')}</textarea>
    <div class="acts"><button type="button" class="lnk" data-msg="${esc(c.id)}">${L.msg}</button><button type="button" class="lnk" data-hist="${esc(c.id)}" aria-expanded="${openH===c.id}">${L.hist}${nL?` (${nL})`:''}</button></div>
@@ -947,7 +946,6 @@ function bind(){
     const n=e.target.closest('[data-nt]');
     if(n){clearTimeout(ntTimers[n.dataset.nt]);const id=n.dataset.nt;if((cs(id).n||'')!==n.value)setCs(id,{n:n.value});if(n.value.trim()&&n.dataset.logged!==n.value){n.dataset.logged=n.value;const L0=logsOf(id)[0];if(!(L0&&L0.k==='n'&&L0.t===n.value.trim()))addLog(id,{k:'n',t:n.value.trim()})}}
     const fd=e.target.closest('[data-fu]');if(fd){setCs(fd.dataset.fu,{f:fd.value||''});fd.blur();render()}
-    const vv=e.target.closest('[data-vv]');if(vv){setCs(vv.dataset.vv,{vv:Math.max(0,Math.round(+vv.value||0))});vv.blur();render()}
     const pk=e.target.closest('[data-sel]');if(pk){pk.checked?sel.add(pk.dataset.sel):sel.delete(pk.dataset.sel);pk.closest('.row').classList.toggle('picked',pk.checked);renderBulk();const sa=$('#sall');if(sa)sa.checked=filtered().every(c=>sel.has(c.id))}
     const vi=e.target.closest('[data-vid]');
     if(vi){const v=vi.value.trim();if((cs(vi.dataset.vid).v||'')!==v){setCs(vi.dataset.vid,{v});vi.blur();render()}}
