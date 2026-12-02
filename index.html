@@ -1058,11 +1058,12 @@ shell();render();
 /* pick up new versions of the site by itself (no refresh needed): check every minute, reload when nobody is typing or has a window open */
 (()=>{const SK='co_scroll';
   try{const y=+sessionStorage.getItem(SK);if(y){sessionStorage.removeItem(SK);const go=()=>window.scrollTo(0,y);setTimeout(go,300);setTimeout(go,1500)}}catch(e){}
-  const ver=async()=>{const t=await Promise.all(['index.html','shim.js'].map(f=>fetch('/'+f+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'')));let h=0;for(const ch of t.join('|'))h=(h*31+ch.charCodeAt(0))|0;return h};
-  let v0=null,want=false;
+  // a failed or partial download is never treated as a new version
+  const ver=async()=>{if(!navigator.onLine)return null;const t=await Promise.all(['index.html','shim.js'].map(f=>fetch('/'+f+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null)));if(t.some(x=>!x||x.length<1000)||!t[0].includes('</html>'))return null;let h=0;for(const ch of t.join('|'))h=(h*31+ch.charCodeAt(0))|0;return h};
+  let v0=null,want=false,seen=null;
   const idle=()=>{const a=document.activeElement;return !busy()&&!(a&&a.matches&&a.matches('input,textarea,select'))&&!sel.size};
   const tryReload=()=>{if(want&&idle()){try{sessionStorage.setItem(SK,String(window.scrollY));saveUi()}catch(e){}location.reload()}};
-  const check=async()=>{try{const v=await ver();if(v0===null){v0=v;return}if(v!==v0)want=true;tryReload()}catch(e){}};
+  const check=async()=>{try{const v=await ver();if(v===null)return;if(v0===null){v0=v;return}if(v===v0){seen=null;return}if(seen===v){want=true;tryReload()}else seen=v}catch(e){}};
   check();setInterval(check,60000);setInterval(tryReload,5000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 })();
