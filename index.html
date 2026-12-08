@@ -157,8 +157,8 @@ footer{color:var(--mut);font-size:13px;padding:10px max(4vw,14px) 40px}
 .msep{height:1px;background:var(--line);margin:6px 6px}
 @media(prefers-reduced-motion:reduce){.menu,.dd,.dd .chev{animation:none;transition:none}}
 
-.chip.g-promo{background:#123040;color:#7fd4ff}
-.seg.gen button[data-gn="promo"]:not([aria-pressed=true]){color:#7fd4ff}
+.chip.g-promo{background:#123040;color:#7fd4ff}.chip.g-fps{background:#3a2a10;color:#ffc46b}
+.seg.gen button[data-gn="promo"]:not([aria-pressed=true]){color:#7fd4ff}.seg.gen button[data-gn="fps"]:not([aria-pressed=true]){color:#ffc46b}
 
 .chip.tier{direction:ltr;font-weight:700;font-size:12px;border-color:transparent}
 .chip.t-T1{background:#14284a;color:#8cc0ff}.chip.t-T2{background:#2a1d40;color:#d0b3ff}.chip.t-OT{background:#26222c;color:#b3abbd}
@@ -271,7 +271,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  camp:'الكامبين',editCamp:'✎ تعديل',newCamp:'+ كامبين جديد',noCamp:'مفيش كامبينز لسه — اعمل أول كامبين.',
  st:{new:'لسه',contacted:'اتواصلت',followed:'اتعمله Follow up',talking:'بنتكلم',accepted:'وافق',uploaded:'نزّل الفيديو ✓',rejected:'رفض',noreply:'مردّش',unreachable:'معرفتش أوصله',unsuitable:'مش مناسب',nopromo:'مش بياخد برومات'},out:'الـ Outreach',favT:'⭐ Favorite',favBar:'الـ Favorite في الكامبين ده:',allF:'كل الـ Favorite',
  gr:{all:'الكل',EN:'إنجليزي',ES:'إسباني',FR:'فرنسي',DE:'ألماني',PL:'بولندي',AR:'عربي',OT:'لغات تانية'},
- gn:{all:'كل الأنواع',horror:'رعب',fun:'Fun / ألعاب خفيفة',anime:'أنيمي',promo:'Game Promos'},
+ gn:{all:'كل الأنواع',horror:'رعب',fun:'Fun / ألعاب خفيفة',anime:'أنيمي',fps:'FPS / شوتر',promo:'Game Promos'},
  promo:'بياخد بروموشن',q:'دوّر باسم، اسم مستعار، يوزر، إيميل أو ملاحظة…',search:'بحث',langL:'اللغة',genreL:'نوع المابات',
  sortL:'الترتيب',sDef:'إنجليزي',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'كل الدول',T1:'Tier 1',T2:'Tier 2',OT:'Other countries'},trL:'الدول',fTier:'الـ Tier (حسب الدولة)',sFol:'الأكثر متابعين',sUpd:'آخر تحديث',sName:'الاسم',
  mail:'عنده إيميل',promoF:'بياخد بروموشن بس',add:'+ ضيف صانع محتوى',csv:'نسخ للشيت',xlsx:'⬇ تحميل Excel',xlsxOk:'اتحمّل الملف ✓',xlsxNo:'التحميل مش متاح هنا — استخدم نسخ للشيت',
@@ -303,7 +303,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  camp:'Campaign',editCamp:'✎ Edit',newCamp:'+ New campaign',noCamp:'No campaigns yet — create the first one.',
  st:{new:'Not reached out',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable',nopromo:'Not taking promos'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
  gr:{all:'All',EN:'English',ES:'Spanish',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
- gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',promo:'Game Promos'},
+ gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',fps:'FPS / Shooter',promo:'Game Promos'},
  promo:'Takes promos',q:'Search name, nickname, handle, email or note…',search:'Search',langL:'Language',genreL:'Game genre',
  sortL:'Sort',sDef:'English',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'All countries',T1:'Tier 1',T2:'Tier 2',OT:'Other countries'},trL:'Countries',fTier:'Tier (by country)',sFol:'Most followers',sUpd:'Recently updated',sName:'Name',
  mail:'Has email',promoF:'Takes promos only',add:'+ Add creator',csv:'Copy for Sheets',xlsx:'⬇ Download Excel',xlsxOk:'File downloaded ✓',xlsxNo:'Downloads aren\'t available here — use Copy for Sheets',
@@ -339,7 +339,7 @@ const REACHED=['contacted','followed','talking','accepted','uploaded','rejected'
 const inTab=(st,v)=>v==='contacted'?REACHED.includes(st):v==='accepted'?(st==='accepted'||st==='uploaded'):st===v;
 const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply','nopromo'];
 const GRK=['all','EN','ES','FR','DE','PL','AR','OT'];
-const GNK=['all','horror','fun','anime','promo'];
+const GNK=['all','horror','fun','anime','fps','promo'];
 const GO={EN:0,DE:1,FR:2,PL:3,AR:4,OT:5};
 const TRK=['all','T1','T2','OT'];
 const TRL={EN:'T1',DE:'T1',FR:'T1',PL:'T2',AR:'T2'};
@@ -689,8 +689,8 @@ const TPL={
  md:"Here's how it works: you post a video about {game} and we pay ${cpm} per 1,000 views (CPM). Game link: {link}. Let me know if you're in!",
  ao:"السلام عليكم {name} 👋 عندنا {type} اسمه {game}، حلو جدًا وممكن يناسب المحتوى بتاعك. تحب تعمل فيديو مدفوع عنه؟ لو مهتم بلّغني وأبعتلك التفاصيل.",
  ad:"الفكرة ببساطة: بتنزّل فيديو عن {game} وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). لينك الماب: {link}. قولّي لو موافق!"};
-const TYPE_EN={horror:'a horror Roblox game',fun:'a fun Roblox game',anime:'an anime Roblox game'};
-const TYPE_AR={horror:'ماب روبلوكس رعب',fun:'ماب روبلوكس خفيف',anime:'ماب روبلوكس أنيمي'};
+const TYPE_EN={horror:'a horror Roblox game',fun:'a fun Roblox game',anime:'an anime Roblox game',fps:'a Roblox shooter game'};
+const TYPE_AR={horror:'ماب روبلوكس رعب',fun:'ماب روبلوكس خفيف',anime:'ماب روبلوكس أنيمي',fps:'ماب روبلوكس شوتر'};
 const OLDTPL=["Hey {name}! 👋 We're launching a new Roblox map called {game} and think it'd fit your content perfectly. Open to a paid video? I can send the details.","أهلًا {name}! 👋 بننزّل ماب روبلوكس جديد اسمه {game} وحاسين إنه مناسب جدًا لمحتواك. تحب تعمل فيديو مدفوع عنه؟ أقدر أبعتلك التفاصيل."];
 const isAutoTpl=(t,k)=>!t||t===TPL[k]||OLDTPL.includes(t);
 // per-creator variations: same message, a few words changed
