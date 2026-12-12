@@ -449,7 +449,7 @@ function pool(){
   return all().filter(c=>{
     if(q){const hay=[c.n,nickOf(c),duOf(c),crOf(c),c.tt?.[0],c.yt?.[0],c.ig?.[0],c.tw,(c.e||[]).join(' '),(c.d||[]).join(' '),c.c,c.ce,cs(c.id).n].join(' ').toLowerCase();return hay.includes(q)}
     if(ui.lg!=='all'&&c.g!==ui.lg)return false;
-    if(ui.gn!=='all'&&!genres(c).includes(ui.gn))return false;
+    if(ui.gn!=='all'&&!genres(c).includes(ui.gn)&&!isFav(c))return false; // favorites stay visible in every campaign/genre
     if(ui.mail&&!(c.e&&c.e.length))return false;
     if(ui.promo&&!promo(c))return false;
     if(ui.own){const o=cs(c.id).ow||'';if(ui.own==='-'?!!o:o!==ui.own)return false}
