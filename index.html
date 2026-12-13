@@ -96,6 +96,9 @@ footer{color:var(--mut);font-size:13px;padding:10px max(4vw,14px) 40px}
 .campbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
 .campbar label{color:var(--mut);font-size:14px}
 .campbar select{min-width:180px;font-weight:700}
+.cst{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;padding:1px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
+.cst.on{background:rgba(62,207,142,.16);color:#3ecf8e}.cst.off{background:rgba(255,90,95,.16);color:#ff6b6b}
+.ecl{max-height:60vh;overflow:auto;margin-top:10px}.er{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 2px;border-bottom:1px solid rgba(128,128,128,.25)}.er .ecs{flex-basis:100%;font-size:13px}
 .blk b{font-variant-numeric:tabular-nums}
 .blk.rb{background:linear-gradient(160deg,#2c2410,var(--panel))}
 .seg.gen button[aria-pressed=true]{background:var(--red);color:#fff}.seg.gen button[aria-pressed=true] .dim{color:#ffd9dd}
@@ -297,7 +300,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  fGame:'اسم الماب',fLink:'لينك الماب',fCpm:'CPM لكل 1000 مشاهدة ($)',fTpl:'تعديل الرسائل',fTplEn:'إنجليزي',fTplAr:'عربي',tplHint:'سيبها فاضية والرسايل هتتكتب أوتوماتيك بصياغة مختلفة شوية لكل كريتور (أحسن عشان السبام). لو كتبت رسالة هنا هتتبعت هي هي للكل. تقدر تستخدم {name} و{game} و{type} و{link} و{cpm}',tplAuto:'أوتوماتيك: صياغة مختلفة شوية لكل كريتور',reword:'صياغة تانية',styFr:'ودّية',styPro:'رسمية',varNote:'كل كريتور بياخد صياغة مختلفة شوية من نفس الرسالة عشان المنصة ما تعتبرهاش سبام.',
  sel:n=>`${n} متحدد`,bulkSt:'غيّر الحالة',bulkFav:'⭐ Favorite',bulkClear:'إلغاء',selAll:'تحديد الكل',
  vList:'قايمة',vBoard:'لوحة',boardHint:'اسحب الكارت لعمود تاني عشان تغيّر حالته.',
- cancel:'إلغاء',saveB:'حفظ',copied:'اتنسخ: ',noCopy:'النسخ مش متاح — حدّد النص وانسخه',added:'اتضاف ',csvOk:'اتنسخ — اعمل Paste في أول خانة في الشيت',csvNo:'النسخ مش متاح هنا',campMade:'اتعمل كامبين: '},
+ cancel:'إلغاء',saveB:'حفظ',copied:'اتنسخ: ',noCopy:'النسخ مش متاح — حدّد النص وانسخه',added:'اتضاف ',csvOk:'اتنسخ — اعمل Paste في أول خانة في الشيت',csvNo:'النسخ مش متاح هنا',active:'شغالة',ended:'خلصت',endedCamps:'الكامبينز اللي خلصت',endCamp:'إنهاء الكامبين',endSure:'متأكد؟ دوس تاني عشان تنهيها',reCamp:'رجّعها شغالة',reSure:'متأكد؟ دوس تاني عشان ترجّعها',openCamp:'افتح',noEnded:'مفيش كامبينز خلصت لسه.',ecSearch:'ابحث عن كامبين…',endedOn:'خلصت',campEndedT:'الكامبين خلصت: ',campActiveT:'الكامبين رجعت شغالة: ',campMade:'اتعمل كامبين: '},
 en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach list',h1:'Roblox creators',
  sub:'Pick a campaign at the top and filter by game genre (horror, fun, anime). Any change a teammate makes shows up for everyone right away.',
  camp:'Campaign',editCamp:'✎ Edit',newCamp:'+ New campaign',noCamp:'No campaigns yet — create the first one.',
@@ -329,7 +332,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  fGame:'Game name',fLink:'Game link',fCpm:'CPM per 1,000 views ($)',fTpl:'Edit messages',fTplEn:'English',fTplAr:'Arabic',tplHint:'Leave these empty and messages are written automatically with slightly different wording for each creator (safer against spam filters). If you type a message here, everyone gets that exact text. You can use {name}, {game}, {type}, {link} and {cpm}',tplAuto:'Automatic: slightly different wording per creator',reword:'Another wording',styFr:'Friendly',styPro:'Professional',varNote:'Each creator gets a slightly different wording of the same message, so platforms are less likely to flag it as spam.',
  sel:n=>`${n} selected`,bulkSt:'Set status',bulkFav:'⭐ Favorite',bulkClear:'Clear',selAll:'Select all',
  vList:'List',vBoard:'Board',boardHint:'Drag a card to another column to change its status.',
- cancel:'Cancel',saveB:'Save',copied:'Copied: ',noCopy:'Copy isn\'t available — select the text and copy it',added:'Added ',csvOk:'Copied — paste into the first cell of your sheet',csvNo:'Copy isn\'t available here',campMade:'Campaign created: '}};
+ cancel:'Cancel',saveB:'Save',copied:'Copied: ',noCopy:'Copy isn\'t available — select the text and copy it',added:'Added ',csvOk:'Copied — paste into the first cell of your sheet',csvNo:'Copy isn\'t available here',active:'Active',ended:'Ended',endedCamps:'Ended campaigns',endCamp:'End campaign',endSure:'Sure? Click again to end it',reCamp:'Make active again',reSure:'Sure? Click again to make it active',openCamp:'Open',noEnded:'No ended campaigns yet.',ecSearch:'Search campaigns…',endedOn:'Ended',campEndedT:'Campaign ended: ',campActiveT:'Campaign is active again: ',campMade:'Campaign created: '}};
 const CHEV='<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // statuses that leave the main Outreach list (they still show in their own tab)
 const OUT_HIDE=['nopromo','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
@@ -363,7 +366,9 @@ let L=T[lang];
 let cid=null;try{cid=localStorage.getItem(LC)}catch(e){}
 
 const campList=()=>Object.entries(S.camps).map(([id,v])=>Object.assign({id},v)).sort((a,b)=>(a.o||0)-(b.o||0));
-const camp=()=>{const l=campList();return l.find(c=>c.id===cid)||l[0]||null};
+const camp=()=>{const l=campList();return l.find(c=>c.id===cid)||activeCamps()[0]||l[0]||null};
+const activeCamps=()=>campList().filter(c=>!c.end);
+const endedCamps=()=>campList().filter(c=>c.end).sort((a,b)=>(b.ea||0)-(a.ea||0));
 const ytU=h=>{h=String(h).replace(/^@/,'');return /^(channel|c|user)\//.test(h)?'https://www.youtube.com/'+h:'https://www.youtube.com/@'+h};
 const ytN=h=>{h=String(h).replace(/^@/,'');return /^(channel|c|user)\//.test(h)?'YouTube':'@'+h};
 function parseCh(s){s=String(s||'').trim();if(!s)return null;let u;try{u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)}catch(e){return null}
@@ -408,7 +413,7 @@ function shell(){
   $('#root').innerHTML=`
 <header class="band"><div class="wrap">
  <div class="top"><span class="brand">${L.brand}</span><div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="${lang==='ar'}" lang="ar">عربي</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}" lang="en">English</button></div></div>
- <div class="campbar"><span class="dim">${L.camp}</span><button type="button" class="dd cpd" id="cp" aria-haspopup="listbox" aria-expanded="false"></button><button type="button" class="btn" id="cpEdit">${L.editCamp}</button><button type="button" class="btn" id="cpNew">${L.newCamp}</button><span class="sync" id="sync"></span></div>
+ <div class="campbar"><span class="dim">${L.camp}</span><button type="button" class="dd cpd" id="cp" aria-haspopup="listbox" aria-expanded="false"></button><button type="button" class="btn" id="cpEdit">${L.editCamp}</button><button type="button" class="btn" id="cpNew">${L.newCamp}</button><button type="button" class="btn" id="cpEnd"></button><span class="sync" id="sync"></span></div>
  <h1><span class="tag">Outreach</span> ${L.h1}</h1>
  <p class="sub">${L.sub}</p>
  <div class="shelf" id="shelf"></div>
@@ -565,7 +570,8 @@ function renderBulk(){
 }
 function renderTop(){
   const C=camp(),CL=campList();
-  $('#cp').innerHTML=`<span class="ddl">${C?esc(C.n):'—'}</span>${C?`<small>${L.gn[C.g]||L.gn.all}</small>`:''}${CHEV}`;
+  $('#cp').innerHTML=`<span class="ddl">${C?esc(C.n):'—'}</span>${C?`<span class="cst ${C.end?'off':'on'}">${C.end?L.ended:L.active}</span><small>${L.gn[C.g]||L.gn.all}</small>`:''}${CHEV}`;
+  $('#cpEnd').textContent=L.endedCamps+' ('+endedCamps().length+')';
   $('#cp').disabled=!CL.length&&!editable();
   $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
@@ -753,6 +759,18 @@ function autoMsg(kind,c,C,ml,shift){const V=VAR[ml],base=c.id+'|'+C.id+'|'+(shif
 function msgFor(kind,c,C,ml,shift,style){if(style==='fr')return fillTpl(friendlyMsg(kind,c,C,ml,shift),c,C,ml);
   const k=(ml==='ar'?'a':'m')+(kind==='d'?'d':'o');const custom=C[k];
   return fillTpl(isAutoTpl(custom,k)?autoMsg(kind,c,C,ml,shift):custom,c,C,ml)}
+function setEnd(id,v){const c=S.camps[id];if(!c||!isAdm())return;
+  const d=Object.assign({},c,{end:!!v,ea:v?Date.now():0},stamp());S.camps[id]=d;put('camps/'+id,d);toast((v?L.campEndedT:L.campActiveT)+c.n);
+  if(v&&camp()&&camp().id===id){const f=activeCamps()[0];if(f){setCamp(f.id);return}}render()}
+function campStats(id){let n=0,r=0,a=0,u=0;all().forEach(c=>{const st=(cs(c.id,id)||{}).st;if(!st||['new','unreachable','unsuitable','nopromo'].includes(st))return;n++;if(['talking','accepted','uploaded','rejected'].includes(st))r++;if(['accepted','uploaded'].includes(st))a++;if(st==='uploaded')u++});return {n,r,a,u}}
+function endedRows(q){q=(q||'').trim().toLowerCase();const E=endedCamps().filter(c=>!q||c.n.toLowerCase().includes(q)||(c.gm||'').toLowerCase().includes(q));
+  if(!E.length)return `<p class="dim">${L.noEnded}</p>`;
+  return E.map(c=>{const s=campStats(c.id);const dt=c.ea?new Date(c.ea).toLocaleDateString(lang==='ar'?'ar-EG':'en-GB'):'';
+    return `<div class="er"><b>${esc(c.n)}</b><span class="cst off">${L.ended}</span><small class="dim">${L.gn[c.g]||L.gn.all}${dt?' · '+L.endedOn+' '+dt:''}</small><span style="flex:1"></span><button type="button" class="btn" data-ocamp="${esc(c.id)}">${L.openCamp}</button>${isAdm()?`<button type="button" class="btn" data-recamp="${esc(c.id)}">${L.reCamp}</button>`:''}<div class="ecs dim">${L.sumC} <b>${s.n}</b> · ${L.sumR} <b>${s.r}</b> · ${L.sumA} <b>${s.a}</b> · ${L.sumU} <b>${s.u}</b></div></div>`}).join('')}
+function endedDlg(){
+  openDlg(L.endedCamps,`<input class="in" id="ecq" type="search" placeholder="${L.ecSearch}" autocomplete="off"><div class="ecl" id="ecl">${endedRows('')}</div>`,null,'',true);
+  const q=$('#ecq');q.addEventListener('input',()=>{$('#ecl').innerHTML=endedRows(q.value)});q.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+}
 function campDlg(edit){
   const C=edit?camp():{n:'',g:ui.gn||'horror'};if(!C)return;const cp=Object.assign({},DEFCPM,C.cpm||{});
   openDlg(edit?L.dlgCampEdit:L.dlgCampNew,`<div class="fg"><label>${L.fCampName}<input class="in" name="n" required maxlength="60" value="${esc(C.n)}"></label><label>${L.fCampG}${ddField('g',GNK.map(g=>({v:g,l:L.gn[g]})),C.g||'all')}</label>
@@ -764,9 +782,9 @@ function campDlg(edit){
   <p class="dim">${L.campHint}</p>`,
   f=>{const v=k=>(f.get(k)||'').toString().trim();const n=v('n');if(!n)return;
     const d={n,g:v('g'),gm:v('gm'),gl:/^https:\/\//i.test(v('gl'))?v('gl'):'',cpm:Object.fromEntries(TRK.slice(1).map(k=>[k,Math.max(0,+v('cpm_'+k)||0)])),mo:isAutoTpl(v('mo'),'mo')?'':v('mo'),md:isAutoTpl(v('md'),'md')?'':v('md'),ao:isAutoTpl(v('ao'),'ao')?'':v('ao'),ad:isAutoTpl(v('ad'),'ad')?'':v('ad')};
-    if(edit){Object.assign(d,{o:C.o||Date.now()},stamp());S.camps[C.id]=d;put('camps/'+C.id,d);ui.gn=d.g;render()}
+    if(edit){Object.assign(d,{o:C.o||Date.now()},C.end?{end:true,ea:C.ea||Date.now()}:{},stamp());S.camps[C.id]=d;put('camps/'+C.id,d);ui.gn=d.g;render()}
     else{const id='c'+Date.now().toString(36);Object.assign(d,{o:Date.now()},stamp());S.camps[id]=d;put('camps/'+id,d);setCamp(id);toast(L.campMade+n)}},
-  edit&&campList().length>1?`<button type="button" class="btn danger" id="delCamp">${L.delCamp}</button>`:'');
+  (edit?`<button type="button" class="btn${C.end?'':' danger'}" id="endCamp">${C.end?L.reCamp:L.endCamp}</button>`:'')+(edit&&campList().length>1?`<button type="button" class="btn danger" id="delCamp">${L.delCamp}</button>`:''));
 }
 function fillTpl(t,c,C,ml){
   const link=C.gl||'';let x=String(t||'');
@@ -967,11 +985,12 @@ function setSortLabel(){const o=sortOpts().find(x=>x.v===ui.sort)||sortOpts()[0]
 
 function bind(){
   $('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
-  $('#cp').addEventListener('click',e=>{const C=camp();const o=campList().map(k=>({v:k.id,l:k.n,sub:L.gn[k.g]||L.gn.all}));
+  $('#cp').addEventListener('click',e=>{const C=camp();const o=activeCamps().map(k=>({v:k.id,l:k.n,sub:(L.gn[k.g]||L.gn.all)+' · '+L.active}));
     if(editable()){if(o.length)o.push({sep:1});o.push({v:'__new',l:L.newCamp,act:1})}
     if(!o.length)return;openMenu(e.currentTarget,o,C?C.id:null,v=>{if(v==='__new')campDlg(false);else setCamp(v)})});
   $('#cpEdit').addEventListener('click',()=>{if(editable())campDlg(true)});
   $('#cpNew').addEventListener('click',()=>{if(editable())campDlg(false)});
+  $('#cpEnd').addEventListener('click',()=>endedDlg());
   $('#q').addEventListener('input',e=>{ui.q=e.target.value;render();saveUi()});
   $('#so').addEventListener('click',e=>openMenu(e.currentTarget,sortOpts(),ui.sort,v=>{ui.sort=v;setSortLabel();renderList();saveUi()}));
   $('#ml').addEventListener('change',e=>{ui.mail=e.target.checked;render();saveUi()});
@@ -1030,6 +1049,11 @@ function bind(){
   $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]')){closeDlg();return}
     const df=e.target.closest('[data-ddf]');
     if(df){e.preventDefault();const nm=df.dataset.ddf,hid=$('#frm input[name="'+nm+'"]');openMenu(df,ddOpts[nm],hid.value,(v,o)=>{hid.value=v;df.querySelector('.ddl').textContent=o.l});return}
+    const ec=e.target.closest('#endCamp');
+    if(ec){const C=camp();if(!C)return;if(!ec.dataset.sure){ec.dataset.sure=1;ec.textContent=C.end?L.reSure:L.endSure;return}closeDlg();setEnd(C.id,!C.end);return}
+    const oc=e.target.closest('[data-ocamp]');if(oc){closeDlg();setCamp(oc.dataset.ocamp);return}
+    const rc=e.target.closest('[data-recamp]');
+    if(rc){if(!rc.dataset.sure){rc.dataset.sure=1;rc.textContent=L.reSure;return}const id=rc.dataset.recamp;setEnd(id,false);$('#ecl')&&($('#ecl').innerHTML=endedRows(($('#ecq')||{}).value));$('#cpEnd').textContent=L.endedCamps+' ('+endedCamps().length+')';return}
     const dc=e.target.closest('#delCamp');
     if(dc){if(!dc.dataset.sure){dc.dataset.sure=1;dc.textContent=L.delCampSure;return}
       const id=camp().id;delete S.camps[id];put('camps/'+id,false);
