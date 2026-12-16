@@ -227,7 +227,7 @@ body.isboard .head{display:none}
 .msgb{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .msgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .msgb p{margin:0;white-space:pre-wrap;line-height:1.5}
-.cpms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cpms label{font-size:13px}
+.cpms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:560px){.cpms{grid-template-columns:repeat(2,minmax(0,1fr))}}.cpms label{font-size:13px}
 .tpl summary{cursor:pointer;color:var(--yel);margin:6px 0}.tpl label{margin-top:6px}.tpl textarea{width:100%;resize:vertical;font-size:14px}
 
 .fur{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -276,7 +276,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  gr:{all:'الكل',EN:'إنجليزي',ES:'إسباني',FR:'فرنسي',DE:'ألماني',PL:'بولندي',AR:'عربي',OT:'لغات تانية'},
  gn:{all:'كل الأنواع',horror:'رعب',fun:'Fun / ألعاب خفيفة',anime:'أنيمي',fps:'FPS / شوتر',mm2:'MM2',adoptme:'Adopt Me',promo:'Game Promos'},
  promo:'بياخد بروموشن',q:'دوّر باسم، اسم مستعار، يوزر، إيميل أو ملاحظة…',search:'بحث',langL:'اللغة',genreL:'نوع المابات',
- sortL:'الترتيب',sDef:'إنجليزي',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'كل الدول',T1:'Tier 1',T2:'Tier 2',OT:'Other countries'},trL:'الدول',fTier:'الـ Tier (حسب الدولة)',sFol:'الأكثر متابعين',sUpd:'آخر تحديث',sName:'الاسم',
+ sortL:'الترتيب',sDef:'إنجليزي',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'كل الدول',T1:'Tier 1',T2:'Tier 2',OT:'Other countries',LT:'Lower target'},trL:'الدول',fTier:'الـ Tier (حسب الدولة)',sFol:'الأكثر متابعين',sUpd:'آخر تحديث',sName:'الاسم',
  mail:'عنده إيميل',promoF:'بياخد بروموشن بس',add:'+ ضيف صانع محتوى',csv:'نسخ للشيت',xlsx:'⬇ تحميل Excel',xlsxOk:'اتحمّل الملف ✓',xlsxNo:'التحميل مش متاح هنا — استخدم نسخ للشيت',
  asof:'الأرقام وبيانات التواصل من البروفايلات العامة (29–30 نوفمبر 2026) — راجع البايو قبل ما تبعت.',
  hCreator:'صانع المحتوى',hReach:'المتابعين',hContact:'التواصل',hStatus:'الحالة في الكامبين ده',hNotes:'ملاحظات / تحديثات',
@@ -308,7 +308,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  gr:{all:'All',EN:'English',ES:'Spanish',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
  gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',fps:'FPS / Shooter',mm2:'MM2',adoptme:'Adopt Me',promo:'Game Promos'},
  promo:'Takes promos',q:'Search name, nickname, handle, email or note…',search:'Search',langL:'Language',genreL:'Game genre',
- sortL:'Sort',sDef:'English',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'All countries',T1:'Tier 1',T2:'Tier 2',OT:'Other countries'},trL:'Countries',fTier:'Tier (by country)',sFol:'Most followers',sUpd:'Recently updated',sName:'Name',
+ sortL:'Sort',sDef:'English',sT1:'Tier 1',sT2:'Tier 2',sOT:'Other countries',tr:{all:'All countries',T1:'Tier 1',T2:'Tier 2',OT:'Other countries',LT:'Lower target'},trL:'Countries',fTier:'Tier (by country)',sFol:'Most followers',sUpd:'Recently updated',sName:'Name',
  mail:'Has email',promoF:'Takes promos only',add:'+ Add creator',csv:'Copy for Sheets',xlsx:'⬇ Download Excel',xlsxOk:'File downloaded ✓',xlsxNo:'Downloads aren\'t available here — use Copy for Sheets',
  asof:'Follower counts and contacts from public profiles (29–30 Nov 2026) — double-check the bio before reaching out.',
  hCreator:'Creator',hReach:'Followers',hContact:'Contact',hStatus:'Status in this campaign',hNotes:'Notes / updates',
@@ -345,6 +345,7 @@ const GRK=['all','EN','ES','FR','DE','PL','AR','OT'];
 const GNK=['all','horror','fun','anime','fps','mm2','adoptme','promo'];
 const GO={EN:0,DE:1,FR:2,PL:3,AR:4,OT:5};
 const TRK=['all','T1','T2','OT'];
+const CPMK=['T1','T2','OT','LT'];
 const TRL={EN:'T1',DE:'T1',FR:'T1',PL:'T2',AR:'T2'};
 const TRID={robetuz:'T2',bloxy:'T2',riftrey:'OT',iamjustfrog:'OT',pieeemc:'OT'};
 const tierOf=c=>(S.tags[c.id]&&S.tags[c.id].tr)||c.tr||TRID[c.id]||TRL[c.g]||'OT';
@@ -775,13 +776,13 @@ function campDlg(edit){
   const C=edit?camp():{n:'',g:ui.gn||'horror'};if(!C)return;const cp=Object.assign({},DEFCPM,C.cpm||{});
   openDlg(edit?L.dlgCampEdit:L.dlgCampNew,`<div class="fg"><label>${L.fCampName}<input class="in" name="n" required maxlength="60" value="${esc(C.n)}"></label><label>${L.fCampG}${ddField('g',GNK.map(g=>({v:g,l:L.gn[g]})),C.g||'all')}</label>
   <label>${L.fGame}<input class="in" name="gm" maxlength="60" value="${esc(C.gm||'')}" placeholder="${esc(C.n||'Toy Store')}"></label><label>${L.fLink}<input class="in" name="gl" dir="ltr" type="url" value="${esc(C.gl||'')}" placeholder="https://www.roblox.com/games/…"></label>
-  <div class="w"><p class="dim" style="margin:4px 0">${L.fCpm}</p><div class="cpms">${TRK.slice(1).map(k=>`<label>${L.tr[k]}<input class="in" name="cpm_${k}" type="number" min="0" step="0.01" dir="ltr" value="${cp[k]}"></label>`).join('')}</div></div>
+  <div class="w"><p class="dim" style="margin:4px 0">${L.fCpm}</p><div class="cpms">${CPMK.map(k=>`<label>${L.tr[k]}<input class="in" name="cpm_${k}" type="number" min="0" step="0.01" dir="ltr" value="${cp[k]??''}"></label>`).join('')}</div></div>
   <details class="w tpl"><summary>${L.fTpl}</summary><p class="dim">${L.tplHint}</p>
   <label>${L.fTplEn} — ${L.msgOut}<textarea class="in" name="mo" rows="3" placeholder="${L.tplAuto}" dir="ltr">${esc(isAutoTpl(C.mo,'mo')?'':C.mo)}</textarea></label><label>${L.fTplEn} — ${L.msgDet}<textarea class="in" name="md" rows="3" placeholder="${L.tplAuto}" dir="ltr">${esc(isAutoTpl(C.md,'md')?'':C.md)}</textarea></label>
   <label>${L.fTplAr} — ${L.msgOut}<textarea class="in" name="ao" rows="3" placeholder="${L.tplAuto}" dir="rtl">${esc(isAutoTpl(C.ao,'ao')?'':C.ao)}</textarea></label><label>${L.fTplAr} — ${L.msgDet}<textarea class="in" name="ad" rows="3" placeholder="${L.tplAuto}" dir="rtl">${esc(isAutoTpl(C.ad,'ad')?'':C.ad)}</textarea></label></details></div>
   <p class="dim">${L.campHint}</p>`,
   f=>{const v=k=>(f.get(k)||'').toString().trim();const n=v('n');if(!n)return;
-    const d={n,g:v('g'),gm:v('gm'),gl:/^https:\/\//i.test(v('gl'))?v('gl'):'',cpm:Object.fromEntries(TRK.slice(1).map(k=>[k,Math.max(0,+v('cpm_'+k)||0)])),mo:isAutoTpl(v('mo'),'mo')?'':v('mo'),md:isAutoTpl(v('md'),'md')?'':v('md'),ao:isAutoTpl(v('ao'),'ao')?'':v('ao'),ad:isAutoTpl(v('ad'),'ad')?'':v('ad')};
+    const d={n,g:v('g'),gm:v('gm'),gl:/^https:\/\//i.test(v('gl'))?v('gl'):'',cpm:Object.fromEntries(CPMK.filter(k=>k!=='LT'||v('cpm_LT')!=='').map(k=>[k,Math.max(0,+v('cpm_'+k)||0)])),mo:isAutoTpl(v('mo'),'mo')?'':v('mo'),md:isAutoTpl(v('md'),'md')?'':v('md'),ao:isAutoTpl(v('ao'),'ao')?'':v('ao'),ad:isAutoTpl(v('ad'),'ad')?'':v('ad')};
     if(edit){Object.assign(d,{o:C.o||Date.now()},C.end?{end:true,ea:C.ea||Date.now()}:{},stamp());S.camps[C.id]=d;put('camps/'+C.id,d);ui.gn=d.g;render()}
     else{const id='c'+Date.now().toString(36);Object.assign(d,{o:Date.now()},stamp());S.camps[id]=d;put('camps/'+id,d);setCamp(id);toast(L.campMade+n)}},
   (edit?`<button type="button" class="btn${C.end?'':' danger'}" id="endCamp">${C.end?L.reCamp:L.endCamp}</button>`:'')+(edit&&campList().length>1?`<button type="button" class="btn danger" id="delCamp">${L.delCamp}</button>`:''));
