@@ -97,7 +97,7 @@ footer{color:var(--mut);font-size:13px;padding:10px max(4vw,14px) 40px}
 .campbar label{color:var(--mut);font-size:14px}
 .campbar select{min-width:180px;font-weight:700}
 .cst{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;padding:1px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
-.cst.on{background:rgba(62,207,142,.16);color:#3ecf8e}.cst.off{background:rgba(255,90,95,.16);color:#ff6b6b}
+.cst.on{background:rgba(62,207,142,.16);color:#3ecf8e}.menu .mon{color:#3ecf8e;font-weight:700}.cst.off{background:rgba(255,90,95,.16);color:#ff6b6b}
 .ecl{max-height:60vh;overflow:auto;margin-top:10px}.er{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 2px;border-bottom:1px solid rgba(128,128,128,.25)}.er .ecs{flex-basis:100%;font-size:13px}
 .blk b{font-variant-numeric:tabular-nums}
 .blk.rb{background:linear-gradient(160deg,#2c2410,var(--panel))}
@@ -952,7 +952,7 @@ function openMenu(anchor,opts,cur,onPick){
   if(menu&&menu.anchor===anchor){closeMenu(true);return}
   closeMenu(false);
   const m=document.createElement('div');m.className='menu';m.setAttribute('role','listbox');m.dir=document.documentElement.dir;
-  m.innerHTML=opts.map((o,i)=>o.sep?'<div class="msep" role="separator"></div>':`<button type="button" role="option" class="mi${o.v===cur?' on':''}${o.act?' act':''}" data-i="${i}" aria-selected="${o.v===cur}">${o.c?`<i class="dot" style="--sc:${o.c}"></i>`:''}<span class="ml">${esc(o.l)}</span>${o.sub?`<small>${esc(o.sub)}</small>`:''}${o.v===cur?'<b class="ck">✓</b>':''}</button>`).join('');
+  m.innerHTML=opts.map((o,i)=>o.sep?'<div class="msep" role="separator"></div>':`<button type="button" role="option" class="mi${o.v===cur?' on':''}${o.act?' act':''}" data-i="${i}" aria-selected="${o.v===cur}">${o.c?`<i class="dot" style="--sc:${o.c}"></i>`:''}<span class="ml">${esc(o.l)}</span>${o.sub||o.on?`<small>${esc(o.sub||'')}${o.on?`<span class="mon"> · ${esc(o.on)}</span>`:''}</small>`:''}${o.v===cur?'<b class="ck">✓</b>':''}</button>`).join('');
   document.body.appendChild(m);placeMenu(m,anchor);
   menu={m,anchor};anchor.setAttribute('aria-expanded','true');
   m.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=opts[+b.dataset.i];closeMenu(true);onPick(o.v,o)});
@@ -985,7 +985,7 @@ function setSortLabel(){const o=sortOpts().find(x=>x.v===ui.sort)||sortOpts()[0]
 
 function bind(){
   $('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
-  $('#cp').addEventListener('click',e=>{const C=camp();const o=activeCamps().map(k=>({v:k.id,l:k.n,sub:(L.gn[k.g]||L.gn.all)+' · '+L.active}));
+  $('#cp').addEventListener('click',e=>{const C=camp();const o=activeCamps().map(k=>({v:k.id,l:k.n,sub:L.gn[k.g]||L.gn.all,on:L.active}));
     if(editable()){if(o.length)o.push({sep:1});o.push({v:'__new',l:L.newCamp,act:1})}
     if(!o.length)return;openMenu(e.currentTarget,o,C?C.id:null,v=>{if(v==='__new')campDlg(false);else setCamp(v)})});
   $('#cpEdit').addEventListener('click',()=>{if(editable())campDlg(true)});
