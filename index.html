@@ -604,7 +604,7 @@ function renderTop(){
   const A=all();
   $('#gen').innerHTML=GNK.map(k=>`<button type="button" data-gn="${k}" aria-pressed="${ui.gn===k}">${L.gn[k]} <span class="dim">${k==='all'?A.length:A.filter(c=>genres(c).includes(k)).length}</span></button>`).join('');
   $('#grp').innerHTML=GRK.map(k=>`<button type="button" data-g="${k}" aria-pressed="${ui.lg===k}">${L.gr[k]} <span class="dim">${k==='all'?A.length:A.filter(c=>c.g===k).length}</span></button>`).join('');
-  $('#pfs').innerHTML=`<span class="pfl">${L.pfL}</span>`+PFK.map(k=>`<button type="button" data-pf="${k}" aria-pressed="${(ui.pf||'tt')===k}">${L.pf[k]} <span class="dim">${A.filter(hasP[k]).length}</span></button>`).join('');
+  $('#pfs').innerHTML=`<span class="pfl">${L.pfL}</span>`+(()=>{const AP=A.filter(c=>(!ui.gn||ui.gn==='all'||genres(c).includes(ui.gn))&&(ui.lg==='all'||c.g===ui.lg));return PFK.map(k=>`<button type="button" data-pf="${k}" aria-pressed="${(ui.pf||'tt')===k}">${L.pf[k]} <span class="dim">${AP.filter(hasP[k]).length}</span></button>`).join('')})();
   showSync();
 }
 function renderList(){
