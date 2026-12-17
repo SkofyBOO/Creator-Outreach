@@ -695,13 +695,13 @@ const genreBoxes=sel=>`<div class="boxes">${GNK.slice(1).map(g=>`<label class="b
 const readGenres=f=>GNK.slice(1).filter(g=>f.get('k_'+g));
 
 const TPL={
- mo:"Hey {name}, how's it going? We're working with a few creators on {type} called {game}, and I think it'd fit your content really well. Would you be up for making a video on it? Let me know and I'll send you the details.",
+ mo:"Hey {name}, how's it going? We're working with a few creators on {type} called {game}, and I think it'd fit your content really well. Would you be up for making a paid video on it? Let me know and I'll send you the details.",
  md:"Here's how it works: you post a video about {game} and we pay ${cpm} per 1,000 views (CPM). Game link: {link}. Let me know if you're in!",
- ao:"أهلًا يا {name}، إزيك؟ عندنا {type} اسمه {game}، وحاسين إنه هيناسب المحتوى بتاعك جدًا. تحب تعمل عنه فيديو؟ لو مهتم قولّي وأبعتلك التفاصيل.",
+ ao:"أهلًا يا {name}، إزيك؟ عندنا {type} اسمه {game}، وحاسين إنه هيناسب المحتوى بتاعك جدًا. تحب تعمل عنه فيديو مدفوع؟ لو مهتم قولّي وأبعتلك التفاصيل.",
  ad:"الفكرة ببساطة: بتنزّل فيديو عن {game} وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). لينك الماب: {link}. قولّي لو موافق!"};
 const TYPE_EN={horror:'a horror Roblox game',fun:'a fun Roblox game',anime:'an anime Roblox game',fps:'a Roblox shooter game',mm2:'an MM2 Roblox game',adoptme:'an Adopt Me Roblox game'};
 const TYPE_AR={horror:'ماب روبلوكس رعب',fun:'ماب روبلوكس خفيف',anime:'ماب روبلوكس أنيمي',fps:'ماب روبلوكس شوتر',mm2:'ماب روبلوكس MM2',adoptme:'ماب روبلوكس Adopt Me'};
-const OLDTPL=["Hey {name}! 👋 We're looking for creators to promote {type} called {game}, and we think it would fit your content perfectly. Open to a paid video? If you're interested, please let me know so I can send you the details.","السلام عليكم {name} 👋 عندنا {type} اسمه {game}، حلو جدًا وممكن يناسب المحتوى بتاعك. تحب تعمل فيديو مدفوع عنه؟ لو مهتم بلّغني وأبعتلك التفاصيل.","Hey {name}! 👋 We're launching a new Roblox map called {game} and think it'd fit your content perfectly. Open to a paid video? I can send the details.","أهلًا {name}! 👋 بننزّل ماب روبلوكس جديد اسمه {game} وحاسين إنه مناسب جدًا لمحتواك. تحب تعمل فيديو مدفوع عنه؟ أقدر أبعتلك التفاصيل."];
+const OLDTPL=["Hey {name}, how's it going? We're working with a few creators on {type} called {game}, and I think it'd fit your content really well. Would you be up for making a video on it? Let me know and I'll send you the details.","أهلًا يا {name}، إزيك؟ عندنا {type} اسمه {game}، وحاسين إنه هيناسب المحتوى بتاعك جدًا. تحب تعمل عنه فيديو؟ لو مهتم قولّي وأبعتلك التفاصيل.","Hey {name}! 👋 We're looking for creators to promote {type} called {game}, and we think it would fit your content perfectly. Open to a paid video? If you're interested, please let me know so I can send you the details.","السلام عليكم {name} 👋 عندنا {type} اسمه {game}، حلو جدًا وممكن يناسب المحتوى بتاعك. تحب تعمل فيديو مدفوع عنه؟ لو مهتم بلّغني وأبعتلك التفاصيل.","Hey {name}! 👋 We're launching a new Roblox map called {game} and think it'd fit your content perfectly. Open to a paid video? I can send the details.","أهلًا {name}! 👋 بننزّل ماب روبلوكس جديد اسمه {game} وحاسين إنه مناسب جدًا لمحتواك. تحب تعمل فيديو مدفوع عنه؟ أقدر أبعتلك التفاصيل."];
 const isAutoTpl=(t,k)=>!t||t===TPL[k]||OLDTPL.includes(t);
 // per-creator variations: same message, a few words changed
 const VAR={
@@ -709,7 +709,7 @@ const VAR={
   h:["Been watching {content} and really like your style.", "Really like what you've been posting lately.", "Been checking out {content} and love the vibe."],
   i:["We're working with a few creators on {type} called {game}", "We're looking for creators to make videos on {type} called {game}", "We've got {type} called {game}", "We're looking for creators for {type} called {game}"],
   fg:[", and I think it'd fit your content really well.", ", and your videos came to mind right away.", ", and I think your audience would really like it."],
-  a:["Would you be up for making a video on it?", "Would you be interested in making a video about it?", "Is that something you'd be down for?", "Would you be up for a video on it?"],
+  a:["Would you be up for making a paid video on it?", "Would you be interested in making a paid video about it?", "Would you be down for a paid video on it?", "Would you be up for a paid video on it?"],
   c:["Let me know and I'll send you the details.", "Let me know and I'll send everything over.", "Let me know what you think!"],
   d:["Here's how it works: you post a video about {game} and we pay ${cpm} per 1,000 views (CPM). Game link: {link}. Let me know if you're in!",
      "Quick breakdown: you make a video about {game}, and we pay ${cpm} for every 1,000 views (CPM). Here's the game: {link}. Let me know if you're down!",
@@ -720,7 +720,7 @@ const VAR={
  ar:{g:["أهلًا يا {name}، إزيك؟", "السلام عليكم يا {name}، أخبارك إيه؟", "أهلًا يا {name}، عامل إيه؟", "إزيك يا {name}؟ عامل إيه؟", "السلام عليكم يا {name}، إزيك؟"],
   h:["متابعين {content} وعاجبنا الستايل بتاعك جدًا.", "شفنا {content} وعجبتنا جدًا."],
   i:["عندنا {type} اسمه {game}، وحاسين إنه هيناسب المحتوى بتاعك جدًا.", "عندنا {type} اسمه {game}، وحاسين إنه هيناسب {content} جدًا.", "بندوّر على كريتورز يعملوا فيديوهات عن {type} اسمه {game}، وانت من أول الناس اللي جم في بالنا.", "بنشتغل مع كام كريتور على {type} اسمه {game}، وحابين تكون معانا."],
-  a:["تحب تعمل عنه فيديو؟", "حابب تعمل عنه فيديو؟", "إيه رأيك تعمل عنه فيديو؟", "ينفع تعمل عنه فيديو؟"],
+  a:["تحب تعمل عنه فيديو مدفوع؟", "حابب تعمل عنه فيديو مدفوع؟", "إيه رأيك تعمل عنه فيديو مدفوع؟", "ينفع تعمل عنه فيديو مدفوع؟"],
   c:["لو مهتم قولّي وأبعتلك التفاصيل.", "قولّي رأيك.", "لو حابب قولّي وأبعتلك كل التفاصيل.", "لو مهتم ردّ عليا وأبعتلك التفاصيل."],
   d:["الفكرة ببساطة: بتنزّل فيديو عن {game} وبندفعلك ${cpm} لكل 1000 مشاهدة (CPM). لينك الماب: {link}. قولّي لو موافق!",
      "الموضوع بسيط: تعمل فيديو عن {game} وتاخد ${cpm} على كل 1000 مشاهدة (CPM). ده لينك الماب: {link}. قولّي رأيك!",
