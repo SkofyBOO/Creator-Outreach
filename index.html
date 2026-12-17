@@ -45,6 +45,7 @@ input,select,textarea,button{font:inherit;color:inherit}
 #q{flex:1 1 220px}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg button{border:0;background:none;border-radius:8px;padding:6px 11px;min-height:36px;cursor:pointer;color:var(--mut);font-size:15px}
+.pfs .pfl{align-self:center;padding:0 8px;color:var(--mut);font-size:14px}
 .seg button[aria-pressed=true]{background:var(--yel);color:#1a1300;font-weight:700}.seg button[aria-pressed=true] .dim{color:#5c4a00}
 .btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
@@ -274,6 +275,7 @@ ar:{dir:'rtl',title:'Roblox Creator Outreach',brand:'لستة تواصل مع ص
  sub:'اختار الكامبين من فوق، وفلتر بنوع المابات (رعب، Fun، أنيمي). أي تعديل بيعمله أي حد من الفريق بيظهر عند الكل على طول.',
  camp:'الكامبين',editCamp:'✎ تعديل',newCamp:'+ كامبين جديد',noCamp:'مفيش كامبينز لسه — اعمل أول كامبين.',
  st:{new:'لسه',contacted:'اتواصلت',followed:'اتعمله Follow up',talking:'بنتكلم',accepted:'وافق',uploaded:'نزّل الفيديو ✓',rejected:'رفض',noreply:'مردّش',unreachable:'معرفتش أوصله',unsuitable:'مش مناسب',nopromo:'مش بياخد برومات'},out:'الـ Outreach',favT:'⭐ Favorite',favBar:'الـ Favorite في الكامبين ده:',allF:'كل الـ Favorite',
+ pfL:'اعرض الأول',pf:{tt:'تيك توك',dc:'ديسكورد',ig:'إنستجرام',yt:'يوتيوب',em:'إيميل'},
  gr:{all:'الكل',EN:'إنجليزي',ES:'إسباني',FR:'فرنسي',DE:'ألماني',PL:'بولندي',AR:'عربي',OT:'لغات تانية'},
  gn:{all:'كل الأنواع',horror:'رعب',fun:'Fun / ألعاب خفيفة',anime:'أنيمي',fps:'FPS / شوتر',mm2:'MM2',adoptme:'Adopt Me',promo:'Game Promos'},
  promo:'بياخد بروموشن',unv:'لسه ما اتشيكش',unvT:'لسه ما شفناش فيديوهاته، فمترتب تحت',q:'دوّر باسم، اسم مستعار، يوزر، إيميل أو ملاحظة…',search:'بحث',langL:'اللغة',genreL:'نوع المابات',
@@ -306,6 +308,7 @@ en:{dir:'ltr',title:'Roblox Creator Outreach',brand:'Roblox creator outreach lis
  sub:'Pick a campaign at the top and filter by game genre (horror, fun, anime). Any change a teammate makes shows up for everyone right away.',
  camp:'Campaign',editCamp:'✎ Edit',newCamp:'+ New campaign',noCamp:'No campaigns yet — create the first one.',
  st:{new:'Not reached out',contacted:'Reached out',followed:'Followed up',talking:'In talks',accepted:'Accepted',uploaded:'Uploaded ✓',rejected:'Declined',noreply:'No reply',unreachable:"Couldn't reach out",unsuitable:'Not suitable',nopromo:'Not taking promos'},out:'Outreach',favT:'⭐ Favorite',favBar:'Favorites in this campaign:',allF:'All Favorites',
+ pfL:'Show first',pf:{tt:'TikTok',dc:'Discord',ig:'Instagram',yt:'YouTube',em:'Email'},
  gr:{all:'All',EN:'English',ES:'Spanish',FR:'French',DE:'German',PL:'Polish',AR:'Arabic',OT:'Other'},
  gn:{all:'All genres',horror:'Horror',fun:'Fun / casual',anime:'Anime',fps:'FPS / Shooter',mm2:'MM2',adoptme:'Adopt Me',promo:'Game Promos'},
  promo:'Takes promos',unv:'Not checked yet',unvT:'Videos not checked yet, so listed last',q:'Search name, nickname, handle, email or note…',search:'Search',langL:'Language',genreL:'Game genre',
@@ -359,7 +362,7 @@ const DEFTEAM={scoofy:'Skofy',kal:'KAL'};
 const sel=new Set();let openH=null,team=null,dragId=null;
 let db=null,usr=null,me=null,canWrite=false,sync='loading',dirty=false;
 const names={};
-let ui={q:'',lg:'all',tr:'all',gn:null,v:'out',fs:'all',sort:'def',mail:false,promo:false,own:'',pick:false,view:'list',sumOpen:false};
+let ui={pf:'tt',q:'',lg:'all',tr:'all',gn:null,v:'out',fs:'all',sort:'def',mail:false,promo:false,own:'',pick:false,view:'list',sumOpen:false};
 try{const v=JSON.parse(sessionStorage.getItem(SS)||'null');if(v)ui=Object.assign(ui,v)}catch(e){}
 let lang='en';
 try{const p=localStorage.getItem(LL);if(p==='en'||p==='ar')lang=p}catch(e){}
@@ -390,7 +393,12 @@ const reach=c=>Math.max(c.tt?.[1]||0,c.yt?.[1]||0,c.ig?.[1]||0);
 const genres=c=>(S.tags[c.id]&&S.tags[c.id].k&&S.tags[c.id].k.length?S.tags[c.id].k:c.k)||[];
 const promo=c=>S.tags[c.id]&&('p' in S.tags[c.id])?!!S.tags[c.id].p:!!c.p;
 const unv=c=>c.uv?1:0; // content not checked yet: always listed after checked creators
-const noTT=c=>c.tt&&c.tt[0]?0:1; // creators with TikTok come first
+const PFK=['tt','dc','ig','yt','em'];
+const hasDu=c=>!!(duOf(c)||(c.d||[]).some(x=>String(x).startsWith('user:')));
+const hasDl=c=>(c.d||[]).some(x=>/discord\.(gg|com)/i.test(String(x)));
+const hasP={tt:c=>!!(c.tt&&c.tt[0]),dc:c=>hasDu(c)||hasDl(c),ig:c=>!!(c.ig&&c.ig[0]),yt:c=>!!(c.yt&&c.yt[0]),em:c=>!!(c.e&&c.e.length)};
+// "Show first": creators on the chosen platform come first (Discord: username first, then invite links)
+const noTT=c=>{const p=ui.pf||'tt';if(p==='dc')return hasDu(c)?0:hasDl(c)?1:2;return hasP[p](c)?0:1};
 const nickOf=c=>(S.nick[c.id]&&S.nick[c.id].a)||'';const duOf=c=>(S.nick[c.id]&&S.nick[c.id].du)||'';const crOf=c=>(S.nick[c.id]&&S.nick[c.id].cr)||'';
 const isFav=c=>(c.id in S.fav)?!!S.fav[c.id].on:!!c.ref;
 const csKey=(k,id)=>k+'__'+id;
@@ -428,6 +436,7 @@ function shell(){
 <div class="ctl"><div class="wrap">
  <div class="seg gen" id="gen" role="group" aria-label="${L.genreL}"></div>
  <div class="seg" id="grp" role="group" aria-label="${L.langL}"></div>
+ <div class="seg pfs" id="pfs" role="group" aria-label="${L.pfL}"></div>
  <input id="q" class="in" type="search" placeholder="${L.q}" aria-label="${L.search}">
  <button type="button" class="dd" id="so" aria-label="${L.sortL}" aria-haspopup="listbox" aria-expanded="false"></button>
  <label class="btn ck"><input type="checkbox" id="ml"> ${L.mail}</label>
@@ -595,6 +604,7 @@ function renderTop(){
   const A=all();
   $('#gen').innerHTML=GNK.map(k=>`<button type="button" data-gn="${k}" aria-pressed="${ui.gn===k}">${L.gn[k]} <span class="dim">${k==='all'?A.length:A.filter(c=>genres(c).includes(k)).length}</span></button>`).join('');
   $('#grp').innerHTML=GRK.map(k=>`<button type="button" data-g="${k}" aria-pressed="${ui.lg===k}">${L.gr[k]} <span class="dim">${k==='all'?A.length:A.filter(c=>c.g===k).length}</span></button>`).join('');
+  $('#pfs').innerHTML=`<span class="pfl">${L.pfL}</span>`+PFK.map(k=>`<button type="button" data-pf="${k}" aria-pressed="${(ui.pf||'tt')===k}">${L.pf[k]} <span class="dim">${A.filter(hasP[k]).length}</span></button>`).join('');
   showSync();
 }
 function renderList(){
@@ -1012,6 +1022,7 @@ function bind(){
   $('#list').addEventListener('dragover',e=>{const col=e.target.closest('[data-kcol]');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.kcol.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
   $('#list').addEventListener('drop',e=>{const col=e.target.closest('[data-kcol]');if(!col||!dragId)return;e.preventDefault();const id=dragId;dragId=null;setStatus(id,col.dataset.kcol);render()});
   $('#grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;ui.lg=b.dataset.g;render();saveUi()});
+  $('#pfs').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;ui.pf=b.dataset.pf;render();saveUi()});
   $('#gen').addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;ui.gn=b.dataset.gn;render();saveUi()});
   $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ui.v=(ui.v===b.dataset.v&&b.dataset.v!=='out')?'out':b.dataset.v;ui.fs='all';render();saveUi()});
   $('#favbar').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;ui.fs=(ui.fs===b.dataset.fs?'all':b.dataset.fs);render();saveUi()});
