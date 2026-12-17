@@ -390,6 +390,7 @@ const reach=c=>Math.max(c.tt?.[1]||0,c.yt?.[1]||0,c.ig?.[1]||0);
 const genres=c=>(S.tags[c.id]&&S.tags[c.id].k&&S.tags[c.id].k.length?S.tags[c.id].k:c.k)||[];
 const promo=c=>S.tags[c.id]&&('p' in S.tags[c.id])?!!S.tags[c.id].p:!!c.p;
 const unv=c=>c.uv?1:0; // content not checked yet: always listed after checked creators
+const noTT=c=>c.tt&&c.tt[0]?0:1; // creators with TikTok come first
 const nickOf=c=>(S.nick[c.id]&&S.nick[c.id].a)||'';const duOf=c=>(S.nick[c.id]&&S.nick[c.id].du)||'';const crOf=c=>(S.nick[c.id]&&S.nick[c.id].cr)||'';
 const isFav=c=>(c.id in S.fav)?!!S.fav[c.id].on:!!c.ref;
 const csKey=(k,id)=>k+'__'+id;
@@ -475,7 +476,7 @@ function filtered(){
     vw:(a,b)=>avgV(b)-avgV(a),
     upd:(a,b)=>(cs(b.id).at||0)-(cs(a.id).at||0),
     name:(a,b)=>a.n.localeCompare(b.n)};
-  const f=by[ui.sort]||by.def;return R.sort((a,b)=>(unv(a)-unv(b))||f(a,b));
+  const f=by[ui.sort]||by.def;return R.sort((a,b)=>(unv(a)-unv(b))||(noTT(a)-noTT(b))||f(a,b));
 }
 
 function lkChip(u){let h='';try{h=new URL(u).hostname.replace(/^(www\.|m\.|vt\.|vm\.)/,'')}catch(e){}const t=/tiktok/.test(h)?['tt','TT','TikTok']:/youtu/.test(h)?['yt','YT','YouTube']:/instagram/.test(h)?['ig','IG','Instagram']:['lk','🔗',h||'Link'];return `<a class="chip" href="${esc(safeUrl(u))}" target="_blank" rel="noopener"><span class="pf ${t[0]}">${t[1]}</span>${esc(t[2])}</a>`}
@@ -544,7 +545,7 @@ function card(c){
 function board(){
   const base=pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?isFav(c):!isFav(c));
   const by={};STK.forEach(k=>by[k]=[]);base.forEach(c=>by[stOf(c.id)].push(c));
-  const srt=(a,b)=>(unv(a)-unv(b))||(reach(b)-reach(a));
+  const srt=(a,b)=>(unv(a)-unv(b))||(noTT(a)-noTT(b))||(reach(b)-reach(a));
   return `<p class="dim bh">${L.boardHint}</p><div class="kb">${STK.map(k=>`<section class="kcol" data-kcol="${k}" style="--sc:var(--s-${k})"><h3><i class="dot"></i>${L.st[k]} <span class="dim">${by[k].length}</span></h3><div class="kl">${by[k].sort(srt).slice(0,k==='new'?60:400).map(card).join('')}${k==='new'&&by[k].length>60?`<p class="dim">+${by[k].length-60}</p>`:''}</div></section>`).join('')}</div>`;
 }
 function summary(){
