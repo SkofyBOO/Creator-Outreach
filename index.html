@@ -342,8 +342,10 @@ const CHEV='<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 
 const OUT_HIDE=['nopromo','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply'];
 // everyone we already talked to about the campaign stays under "Reached out", whatever happened next
 const REACHED=['contacted','followed','talking','accepted','uploaded','rejected','noreply'];
+// "Not suitable" / "Not taking promos" also count when we had already messaged them in that campaign (ca = date of first contact)
+const wasReached=d=>!!d&&(REACHED.includes(d.st)||(['unsuitable','nopromo'].includes(d.st)&&!!d.ca));
 // whoever accepted stays under "Accepted" after uploading too (only a decline takes them out)
-const inTab=(st,v)=>v==='contacted'?REACHED.includes(st):v==='accepted'?(st==='accepted'||st==='uploaded'):st===v;
+const inTab=(id,v)=>{const st=stOf(id);return v==='contacted'?wasReached(cs(id)):v==='accepted'?(st==='accepted'||st==='uploaded'):st===v};
 const STK=['new','unreachable','unsuitable','contacted','followed','talking','accepted','uploaded','rejected','noreply','nopromo'];
 const GRK=['all','EN','ES','FR','DE','PL','AR','OT'];
 const GNK=['all','horror','fun','anime','fps','mm2','adoptme','promo'];
@@ -467,7 +469,7 @@ function pool(){
   return all().filter(c=>{
     if(q){const hay=[c.n,nickOf(c),duOf(c),crOf(c),c.tt?.[0],c.yt?.[0],c.ig?.[0],c.tw,(c.e||[]).join(' '),(c.d||[]).join(' '),c.c,c.ce,cs(c.id).n].join(' ').toLowerCase();return hay.includes(q)}
     if(ui.lg!=='all'&&c.g!==ui.lg)return false;
-    if(ui.gn!=='all'&&!genres(c).includes(ui.gn)&&!isFav(c))return false; // favorites stay visible in every campaign/genre
+    if(ui.gn!=='all'&&!genres(c).includes(ui.gn)&&!isFav(c)&&!wasReached(cs(c.id)))return false; // favorites, and anyone we reached out to in this campaign, stay visible in every genre
     if(ui.mail&&!(c.e&&c.e.length))return false;
     if(ui.promo&&!promo(c))return false;
     if(ui.own){const o=cs(c.id).ow||'';if(ui.own==='-'?!!o:o!==ui.own)return false}
@@ -475,7 +477,7 @@ function pool(){
     return true});
 }
 function filtered(){
-  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):ui.v==='out'?(!isFav(c)&&!OUT_HIDE.includes(stOf(c.id))):inTab(stOf(c.id),ui.v));
+  const R=ui.q.trim()?pool():pool().filter(c=>ui.v==='due'?isDue(c.id):ui.v==='fav'?(isFav(c)&&(ui.fs==='all'||stOf(c.id)===ui.fs)):ui.v==='out'?(!isFav(c)&&!OUT_HIDE.includes(stOf(c.id))):inTab(c.id,ui.v));
   const by={
     def:(a,b)=>(GO[a.g]-GO[b.g])||(reach(b)-reach(a)),
     t1:(a,b)=>(TRO[tierOf(a)]-TRO[tierOf(b)])||(((a.g==='EN')?1:0)-((b.g==='EN')?1:0))||(reach(b)-reach(a)),
@@ -559,7 +561,7 @@ function board(){
 }
 function summary(){
   const C=camp();if(!C)return '';
-  const A=all(),rows=A.map(c=>({c,s:cs(c.id,C.id)})).filter(x=>x.s.st&&!['new','unreachable','unsuitable','nopromo'].includes(x.s.st));
+  const A=all(),rows=A.map(c=>({c,s:cs(c.id,C.id)})).filter(x=>wasReached(x.s));
   if(!rows.length)return `<p class="dim">${L.sumNone}</p>`;
   const R=['talking','accepted','uploaded','rejected'],AC=['accepted','uploaded'];
   const n=rows.length,r=rows.filter(x=>R.includes(x.s.st)).length,a=rows.filter(x=>AC.includes(x.s.st)).length,u=rows.filter(x=>x.s.st==='uploaded').length;
@@ -588,7 +590,7 @@ function renderTop(){
   $('#cp').disabled=!CL.length&&!editable();
   $('#cpEdit').style.display=C&&isAdm()?'':'none';$('#cpNew').style.display=isAdm()?'':'none';
   $('#add').style.display=editable()?'':'none';
-  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={},ocnt={};STK.forEach(k=>{cnt[k]=0;ocnt[k]=0});P.forEach(c=>{const t=stOf(c.id);cnt[t]++;if(t!=='contacted'&&REACHED.includes(t))cnt.contacted++;if(t==='uploaded')cnt.accepted++});O.forEach(c=>ocnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
+  const P=pool(),O=P.filter(c=>!isFav(c)),F=P.filter(isFav),cnt={},ocnt={};STK.forEach(k=>{cnt[k]=0;ocnt[k]=0});P.forEach(c=>{const t=stOf(c.id);cnt[t]++;if(t!=='contacted'&&wasReached(cs(c.id)))cnt.contacted++;if(t==='uploaded')cnt.accepted++});O.forEach(c=>ocnt[stOf(c.id)]++);const Oreach=O.filter(c=>!OUT_HIDE.includes(stOf(c.id)));
   const blk=(k,n,lab,col)=>`<button type="button" class="blk${k==='fav'?' rb':''}" style="--c:${col}" data-v="${k}" aria-pressed="${ui.v===k}"><b>${n}</b><span>${lab}</span></button>`;
   const D=P.filter(c=>isDue(c.id)).length;
   $('#shelf').innerHTML=blk('out',Oreach.length,L.out,'var(--ink)')+STK.map(k=>blk(k,cnt[k],L.st[k],`var(--s-${k})`)).join('')+blk('due',D,L.due,'#ff8a3d')+blk('fav',F.length,L.favT,'var(--yel)');
@@ -666,7 +668,7 @@ const ntTimers={};
 function addLog(id,e){const C=camp();if(!C||!editable())return;const lid='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const d=Object.assign({c:C.id,cr:id},e,stamp());S.logs[lid]=d;put('logs/'+lid,d)}
 function setStatus(id,v){const cur=cs(id);if(v===stOf(id))return;
   // any real status (or resetting to Not reached out) clears "Couldn't reach out" in the other campaigns too
-  if(v!=='nopromo'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='nopromo'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
+  if(v!=='nopromo'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='nopromo'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:d.ca?'contacted':'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
   if(v!=='unreachable'&&v!=='unsuitable'){const C=camp();Object.entries(S.cs).forEach(([k,d])=>{if(d&&d.cr===id&&d.st==='unreachable'&&(!C||d.c!==C.id)){const nd=Object.assign({},d,{st:'new'},stamp());S.cs[k]=nd;put('cs/'+k,nd)}})}
   if(v===(cur.st||'new'))return;const p={st:v};if(!cur.ca&&!['new','unreachable','unsuitable','nopromo'].includes(v))p.ca=Date.now();if(v==='followed'&&cur.f)p.f='';setCs(id,p);addLog(id,{k:'st',t:v})}
 function teamAll(){const m={};Object.entries(DEFTEAM).forEach(([k,n])=>m[k]={id:k,n});Object.entries(S.team).forEach(([k,v])=>{if(v&&v.n)m[k]={id:k,n:v.n,off:!!v.off}});return Object.values(m)}
@@ -770,7 +772,7 @@ function msgFor(kind,c,C,ml,shift,style){if(style==='fr')return fillTpl(friendly
 function setEnd(id,v){const c=S.camps[id];if(!c||!isAdm())return;
   const d=Object.assign({},c,{end:!!v,ea:v?Date.now():0},stamp());S.camps[id]=d;put('camps/'+id,d);toast((v?L.campEndedT:L.campActiveT)+c.n);
   if(v&&camp()&&camp().id===id){const f=activeCamps()[0];if(f){setCamp(f.id);return}}render()}
-function campStats(id){let n=0,r=0,a=0,u=0;all().forEach(c=>{const st=(cs(c.id,id)||{}).st;if(!st||['new','unreachable','unsuitable','nopromo'].includes(st))return;n++;if(['talking','accepted','uploaded','rejected'].includes(st))r++;if(['accepted','uploaded'].includes(st))a++;if(st==='uploaded')u++});return {n,r,a,u}}
+function campStats(id){let n=0,r=0,a=0,u=0;all().forEach(c=>{const d=cs(c.id,id),st=d.st;if(!wasReached(d))return;n++;if(['talking','accepted','uploaded','rejected'].includes(st))r++;if(['accepted','uploaded'].includes(st))a++;if(st==='uploaded')u++});return {n,r,a,u}}
 function endedRows(q){q=(q||'').trim().toLowerCase();const E=endedCamps().filter(c=>!q||c.n.toLowerCase().includes(q)||(c.gm||'').toLowerCase().includes(q));
   if(!E.length)return `<p class="dim">${L.noEnded}</p>`;
   return E.map(c=>{const s=campStats(c.id);const dt=c.ea?new Date(c.ea).toLocaleDateString(lang==='ar'?'ar-EG':'en-GB'):'';
@@ -1085,7 +1087,7 @@ function bind(){
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu){const d=$('#dlg');if(d&&d.classList.contains('on'))closeDlg()}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='en'||h==='ar')setLang(h)});
-if(!ui.gn)ui.gn='horror';
+const gnAuto=!ui.gn;if(gnAuto)ui.gn='all'; // no saved choice: open on the campaign's own genre once campaigns load
 shell();render();
 
 /* pick up new versions of the site by itself (no refresh needed): check every minute, reload when nobody is typing or has a window open */
@@ -1118,7 +1120,7 @@ shell();render();
       const m={};snap.docs.forEach(d=>{if(d.exists)m[d.id]=d.data()});S[key]=m;
       if(!snap.metadata.fromCache)got[key]=1;
       if(Object.keys(got).length===Object.keys(cols).length){clearTimeout(slow);if(sync==='loading'||sync==='slow')sync='live'}
-      if(key==='camps'&&firstCamp&&Object.keys(m).length){firstCamp=false;const C=camp();if(C&&!ui._set){ui.gn=ui.gn||C.g}}
+      if(key==='camps'&&firstCamp&&Object.keys(m).length){firstCamp=false;const C=camp();if(C&&gnAuto)ui.gn=C.g||'all'}
       render();
     },err=>{clearTimeout(slow);if(err&&err.code==='revoked'){db=null;sync='off'}else setSync('err');render()});
   });
